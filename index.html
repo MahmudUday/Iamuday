@@ -3632,6 +3632,56 @@ html.motion-off .welcome-shell,html.reduce-motion .welcome-shell{animation:none!
 })();
 </script>
 
-<!-- ORION GRAPHY V3.21.0 — Enhanced visible 3D -->
+<!-- ORION GRAPHY V3.22.0 — Colourful rounded polish -->
+
+<style id="orion-v3220-colour-rounding-welcome">
+:root{--orion-coral:#ff7f9d;--orion-violet:#a78bfa;--orion-cyan:#54dce8;--orion-blue:#78a8ff;--orion-mint:#67e5c0;--orion-amber:#ffc477}
+.welcome-name{background-image:linear-gradient(105deg,#65e7ed 0%,#78a9ff 21%,#c18aff 43%,#ff8eae 63%,#ffd27d 81%,#65e7c4 100%)!important;background-size:260% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:ogWelcomeColour 8s ease-in-out infinite alternate!important;text-shadow:0 3px 0 rgba(40,67,91,.72),0 8px 0 rgba(27,49,70,.38),0 17px 28px rgba(0,0,0,.32)!important}
+@keyframes ogWelcomeColour{to{background-position:100% 50%}}
+@media(max-width:760px){
+ .welcome-lamp{top:12px!important;right:18px!important;width:72px!important;height:58px!important;transform:scale(.9)!important}
+ .pull-cord{top:64px!important;right:calc(18px + 36px - 27px)!important;width:54px!important;height:min(13vh,108px)!important;min-height:88px!important}
+ .cord-line{left:50%!important;top:0!important;width:13px!important;height:calc(100% - 25px)!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23596b73'/%3E%3Cstop offset='.48' stop-color='%23d4e4df'/%3E%3Cstop offset='1' stop-color='%2353646b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 0 C1 18 13 28 7 45 S1 72 7 88 S13 116 7 132 S3 148 7 160' fill='none' stroke='%232b3941' stroke-width='4' opacity='.45'/%3E%3Cpath d='M7 0 C1 18 13 28 7 45 S1 72 7 88 S13 116 7 132 S3 148 7 160' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;transform:translateX(-50%)!important;transform-origin:top center!important;animation:ogSnakeCord 3.8s ease-in-out infinite!important}
+ .cord-knob{width:16px!important;height:23px!important}
+ .pull-hint{top:calc(64px + 90px)!important;right:calc(18px + 36px + 27px)!important}
+}
+@keyframes ogSnakeCord{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 0;rotate:1deg}}
+.pull-cord.dragging .cord-line,.pull-cord.pulled .cord-line{animation:none!important}
+#home{--hero-cyan:#61e1e7;--hero-blue:#81aaff;--hero-violet:#bd91ff;--hero-pink:#ff9cba}
+#home .hero-title{position:relative;isolation:isolate;text-shadow:0 8px 30px rgba(55,117,205,.16),0 2px 0 rgba(0,0,0,.12)!important}
+#home .hero-title .ln{position:relative;z-index:1}
+#home #hero-greeting{background:linear-gradient(100deg,#f8fbff 0%,#75dce9 27%,#91aaff 54%,#d49aff 78%,#fff0c5 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:ogHeroColour 10s ease-in-out infinite alternate}
+@keyframes ogHeroColour{to{background-position:100% 50%}}
+#home .tag{border:1px solid rgba(99,220,229,.42)!important;background:linear-gradient(112deg,rgba(42,191,196,.2),rgba(103,119,232,.2),rgba(206,119,204,.16))!important;box-shadow:0 8px 22px rgba(41,143,194,.12),inset 0 1px 0 rgba(255,255,255,.16)!important}
+#home .roleline{margin-top:20px!important;letter-spacing:.015em}
+#home .roleline b{background-image:linear-gradient(100deg,#54e1df,#7da7ff 28%,#c18bff 56%,#ff91b5 78%,#ffd27c)!important;background-size:240% 100%!important;animation:ogWelcomeColour 7s ease-in-out infinite alternate!important}
+#home .hero-p{max-width:650px;color:rgba(224,235,248,.88);text-shadow:0 2px 16px rgba(0,0,0,.22)}
+html[data-theme="light"] #home .hero-p{color:#43536e}
+#home .cta .btn{min-height:54px!important;padding:14px 28px!important;border-radius:999px!important}
+#home .cta .btn.pri{background:linear-gradient(112deg,#287de8 0%,#14b9c0 42%,#8068e8 76%,#d16eb1 100%)!important;box-shadow:0 8px 0 rgba(18,42,83,.32),0 16px 28px rgba(49,126,218,.2),inset 0 1px 0 rgba(255,255,255,.36)!important}
+#home .cta .btn:not(.pri){border:1px solid rgba(132,183,255,.45)!important;background:linear-gradient(120deg,rgba(65,119,190,.2),rgba(136,101,204,.18),rgba(45,177,177,.14))!important;box-shadow:0 7px 0 rgba(12,29,53,.28),0 14px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18)!important}
+section h2 span,section h2 em{background-image:linear-gradient(105deg,#f8fbff 0%,#65dfe7 20%,#83aaff 42%,#c49aff 62%,#ff9fbd 82%,#f8fbff 100%)!important;background-size:240% 100%!important}
+main .glass,main .card,main .extra-card,main .timeline-group,main .project-card,main .contact-shell,main .about-txt,main .skill-cloud,main .s-card,main .contact-direct-item{border-color:rgba(112,190,229,.3)!important}
+#services .srv>.card:nth-child(4n+1),#skills .extra-grid>.extra-card:nth-child(4n+1){--og-card-accent:#56d9df}
+#services .srv>.card:nth-child(4n+2),#skills .extra-grid>.extra-card:nth-child(4n+2){--og-card-accent:#8b9dff}
+#services .srv>.card:nth-child(4n+3),#skills .extra-grid>.extra-card:nth-child(4n+3){--og-card-accent:#c58df0}
+#services .srv>.card:nth-child(4n),#skills .extra-grid>.extra-card:nth-child(4n){--og-card-accent:#ff9cba}
+#services .srv>.card,#skills .extra-grid>.extra-card{border-top:2px solid var(--og-card-accent,rgba(112,190,229,.3))!important}
+#journey .timeline-item,#projects .project-card,#social .s-card,#contact .contact-direct-item{border-top:2px solid rgba(104,204,222,.46)!important}
+#home .hud-bar{border-color:rgba(113,184,235,.34)!important;background:linear-gradient(112deg,rgba(29,101,150,.2),rgba(106,88,171,.18),rgba(28,145,144,.12))!important}
+main .glass,main .card,main .extra-card,main .timeline-group,main .project-card,main .contact-shell,main .about-txt,main .skill-cloud,main .s-card,main .contact-direct-item,#gallery .locked,#gallery .lock,#home .hud-bar,.welcome-shell,.orion-settings-panel,.skill-modal-panel{border-radius:32px!important}
+#services .card,#skills .extra-card,#journey .timeline-item,#gallery #grid .item,#gallery #grid .im,#social .s-card,#contact .contact-direct-item,#contact input,#contact textarea,.role,.project-tags span,.skill-chip{border-radius:24px!important}
+button,#home .cta .btn,#home .btn,#projects .project-copy .btn,#contact .contact-submit,#contact .contact-actions .btn,.fbtn,.btn,.btn-i,.pull-hint,.welcome-kicker,.orion-settings-panel button,.skill-modal-panel button{border-radius:999px!important}
+#home .cta .btn,#projects .project-copy .btn,#contact .contact-submit,.fbtn{min-height:46px;padding-inline:22px!important}
+.btn-i{width:42px!important;height:42px!important;border:1px solid rgba(119,190,230,.3)!important;background:linear-gradient(135deg,rgba(76,148,198,.18),rgba(140,107,205,.17))!important}
+#contact input,#contact textarea,main select,main input,main textarea{border-radius:20px!important}
+#gallery .slider{border-radius:999px!important}
+@media(max-width:760px){#home .cta{gap:12px!important}#home .cta .btn{min-height:50px!important}main .glass,main .card,main .extra-card,main .timeline-group,main .project-card,main .contact-shell,main .about-txt,main .skill-cloud,main .s-card,main .contact-direct-item,#gallery .locked,#gallery .lock,#home .hud-bar{border-radius:27px!important}}
+@media(prefers-reduced-motion:reduce){.welcome-name,#home #hero-greeting,#home .roleline b{animation:none!important;background-position:50% 50%!important}.cord-line{animation:none!important}}
+html.lite .welcome-name,html.lite #home #hero-greeting,html.lite #home .roleline b{animation:none!important}
+html.motion-low .welcome-name,html.motion-low #home #hero-greeting,html.motion-low #home .roleline b{animation-duration:14s!important}
+html.motion-off .welcome-name,html.motion-off #home #hero-greeting,html.motion-off #home .roleline b{animation:none!important}
+</style>
+
 </body>
 </html>
