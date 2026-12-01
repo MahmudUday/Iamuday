@@ -2440,7 +2440,8 @@ footer .ft{border-radius:10px!important;background:rgba(120,160,178,.055)!import
 </style>
 
 <style id="orion-v3190-language-motion-enhance">
-/* V3.19.0 — language fallback, richer colour, rounder geometry and lightweight motion. */
+/* V3.19.0 — language fallback, richer colour, rounder geometry and lightweight motion.
+   V3.20.0 — balanced CSS 3D depth across all main sections; no WebGL or external libraries. */
 :root{--accent:#398cff;--accent2:#35d4df;--accent3:#927bff;--orion-cyan:#68e0df;--orion-blue:#82a9ff}
 [data-theme="light"]{--accent:#2878df;--accent2:#159eae;--accent3:#7560d2;--orion-cyan:#168f9e;--orion-blue:#526fd1}
 /* More generous corner radii, consistently applied. */
@@ -2475,6 +2476,92 @@ html.motion-low section h2 span,html.motion-low section h2 em{animation-duration
 html.motion-off section h2 span,html.motion-off section h2 em,html.motion-off .rv,html.reduce-motion section h2 span,html.reduce-motion section h2 em,html.reduce-motion .rv{animation:none!important;transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){section h2 span,section h2 em{animation:none!important}section h2::after{transition:none!important;width:64px!important}.rv,.rv.in,.rv.fx-l,.rv.fx-r,.rv.fx-z,.rv.fx-d{transition:none!important;transform:none!important;opacity:1!important}#services .card,#skills .extra-card,#journey .timeline-item,#gallery #grid .item,#social .s-card,#contact .contact-direct-item,#projects .project-card{transition:none!important}}
 </style>
+
+<style id="orion-v3200-balanced-3d">
+/* V3.20.0 — balanced 3D depth, intentionally CSS-only and interaction-led. */
+:root{--orion-3d-ease:cubic-bezier(.2,.8,.2,1)}
+/* Establish depth only on visual groups; no continuous animation or filter effects. */
+#home .night-glass-panel,#home .hud-bar,
+#about .royal,#about .about-txt,
+#services .srv>.card,#skills .extra-grid>.extra-card,
+#journey .timeline-item,#projects .project-card,
+#gallery #grid .item,#social .s-card,
+#contact .contact-shell,.identity-ribbon{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+#home .night-glass-panel,#about .royal,#about .about-txt,
+#services .srv>.card,#skills .extra-grid>.extra-card,
+#journey .timeline-item,#projects .project-card,
+#social .s-card,#contact .contact-shell{
+  transition:transform .38s var(--orion-3d-ease),box-shadow .38s var(--orion-3d-ease),border-color .3s ease;
+}
+/* Desktop: restrained perspective tilt and visible layered elevation. */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  #home .night-glass-panel:hover,#home .night-glass-panel:focus-within{
+    transform:perspective(1100px) rotateX(1.2deg) rotateY(-1.2deg) translate3d(0,-4px,12px);
+    box-shadow:0 22px 48px -26px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  #home .hud-bar{transition:transform .38s var(--orion-3d-ease),box-shadow .38s var(--orion-3d-ease)}
+  #home .hud-bar:hover{transform:perspective(1000px) rotateX(2deg) translate3d(0,-3px,8px);box-shadow:0 16px 30px -22px rgba(0,0,0,.8)}
+  #about .royal:hover,#about .royal:focus-within{transform:perspective(1000px) rotateY(2.2deg) rotateX(-1deg) translate3d(0,-5px,10px)}
+  #about .about-txt:hover{transform:perspective(1100px) rotateY(-1.2deg) translate3d(0,-3px,7px)}
+  #services .srv>.card:hover,#services .srv>.card:focus-within{transform:perspective(950px) rotateX(2deg) rotateY(-1.5deg) translate3d(0,-7px,12px);box-shadow:0 22px 38px -24px rgba(0,0,0,.8)}
+  #skills .extra-grid>.extra-card:hover,#skills .extra-grid>.extra-card:focus-within{transform:perspective(950px) rotateX(1.8deg) rotateY(1.5deg) translate3d(0,-6px,10px);box-shadow:0 20px 34px -24px rgba(0,0,0,.78)}
+  #journey .timeline-item:hover,#journey .timeline-item:focus-within{transform:perspective(1000px) rotateY(-1.4deg) translate3d(0,-4px,9px);box-shadow:0 16px 30px -24px rgba(0,0,0,.72)}
+  #projects .project-card:hover,#projects .project-card:focus-within{transform:perspective(1200px) rotateX(1deg) rotateY(-1.2deg) translate3d(0,-6px,14px);box-shadow:0 26px 48px -28px rgba(0,0,0,.82)}
+  #social .s-card:hover,#social .s-card:focus-visible{transform:perspective(850px) rotateX(3deg) rotateY(-3deg) translate3d(0,-6px,12px);box-shadow:0 18px 32px -22px rgba(0,0,0,.8)}
+  #contact .contact-shell:hover{transform:perspective(1300px) rotateX(.7deg) rotateY(-.7deg) translate3d(0,-3px,8px)}
+  #gallery #grid .item:hover{transform:perspective(900px) rotateX(1.8deg) rotateY(-1.2deg) translate3d(0,-4px,8px);z-index:2}
+  #gallery #grid .item:hover img{transform:translateZ(9px) scale(1.012)}
+}
+/* Layering: small Z offsets create a tactile, floating-card impression. */
+#services .srv>.card>* ,#skills .extra-grid>.extra-card>* ,#journey .timeline-item>* ,#social .s-card>*{transform:translateZ(5px)}
+#projects .project-art{transform:translateZ(7px)}
+#gallery #grid .item img{transition:transform .42s var(--orion-3d-ease)}
+#about .avatar img{transform:translateZ(8px);transition:transform .4s var(--orion-3d-ease)}
+#about .royal:hover .avatar img{transform:translateZ(14px)}
+.identity-ribbon{perspective:1000px}
+.identity-ribbon .identity-inner{transform:translateZ(5px)}
+/* Mobile: preserve scroll responsiveness; use only a tiny press/elevation response. */
+@media(hover:none),(max-width:760px){
+  #home .night-glass-panel:active,#about .royal:active,
+  #services .srv>.card:active,#skills .extra-grid>.extra-card:active,
+  #journey .timeline-item:active,#projects .project-card:active,
+  #social .s-card:active,#contact .contact-shell:active{
+    transform:translate3d(0,-2px,0);
+  }
+  #gallery #grid .item:hover{transform:none}
+  #gallery #grid .item img{transition:none}
+}
+/* Honour every existing motion/performance preference. */
+html.lite #home .night-glass-panel:hover,html.lite #about .royal:hover,html.lite #about .about-txt:hover,
+html.lite #services .srv>.card:hover,html.lite #skills .extra-grid>.extra-card:hover,
+html.lite #journey .timeline-item:hover,html.lite #projects .project-card:hover,
+html.lite #social .s-card:hover,html.lite #contact .contact-shell:hover,
+html.motion-low #home .night-glass-panel:hover,html.motion-low #about .royal:hover,
+html.motion-low #services .srv>.card:hover,html.motion-low #skills .extra-grid>.extra-card:hover,
+html.motion-low #journey .timeline-item:hover,html.motion-low #projects .project-card:hover,
+html.motion-low #social .s-card:hover,html.motion-low #contact .contact-shell:hover{
+  transform:translate3d(0,-2px,0);transition-duration:.2s;
+}
+html.motion-off #home .night-glass-panel,html.motion-off #about .royal,html.motion-off #about .about-txt,
+html.motion-off #services .srv>.card,html.motion-off #skills .extra-grid>.extra-card,
+html.motion-off #journey .timeline-item,html.motion-off #projects .project-card,
+html.motion-off #social .s-card,html.motion-off #contact .contact-shell,
+html.reduce-motion #home .night-glass-panel,html.reduce-motion #about .royal,html.reduce-motion #about .about-txt,
+html.reduce-motion #services .srv>.card,html.reduce-motion #skills .extra-grid>.extra-card,
+html.reduce-motion #journey .timeline-item,html.reduce-motion #projects .project-card,
+html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
+  transition:none!important;transform:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #home .night-glass-panel,#about .royal,#about .about-txt,#services .srv>.card,
+  #skills .extra-grid>.extra-card,#journey .timeline-item,#projects .project-card,
+  #social .s-card,#contact .contact-shell,#gallery #grid .item img{transition:none!important;transform:none!important}
+}
+</style>
+
 
 </head>
 <body>
@@ -3253,7 +3340,7 @@ const installBtn=$("#installApp");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;if(installBtn)installBtn.hidden=false});
 if(installBtn)installBtn.onclick=async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installBtn.hidden=true};
 addEventListener("appinstalled",()=>{if(installBtn)installBtn.hidden=true});
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=3190",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=3200",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 
 /* ---------- Interactive journey and skills ---------- */
 function activateCard(el,group){const active=!el.classList.contains("is-active");group.forEach(x=>{x.classList.remove("is-active");x.setAttribute(group[0].classList.contains("timeline-item")?"aria-expanded":"aria-pressed","false")});if(active){el.classList.add("is-active");el.setAttribute("aria-pressed","true")}}
@@ -3405,5 +3492,6 @@ $$(".rv").filter(e=>!e.closest("#home")).forEach((e,i)=>{
 })();
 
 </script>
+<!-- ORION GRAPHY V3.20.0 — Balanced 3D Transformation -->
 </body>
 </html>
