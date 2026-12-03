@@ -2633,6 +2633,52 @@ body:not(.entered) main,body:not(.entered) nav,body:not(.entered) footer,body:no
 @media(prefers-reduced-motion:reduce){#welcome,#welcome .intro-line{transition:none!important;transform:none!important}}
 </style>
 
+
+<style id="orion-v403-actual-fixes">
+/* INTRO: true black, centered, calm sequential typography. */
+#welcome{background:#050505!important;color:#fff!important;}
+#welcome::before,#welcome::after{display:none!important;content:none!important;background:none!important;}
+#welcome .intro-sequence{width:min(92vw,900px)!important;min-height:5.4em!important;}
+#welcome .intro-line{color:#f7f7f7!important;font-family:Inter,Arial,sans-serif!important;font-weight:350!important;letter-spacing:-.045em!important;text-shadow:none!important;}
+#welcome .intro-line[data-intro="0"]{font-size:clamp(3.4rem,12vw,6rem)!important;}
+#welcome .intro-line.intro-name{display:flex!important;flex-direction:column!important;align-items:center!important;gap:clamp(12px,2.2vh,22px)!important;font-size:clamp(3.8rem,13vw,7.2rem)!important;font-weight:650!important;line-height:1.02!important;letter-spacing:-.065em!important;}
+#welcome .intro-name-main{display:block!important;color:#fff!important;}
+#welcome .intro-role-list{display:block!important;max-width:760px!important;padding:0 12px!important;color:#aeb8c5!important;font-size:clamp(.9rem,2.8vw,1.22rem)!important;font-weight:400!important;line-height:1.65!important;letter-spacing:.015em!important;}
+#welcome .intro-line[data-intro="2"]{font-size:clamp(2rem,7vw,4rem)!important;font-weight:350!important;}
+/* Monochrome base with one confident blue accent; remove glass and colored haze. */
+:root{--accent:#2563eb!important;--accent2:#3b82f6!important;--accent3:#60a5fa!important;--og-grad-a:#2563eb!important;--og-grad-b:#3b82f6!important;}
+html[data-theme="dark"]{--bg:#080a0e!important;--surface:#10141b!important;--card:#11161e!important;--text:#f5f7fa!important;--muted:#a7b0bd!important;--glass:rgba(18,22,29,.92)!important;--glass-b:rgba(255,255,255,.12)!important;}
+html[data-theme="light"]{--bg:#f5f6f8!important;--surface:#fff!important;--card:#fff!important;--text:#111827!important;--muted:#596273!important;--glass:rgba(255,255,255,.96)!important;--glass-b:rgba(17,24,39,.12)!important;}
+body,.bg,main,main>section{background-color:var(--bg)!important;}
+.bg .orb,#glow,.welcome-glow,.hero-atmosphere,.ha-orbit{display:none!important;}
+.gl,.glass,nav.glass,.hud-bar,.tag.glass,footer .ft,footer .visits{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;}
+nav.glass,.hud-bar,.tag.glass,footer .ft,footer .visits{background:var(--surface)!important;border:1px solid var(--glass-b)!important;}
+main>section:not(#home){background:var(--bg)!important;border-radius:0!important;}
+main .card,main .extra-card,main .s-card,main .contact-direct-item{background:var(--surface)!important;border:1px solid var(--glass-b)!important;box-shadow:none!important;}
+#home .hero-title{background:none!important;text-shadow:none!important;}
+#home .roleline,#home .hero-p{ text-shadow:none!important; }
+#home #roleword{background:none!important;background-image:none!important;color:#3b82f6!important;-webkit-text-fill-color:#3b82f6!important;border:0!important;box-shadow:none!important;padding:0!important;}
+#home .tag{background:var(--surface)!important;border:1px solid var(--glass-b)!important;box-shadow:none!important;color:var(--text)!important;backdrop-filter:none!important;}
+#home .cta .btn,main .btn{box-shadow:none!important;backdrop-filter:none!important;}
+#home .cta .btn.pri{background:#2563eb!important;border:1px solid #2563eb!important;color:#fff!important;}
+#home .cta .btn:not(.pri){background:var(--surface)!important;border:1px solid var(--glass-b)!important;color:var(--text)!important;}
+/* Footer identity: no surrounding shade/border; name is the visual anchor. */
+footer{background:var(--bg)!important;border:0!important;border-top:0!important;box-shadow:none!important;}
+footer::before{display:none!important;content:none!important;}
+.footer-inner{gap:20px!important;}
+.footer-brand{padding:0!important;margin:0 0 4px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:clamp(1.9rem,5vw,2.8rem)!important;letter-spacing:.045em!important;color:var(--text)!important;}
+.footer-brand span:first-child{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important;}
+.footer-brand span:nth-child(2){color:#3b82f6!important;-webkit-text-fill-color:#3b82f6!important;background:none!important;}
+.footer-brand small{margin-top:7px!important;color:var(--muted)!important;font-size:.76rem!important;letter-spacing:.08em!important;}
+footer .ft{width:auto!important;max-width:100%!important;padding:0!important;margin:0 auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;}
+footer .ft::before,footer .ft::after{display:none!important;content:none!important;}
+footer .visits{background:transparent!important;border:0!important;}
+/* Keep motion refined and avoid heavy filter/blur effects. */
+*,*::before,*::after{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+@media(max-width:520px){#welcome .intro-line.intro-name{font-size:clamp(3.15rem,14vw,5.1rem)!important;}#welcome .intro-role-list{max-width:340px!important;font-size:.92rem!important;line-height:1.6!important;}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -2643,7 +2689,7 @@ body:not(.entered) main,body:not(.entered) nav,body:not(.entered) footer,body:no
 <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Mahmud Uday’s world">
   <div class="intro-sequence" aria-live="polite" aria-atomic="true">
     <p class="intro-line is-active" data-intro="0">Hi!</p>
-    <p class="intro-line" data-intro="1">I am Uday!</p>
+    <p class="intro-line intro-name" data-intro="1"><span class="intro-name-main">I am Uday!</span><span class="intro-role-list">A Chemist, A Photographer, A WordPress Designer, A Dreamer</span></p>
     <p class="intro-line" data-intro="2">Welcome to my world...</p>
   </div>
 </div>
@@ -3074,7 +3120,7 @@ function applyLang(){
   document.title=lang==="bn"?"মাহমুদ উদয় | অরিয়ন গ্রাফি":"Mahmud Uday | Orion Graphy";
   const wl=$("#welcome-lang");if(wl)wl.setAttribute("aria-label",lang==="bn"?"স্বাগতম পর্দার ভাষা পরিবর্তন করুন":"Change welcome language");
   $("#lang").textContent=lang==="en"?"BN":"EN";
-  const yearNode=$("#yr");if(yearNode)yearNode.textContent=new Date().getFullYear().toLocaleString(lang==="bn"?"bn-BD":"en-US");
+  const yearNode=$("#yr");if(yearNode)yearNode.textContent=String(new Date().getFullYear());
   const cachedVisits=store.get("orion_vcount"),visitNode=$("#vcount");if(visitNode&&cachedVisits!==null&&/^\d+$/.test(cachedVisits))visitNode.textContent=Number(cachedVisits).toLocaleString(lang==="bn"?"bn-BD":"en-US");
   $$("#soc .s-card").forEach((el,i)=>{const name=CONFIG.socials[i]?.name||"";const local=lang==="bn"?({Instagram:"ইনস্টাগ্রাম",Facebook:"ফেসবুক",WhatsApp:"হোয়াটসঅ্যাপ",Email:"ইমেইল"}[name]||name):name;el.title=local;el.setAttribute("aria-label",local)});
   rw.textContent=d["r"+(ri+1)];
