@@ -2563,6 +2563,43 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
 </style>
 
 
+
+
+<style id="orion-v4-greeting-refinement">
+/* Sequential welcome: Hi → I’m → Mahmud Uday → introduction → action. */
+#welcome .welcome-greeting{min-height:1.55em;animation:none!important}
+#welcome .welcome-hi{display:inline-block;animation:ogWelcomeStep .7s .12s both}
+#welcome .welcome-name{display:flex;flex-wrap:wrap;column-gap:.22em;row-gap:.04em;align-items:baseline}
+#welcome .welcome-name .welcome-im,
+#welcome .welcome-name .welcome-person,
+#welcome .welcome-name .welcome-period{display:inline-block;opacity:0;transform:translateY(18px);animation:ogWelcomeStep .78s var(--ease) both}
+#welcome .welcome-name .welcome-im,#welcome .welcome-name .welcome-person{color:var(--text)!important}
+#welcome .welcome-name .welcome-period{color:var(--accent)!important}
+#welcome .welcome-name .welcome-im{animation-delay:.72s}
+#welcome .welcome-name .welcome-person{animation-delay:1.22s}
+#welcome .welcome-name .welcome-period{animation-delay:1.52s}
+#welcome .welcome-copy{animation:ogWelcomeStep .8s 1.82s both}
+#welcome .welcome-meta{animation:ogWelcomeStep .8s 2.08s both}
+#welcome .welcome-actions{animation:ogWelcomeStep .8s 2.32s both}
+#welcome .welcome-foot{animation:ogWelcomeStep .8s 2.42s both}
+@keyframes ogWelcomeStep{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* Time-aware home greeting: a restrained editorial caption under the headline. */
+#home .hero-time-note{grid-column:1;grid-row:4;z-index:2;display:flex;flex-direction:column;gap:5px;margin:15px 0 0;padding-left:15px;border-left:2px solid var(--accent);max-width:540px}
+#home .hero-time-note #hero-time-kicker{font-size:.66rem;line-height:1.3;letter-spacing:.17em;font-weight:750;color:var(--accent)}
+#home .hero-time-note #hero-time-copy{font-size:clamp(.9rem,1.55vw,1.02rem);line-height:1.65;color:var(--muted)}
+#home .roleline{grid-row:5!important;margin-top:18px!important}
+#home .hero-p{grid-row:6!important}
+#home .cta{grid-row:7!important}
+#home .scroll{grid-row:8!important}
+@media(max-width:760px){
+  #welcome .welcome-name{font-size:clamp(2.9rem,12.5vw,4.5rem);column-gap:.18em}
+  #home .hero-time-note{margin-top:13px;margin-bottom:2px;max-width:100%;gap:4px}
+  #home .hero-time-note #hero-time-copy{font-size:.9rem;line-height:1.65}
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome .welcome-hi,#welcome .welcome-name span,#welcome .welcome-copy,#welcome .welcome-meta,#welcome .welcome-actions,#welcome .welcome-foot{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -2575,8 +2612,8 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
   <div class="welcome-layout">
     <div class="welcome-copycol">
       <div class="welcome-kicker"><span class="welcome-dot"></span><span id="welcome-kicker-text">A PERSONAL SPACE</span></div>
-      <p class="welcome-greeting" id="welcome-greeting">Hi there! Welcome to my world.</p>
-      <h1 class="welcome-name" id="welcome-name">I’m Mahmud Uday<span>.</span></h1>
+      <p class="welcome-greeting" id="welcome-greeting"><span class="welcome-hi">Hi!</span></p>
+      <h1 class="welcome-name" id="welcome-name"><span class="welcome-im">I’m</span><span class="welcome-person">Mahmud Uday</span><span class="welcome-period">.</span></h1>
       <p class="welcome-copy" id="welcome-copy">A chemist by profession, a hobby photographer by passion, and a curious mind exploring creativity, technology and stories.</p>
       <div class="welcome-meta" id="welcome-meta"><span>Hobby Photographer</span><span>Creative Explorer</span><span>Bangladesh</span></div>
       <div class="welcome-actions"><button id="welcome-pull" type="button" aria-label="Enter the website"><span id="welcome-enter-label">Explore my world</span><b aria-hidden="true">↗</b></button><span class="welcome-foot" id="welcome-foot">BANGLADESH · ORION GRAPHY</span></div>
@@ -2625,16 +2662,12 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
   <h1 class="hero-title">
     <span class="ln"><span id="hero-greeting" aria-live="polite">Good morning</span></span>
   </h1>
+  <p class="hero-time-note rv" aria-live="polite"><span id="hero-time-kicker">A FRESH START</span><span id="hero-time-copy">A new day, a fresh perspective.</span></p>
   <p class="roleline rv"><span data-i="iam">I am a</span> <b id="roleword">Photographer</b></p>
   <p class="hero-p rv d1" data-i="hero_p">Welcome to my world. I freeze light, emotion and stories into frames that last forever...</p>
   <div class="cta rv d2">
     <a href="#gallery" class="btn pri mag" data-i="view">See ORION GRAPHY</a>
     <a href="#contact" class="btn mag" data-i="hire">Contact Me</a>
-  </div>
-  <div class="hero-profile-card rv d2" aria-label="Mahmud Uday profile">
-    <div class="hero-profile-image"><img src="images/profile.jpg" alt="Mahmud Uday" loading="eager" decoding="async" onerror="this.style.display='none'"></div>
-    <div class="hero-profile-caption"><span class="hero-profile-kicker">BEHIND THE LENS</span><strong>Mahmud Uday</strong><span>Personal portfolio · Bangladesh</span></div>
-    <span class="hero-profile-index">MU <i>✳</i></span>
   </div>
   <div class="scroll"></div>
 </section>
@@ -2956,14 +2989,16 @@ let ri=0;const rw=$("#roleword");
 
 /* ---------- welcome screen language + enter ---------- */
 const welcomeCopy={
- en:{kicker:"WELCOME TO MY WORLD",greeting:"Hello, welcome to my world.",copy:"A chemist by profession, a hobby photographer by passion, and a curious mind exploring creativity, technology and stories.",meta:["Hobby Photographer","Creative Explorer","Bangladesh"],enter:"Explore my world",foot:"BANGLADESH · ORION GRAPHY",toggle:"BN"},
- bn:{kicker:"আমার জগতে স্বাগতম",greeting:"হ্যালো! আমার জগতে স্বাগতম।",copy:"পেশায় একজন কেমিস্ট, ভালোবাসায় শখের আলোকচিত্রী। সৃজনশীলতা, প্রযুক্তি আর জীবনের গল্প জানতে ও শিখতে ভালোবাসি।",meta:["শখের আলোকচিত্রী","সৃজনশীল অন্বেষণ","বাংলাদেশ"],enter:"আমার জগৎ ঘুরে দেখো",foot:"বাংলাদেশ · অরিয়ন গ্রাফি",toggle:"EN"}
+ en:{kicker:"WELCOME TO MY WORLD",greeting:"Hi!",copy:"A chemist by profession, a hobby photographer by passion, and a curious mind exploring creativity, technology and stories.",meta:["Hobby Photographer","Creative Explorer","Bangladesh"],enter:"Explore my world",foot:"BANGLADESH · ORION GRAPHY",toggle:"BN"},
+ bn:{kicker:"আমার জগতে স্বাগতম",greeting:"হ্যালো!",copy:"পেশায় একজন কেমিস্ট, ভালোবাসায় শখের আলোকচিত্রী। সৃজনশীলতা, প্রযুক্তি আর জীবনের গল্প জানতে ও শিখতে ভালোবাসি।",meta:["শখের আলোকচিত্রী","সৃজনশীল অন্বেষণ","বাংলাদেশ"],enter:"আমার জগৎ ঘুরে দেখো",foot:"বাংলাদেশ · অরিয়ন গ্রাফি",toggle:"EN"}
 };
 function updateWelcome(){
   const d=welcomeCopy[lang]||welcomeCopy.en;
   $("#welcome-kicker-text").textContent=d.kicker;
-  $("#welcome-name").innerHTML=lang==="bn"?"আমি মাহমুদ উদয়<span>.</span>":"I’m Mahmud Uday<span>.</span>";
-  $("#welcome-greeting").textContent=d.greeting;
+  $("#welcome-greeting").innerHTML=`<span class="welcome-hi">${d.greeting}</span>`;
+  $("#welcome-name").innerHTML=lang==="bn"
+    ?'<span class="welcome-im">আমি</span><span class="welcome-person">মাহমুদ উদয়</span><span class="welcome-period">।</span>'
+    :'<span class="welcome-im">I’m</span><span class="welcome-person">Mahmud Uday</span><span class="welcome-period">.</span>';
   $("#welcome-copy").textContent=d.copy;
   $("#welcome-meta").innerHTML=d.meta.map(x=>`<span>${x}</span>`).join("");
   $("#welcome-pull").setAttribute("aria-label",d.enter);
@@ -3063,14 +3098,27 @@ function updateHeroGreeting(now=new Date()){
   const hour=Number(bdHourFmt.format(now));
   let key;
   if(hour>=5&&hour<12)key="morning";
-  else if(hour>=12&&hour<14)key="noon";
-  else if(hour>=14&&hour<18)key="afternoon";
+  else if(hour>=12&&hour<16)key="afternoon";
+  else if(hour>=16&&hour<21)key="evening";
   else key="night";
-  const words=lang==="bn"
-    ?{morning:"শুভ সকাল",noon:"শুভ দুপুর",afternoon:"শুভ বিকেল",night:"শুভ রাত্রি"}
-    :{morning:"Good morning",noon:"Good noon",afternoon:"Good afternoon",night:"Good night"};
-  const greeting=$("#hero-greeting");
-  if(greeting&&greeting.textContent!==words[key])greeting.textContent=words[key];
+  const copy=lang==="bn"
+    ?{
+      morning:{greeting:"শুভ সকাল",kicker:"নতুন দিনের শুরু",note:"নতুন দিন, নতুন সম্ভাবনা—দিনটি সুন্দর কাটুক।"},
+      afternoon:{greeting:"শুভ দুপুর",kicker:"দিনের মাঝপথে",note:"আশা করি তোমার দিনটি ভালো কাটছে।"},
+      evening:{greeting:"শুভ সন্ধ্যা",kicker:"একটু নিজের জন্য",note:"ব্যস্ততার মাঝে একটু থেমে মুহূর্তটা উপভোগ করো।"},
+      night:{greeting:"শুভ রাত্রি",kicker:"নীরব রাতের শুভেচ্ছা",note:"রাতটা কাটুক শান্তি আর প্রশান্তিতে।"}
+    }
+    :{
+      morning:{greeting:"Good morning",kicker:"A FRESH START",note:"A new day, a fresh perspective. Make it a good one."},
+      afternoon:{greeting:"Good afternoon",kicker:"MIDDAY MOMENT",note:"Hope your day is moving along beautifully."},
+      evening:{greeting:"Good evening",kicker:"A MOMENT TO UNWIND",note:"Pause for a moment and enjoy the little things."},
+      night:{greeting:"Good night",kicker:"A QUIET NIGHT",note:"Wishing you a calm, peaceful night ahead."}
+    };
+  const d=copy[key];
+  const greeting=$("#hero-greeting"),kicker=$("#hero-time-kicker"),note=$("#hero-time-copy");
+  if(greeting&&greeting.textContent!==d.greeting)greeting.textContent=d.greeting;
+  if(kicker&&kicker.textContent!==d.kicker)kicker.textContent=d.kicker;
+  if(note&&note.textContent!==d.note)note.textContent=d.note;
 }
 const bdDateFmt=()=>new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Dhaka"});
 const tickClock=()=>{
