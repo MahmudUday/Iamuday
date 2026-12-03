@@ -2623,7 +2623,7 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
   line-height:1.16!important;letter-spacing:-.055em!important;
   white-space:normal!important;text-align:center!important;
   opacity:0;visibility:hidden;transform:translate3d(0,22px,0) scale(.985);
-  transition:opacity .48s ease,transform .58s cubic-bezier(.2,.7,.25,1),visibility .48s ease!important;
+  transition:opacity .72s ease,transform .82s cubic-bezier(.2,.7,.25,1),visibility .72s ease!important;
   animation:none!important;
 }
 #welcome .intro-line.is-active{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
@@ -3025,7 +3025,7 @@ function enterWebsite(){
   if(!screen)return;
   const lines=$$("#welcome .intro-line");
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hold=reduced?620:1120;
+  const hold=reduced?700:1580;
   let index=0;
   const advance=()=>{
     if(index<lines.length-1){
@@ -3034,7 +3034,7 @@ function enterWebsite(){
       lines[index].classList.add("is-active");
       window.setTimeout(advance,hold);
     }else{
-      window.setTimeout(enterWebsite,reduced?500:1350);
+      window.setTimeout(enterWebsite,reduced?550:1550);
     }
   };
   window.setTimeout(advance,hold);
@@ -3114,6 +3114,7 @@ function updateHeroGreeting(now=new Date()){
       night:{greeting:"Good night",kicker:"A QUIET NIGHT",note:"Wishing you a calm, peaceful night ahead."}
     };
   const d=copy[key];
+  const home=$("#home");if(home)home.dataset.timePeriod=key;
   const greeting=$("#hero-greeting"),kicker=$("#hero-time-kicker"),note=$("#hero-time-copy");
   if(greeting&&greeting.textContent!==d.greeting)greeting.textContent=d.greeting;
   if(kicker&&kicker.textContent!==d.kicker)kicker.textContent=d.kicker;
@@ -3724,6 +3725,102 @@ footer{border-top:1px solid var(--glass-b)}
 @media(max-width:390px){.welcome-visual{width:66%}.welcome-name{font-size:2.85rem}#home .hero-title{font-size:2.9rem}#home .cta .btn{padding-inline:16px!important}}
 @media(prefers-reduced-motion:reduce){.rv,main .card,main .extra-card,main .s-card,.welcome-actions #welcome-pull{transition:none!important;transform:none!important}}
 html.lite .orb{animation:none!important}
+</style>
+
+
+<style id="orion-v403-natural-black-white-blue">
+/* V4.0.3 — natural editorial palette, solid surfaces, no liquid-glass styling. */
+:root{
+ --bg:#f4f5f7;--text:#111318;--muted:#626b78;
+ --glass:#ffffff;--glass-b:#dce1e8;
+ --accent:#2563eb;--accent2:#3b82f6;--accent3:#1d4ed8;--orb:0;
+ --ease:cubic-bezier(.22,.68,.2,1);
+ --orion-line:#dce1e8;
+}
+html[data-theme="dark"]{
+ --bg:#080a0e;--text:#f4f6f9;--muted:#a4acb8;
+ --glass:#11151c;--glass-b:#252c37;--accent:#4b8cff;--accent2:#77aaff;--accent3:#2563eb;--orb:0;
+ --orion-line:#252c37;
+}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{transition:background-color .35s ease,color .35s ease!important}
+.bg,.bg::after,.orb,#glow{display:none!important}
+/* Solid, quiet surfaces replace translucent glass throughout the site. */
+.glass,nav.glass,.hud-bar.glass,.visits.glass,#top.glass,.ft.glass,
+main .glass,main .card,main .extra-card,main .timeline-group,main .project-card,
+main .contact-shell,main .about-txt,main .skill-cloud,main .s-card,main .contact-direct-item,
+#gallery .locked,#gallery .lock,.orion-settings-panel,.skill-modal-panel{
+ background:var(--glass)!important;background-image:none!important;
+ border:1px solid var(--glass-b)!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+nav#nav{background:var(--bg)!important;border:0!important;border-bottom:1px solid var(--glass-b)!important;border-radius:0!important;box-shadow:none!important}
+#home .hud-bar{background:rgba(17,21,28,.94)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f4f6f9!important;border-radius:10px!important}
+html[data-theme="light"] #home .hud-bar{background:rgba(255,255,255,.94)!important;color:#171b22!important;border-color:#dce1e8!important}
+#home .hud-bar .cell{border-color:var(--glass-b)!important}
+#home .tag{background:var(--glass)!important;border:1px solid var(--glass-b)!important;color:var(--text)!important;box-shadow:none!important;border-radius:6px!important}
+/* Hero photography: four seasonal/time-of-day scenes, with a restrained readable overlay. */
+#home .night-image{opacity:1!important;background-size:cover!important;background-position:center 52%!important;transition:background-image .35s ease,opacity .5s ease!important}
+#home .night-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,13,.86) 0%,rgba(5,8,13,.64) 48%,rgba(5,8,13,.30) 100%),linear-gradient(0deg,rgba(5,8,13,.42),rgba(5,8,13,.12))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#home[data-time-period="morning"] .night-image{background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=82")!important}
+#home[data-time-period="afternoon"] .night-image{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=82")!important}
+#home[data-time-period="evening"] .night-image{background-image:url("https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=2000&q=82")!important}
+#home[data-time-period="night"] .night-image{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=82")!important}
+#home .night-glass-panel{display:none!important}
+#home .hero-atmosphere::before,#home .hero-atmosphere::after,#home .ha-halo,#home .ha-orbit,#home .ha-stars,#home .ring{display:none!important;animation:none!important}
+#home .hero-title{ text-shadow:none!important }
+#home #hero-greeting{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important;text-shadow:none!important}
+#home .hero-time-note{border-left:2px solid var(--accent)!important}
+#home .hero-time-note #hero-time-kicker{color:#91baff!important}
+#home .hero-time-note #hero-time-copy{color:rgba(255,255,255,.82)!important}
+#home .roleline{background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
+#home .roleline span{color:rgba(255,255,255,.86)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+#home .roleline b{background:none!important;background-image:none!important;color:#70a7ff!important;-webkit-text-fill-color:#70a7ff!important;text-shadow:none!important;box-shadow:none!important;border:0!important;animation:none!important}
+#home .hero-p{color:rgba(255,255,255,.78)!important;text-shadow:none!important}
+#home .cta .btn{border-radius:8px!important;box-shadow:none!important;transition:background-color .22s ease,border-color .22s ease,transform .22s ease!important}
+#home .cta .btn.pri{background:#2563eb!important;border:1px solid #2563eb!important;color:#fff!important}
+#home .cta .btn:not(.pri){background:rgba(15,20,29,.72)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important}
+#home .cta .btn:hover{transform:translateY(-2px)!important}
+/* Clean content cards and restrained blue accents. */
+main h2{color:var(--text)!important;text-shadow:none!important}
+main h2 em,section h2 span,section h2 em{background:none!important;color:var(--accent)!important;-webkit-text-fill-color:currentColor!important}
+main .sub{color:var(--muted)!important}
+main .card,main .extra-card,main .timeline-item,main .s-card,main .contact-direct-item,
+main .project-card,main .about-txt,main .contact-shell,main .skill-cloud{
+ border-radius:12px!important;background:var(--glass)!important;border:1px solid var(--glass-b)!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.035)!important;transition:transform .28s cubic-bezier(.22,.68,.2,1),border-color .28s ease!important;
+}
+html[data-theme="dark"] main .card,html[data-theme="dark"] main .extra-card,html[data-theme="dark"] main .timeline-item,
+html[data-theme="dark"] main .s-card,html[data-theme="dark"] main .contact-direct-item,
+html[data-theme="dark"] main .project-card,html[data-theme="dark"] main .about-txt,
+html[data-theme="dark"] main .contact-shell,html[data-theme="dark"] main .skill-cloud{box-shadow:0 5px 18px rgba(0,0,0,.16)!important}
+main .card:hover,main .extra-card:hover,main .s-card:hover,main .contact-direct-item:hover{transform:translateY(-3px)!important;border-color:var(--accent)!important;box-shadow:0 9px 24px rgba(37,99,235,.09)!important}
+main .btn,main button,main input,main textarea,main select{border-radius:8px!important}
+/* Footer identity and copyright: no enclosing badge or border. */
+footer{background:var(--bg)!important;border-top:1px solid var(--glass-b)!important}
+footer::before{display:none!important}
+.footer-brand{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;font-size:clamp(1.55rem,4vw,2.15rem)!important;font-weight:800!important;letter-spacing:.035em!important;color:var(--text)!important}
+.footer-brand span:first-child{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+.footer-brand span:nth-child(2){color:#3b82f6!important;-webkit-text-fill-color:#3b82f6!important;background:none!important}
+.footer-brand small{color:var(--muted)!important;-webkit-text-fill-color:currentColor!important;background:none!important;font-size:.72rem!important;font-weight:500!important;letter-spacing:.11em!important;animation:none!important}
+footer .ft,.ft.glass{margin-top:10px!important;padding:8px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important}
+.footer-links a,.footer-social a,.footer-share{transition:color .22s ease!important}
+.footer-links a:hover,.footer-social a:hover,.footer-share:hover{color:var(--accent)!important;background:none!important}
+.identity-ribbon{background:var(--glass)!important;border-block:1px solid var(--glass-b)!important}
+.identity-name{color:var(--text)!important}
+.identity-name b{color:var(--accent)!important}
+/* Refined motion: avoid perpetual colour cycling, heavy blur and exaggerated movement. */
+.rv{transition:opacity .65s ease,transform .65s cubic-bezier(.22,.68,.2,1)!important}
+main .card,main .extra-card,main .s-card,main .contact-direct-item{will-change:auto!important}
+#prog{background:var(--accent)!important;box-shadow:none!important}
+::-webkit-scrollbar-thumb{background:#477fe5!important;border-radius:8px}
+:focus-visible{outline-color:var(--accent)!important}
+@media(max-width:760px){
+ #home .night-image::after{background:linear-gradient(90deg,rgba(5,8,13,.82),rgba(5,8,13,.48)),linear-gradient(0deg,rgba(5,8,13,.46),rgba(5,8,13,.12))!important}
+ #home .hero-title{font-size:clamp(3rem,12.5vw,4.9rem)!important}
+ footer .footer-brand{font-size:1.7rem!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
 </body>
