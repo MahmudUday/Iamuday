@@ -2600,6 +2600,39 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
   #welcome .welcome-hi,#welcome .welcome-name span,#welcome .welcome-copy,#welcome .welcome-meta,#welcome .welcome-actions,#welcome .welcome-foot{animation:none!important;opacity:1!important;transform:none!important}
 }
 </style>
+
+<style id="orion-v4-sequential-fullscreen-intro">
+/* Minimal full-viewport greeting inspired by the supplied reference. */
+#welcome{
+  position:fixed!important;inset:0!important;z-index:1200!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+  width:100%;height:100vh;height:100svh;min-height:100vh;min-height:100svh;
+  margin:0!important;padding:24px!important;border:0!important;border-radius:0!important;
+  background:#e7ddda!important;color:#183a43!important;
+  opacity:1;visibility:visible;transform:translate3d(0,0,0);
+  transition:opacity .72s ease,transform .72s cubic-bezier(.22,.7,.2,1),visibility .72s ease!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#welcome::before,#welcome::after{display:none!important;content:none!important}
+#welcome.dismissed{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate3d(0,-2.5%,0)!important}
+#welcome .intro-sequence{position:relative;display:grid;place-items:center;width:100%;min-height:2.2em;text-align:center}
+#welcome .intro-line{
+  grid-area:1/1;margin:0!important;padding:0 12px!important;
+  color:#183a43!important;font-family:Inter,Arial,sans-serif!important;
+  font-size:clamp(2.8rem,10vw,5.2rem)!important;font-weight:300!important;
+  line-height:1.16!important;letter-spacing:-.055em!important;
+  white-space:normal!important;text-align:center!important;
+  opacity:0;visibility:hidden;transform:translate3d(0,22px,0) scale(.985);
+  transition:opacity .48s ease,transform .58s cubic-bezier(.2,.7,.25,1),visibility .48s ease!important;
+  animation:none!important;
+}
+#welcome .intro-line.is-active{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
+body:not(.entered){overflow:hidden!important}
+body:not(.entered) main,body:not(.entered) nav,body:not(.entered) footer,body:not(.entered) #top{visibility:hidden!important}
+@media(max-width:520px){#welcome{padding:18px!important}#welcome .intro-line{font-size:clamp(2.7rem,11vw,4.1rem)!important;letter-spacing:-.045em!important}}
+@media(prefers-reduced-motion:reduce){#welcome,#welcome .intro-line{transition:none!important;transform:none!important}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -2607,26 +2640,12 @@ html.reduce-motion #social .s-card,html.reduce-motion #contact .contact-shell{
 <div id="prog"></div>
 <div id="glow"></div>
 
-<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-name" aria-describedby="welcome-copy">
-  <div class="welcome-topline"><a class="welcome-brand" href="#home">ORION<span>GRAPHY</span></a><button id="welcome-lang" type="button" aria-label="Change welcome language" data-aria="change_welcome_language">BN</button></div>
-  <div class="welcome-layout">
-    <div class="welcome-copycol">
-      <div class="welcome-kicker"><span class="welcome-dot"></span><span id="welcome-kicker-text">A PERSONAL SPACE</span></div>
-      <p class="welcome-greeting" id="welcome-greeting"><span class="welcome-hi">Hi!</span></p>
-      <h1 class="welcome-name" id="welcome-name"><span class="welcome-im">I’m</span><span class="welcome-person">Mahmud Uday</span><span class="welcome-period">.</span></h1>
-      <p class="welcome-copy" id="welcome-copy">A chemist by profession, a hobby photographer by passion, and a curious mind exploring creativity, technology and stories.</p>
-      <div class="welcome-meta" id="welcome-meta"><span>Hobby Photographer</span><span>Creative Explorer</span><span>Bangladesh</span></div>
-      <div class="welcome-actions"><button id="welcome-pull" type="button" aria-label="Enter the website"><span id="welcome-enter-label">Explore my world</span><b aria-hidden="true">↗</b></button><span class="welcome-foot" id="welcome-foot">BANGLADESH · ORION GRAPHY</span></div>
-      <div class="welcome-loader" id="welcome-loader" role="status" aria-live="polite" aria-hidden="true"><span class="welcome-loader-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="welcome-loader-label">Preparing your experience</span></div>
-    </div>
-    <div class="welcome-visual" aria-label="Mahmud Uday portrait">
-      <div class="welcome-visual-orbit orbit-one"></div><div class="welcome-visual-orbit orbit-two"></div>
-      <div class="welcome-photo-frame"><img src="images/profile.jpg" alt="Mahmud Uday" loading="eager" decoding="async" onerror="this.style.display='none'"><div class="welcome-photo-overlay"></div></div>
-      <div class="welcome-photo-caption"><span class="caption-dot"></span><span>PERSONAL PORTFOLIO</span><b>01 / 01</b></div>
-      <div class="welcome-stamp">MU<br><small>ORION GRAPHY</small></div>
-    </div>
+<div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Mahmud Uday’s world">
+  <div class="intro-sequence" aria-live="polite" aria-atomic="true">
+    <p class="intro-line is-active" data-intro="0">Hi!</p>
+    <p class="intro-line" data-intro="1">I am Uday!</p>
+    <p class="intro-line" data-intro="2">Welcome to my world...</p>
   </div>
-  <span class="welcome-bottom-note">A LITTLE ABOUT ME <i>✳</i> A LOT TO EXPLORE</span>
 </div>
 
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
@@ -2987,29 +3006,10 @@ let lang=store.get("lang")||"en", theme=store.get("theme")||"dark", cur="all", v
 const LIMIT=6;
 let ri=0;const rw=$("#roleword");
 
-/* ---------- welcome screen language + enter ---------- */
-const welcomeCopy={
- en:{kicker:"WELCOME TO MY WORLD",greeting:"Hi!",copy:"A chemist by profession, a hobby photographer by passion, and a curious mind exploring creativity, technology and stories.",meta:["Hobby Photographer","Creative Explorer","Bangladesh"],enter:"Explore my world",foot:"BANGLADESH · ORION GRAPHY",toggle:"BN"},
- bn:{kicker:"আমার জগতে স্বাগতম",greeting:"হ্যালো!",copy:"পেশায় একজন কেমিস্ট, ভালোবাসায় শখের আলোকচিত্রী। সৃজনশীলতা, প্রযুক্তি আর জীবনের গল্প জানতে ও শিখতে ভালোবাসি।",meta:["শখের আলোকচিত্রী","সৃজনশীল অন্বেষণ","বাংলাদেশ"],enter:"আমার জগৎ ঘুরে দেখো",foot:"বাংলাদেশ · অরিয়ন গ্রাফি",toggle:"EN"}
-};
-function updateWelcome(){
-  const d=welcomeCopy[lang]||welcomeCopy.en;
-  $("#welcome-kicker-text").textContent=d.kicker;
-  $("#welcome-greeting").innerHTML=`<span class="welcome-hi">${d.greeting}</span>`;
-  $("#welcome-name").innerHTML=lang==="bn"
-    ?'<span class="welcome-im">আমি</span><span class="welcome-person">মাহমুদ উদয়</span><span class="welcome-period">।</span>'
-    :'<span class="welcome-im">I’m</span><span class="welcome-person">Mahmud Uday</span><span class="welcome-period">.</span>';
-  $("#welcome-copy").textContent=d.copy;
-  $("#welcome-meta").innerHTML=d.meta.map(x=>`<span>${x}</span>`).join("");
-  $("#welcome-pull").setAttribute("aria-label",d.enter);
-  $("#welcome-enter-label").textContent=d.enter;
-  $("#welcome-foot").textContent=d.foot;
-  $("#welcome-lang").textContent=d.toggle;
-  $("#welcome-loader-label").textContent=lang==="bn"?"আপনার অভিজ্ঞতা প্রস্তুত হচ্ছে":"PREPARING YOUR EXPERIENCE";
-}
+/* ---------- minimal sequential welcome intro ---------- */
 function enterWebsite(){
   const screen=$("#welcome");
-  if(document.body.classList.contains("entered"))return;
+  if(!screen||document.body.classList.contains("entered"))return;
   document.body.classList.add("entered","ready");
   screen.classList.add("dismissed");
   screen.setAttribute("aria-hidden","true");
@@ -3017,29 +3017,28 @@ function enterWebsite(){
   const home=$("#home");
   home.setAttribute("tabindex","-1");
   home.focus({preventScroll:true});
-  requestAnimationFrame(()=>{
-    const heroItems=$$("#home .rv");
-    heroItems.forEach(el=>el.classList.add("in"));
-  });
-  setTimeout(()=>screen.remove(),680);
+  requestAnimationFrame(()=>{$$("#home .rv").forEach(el=>el.classList.add("in"));});
+  setTimeout(()=>screen.remove(),760);
 }
-updateWelcome();
 (()=>{
-  const screen=$("#welcome"),loader=$("#welcome-loader");
-  if(!screen||!loader)return;
-  let hidden=false;
-  const hide=()=>{if(hidden)return;hidden=true;screen.classList.remove("loading");loader.setAttribute("aria-hidden","true")};
-  const show=()=>{if(hidden||document.readyState==="complete")return;screen.classList.add("loading");loader.setAttribute("aria-hidden","false")};
-  if(document.readyState==="complete")hide();
-  else{
-    const delayed=window.setTimeout(show,900);
-    window.addEventListener("load",()=>{window.clearTimeout(delayed);hide()},{once:true});
-    window.setTimeout(hide,6500);
-  }
+  const screen=$("#welcome");
+  if(!screen)return;
+  const lines=$$("#welcome .intro-line");
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hold=reduced?620:1120;
+  let index=0;
+  const advance=()=>{
+    if(index<lines.length-1){
+      lines[index].classList.remove("is-active");
+      index++;
+      lines[index].classList.add("is-active");
+      window.setTimeout(advance,hold);
+    }else{
+      window.setTimeout(enterWebsite,reduced?500:1350);
+    }
+  };
+  window.setTimeout(advance,hold);
 })();
-$("#welcome-lang").addEventListener("click",()=>{lang=lang==="en"?"bn":"en";store.set("lang",lang);applyLang();updateWelcome()});
-const pullControl=$("#welcome-pull");
-pullControl.addEventListener("click",enterWebsite);
 $(".skip-link").addEventListener("click",enterWebsite);
 $("#welcome").addEventListener("keydown",e=>{if(e.key==="Escape")e.preventDefault()});
 
@@ -3600,7 +3599,7 @@ html.motion-off .welcome-shell,html.reduce-motion .welcome-shell{animation:none!
 
 <!-- ORION GRAPHY V4.0.0 — Colourful rounded polish -->
 
-<style id="orion-v4000-colour-rounding-welcome">
+<style id="orion-v4010-colour-rounding-welcome">
 :root{--orion-coral:#ff7f9d;--orion-violet:#a78bfa;--orion-cyan:#54dce8;--orion-blue:#78a8ff;--orion-mint:#67e5c0;--orion-amber:#ffc477}
 .welcome-name{background-image:linear-gradient(105deg,#65e7ed 0%,#78a9ff 21%,#c18aff 43%,#ff8eae 63%,#ffd27d 81%,#65e7c4 100%)!important;background-size:260% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:ogWelcomeColour 8s ease-in-out infinite alternate!important;text-shadow:0 3px 0 rgba(40,67,91,.72),0 8px 0 rgba(27,49,70,.38),0 17px 28px rgba(0,0,0,.32)!important}
 @keyframes ogWelcomeColour{to{background-position:100% 50%}}
