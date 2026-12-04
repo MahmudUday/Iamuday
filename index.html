@@ -2681,10 +2681,10 @@ footer .visits{background:transparent!important;border:0!important;}
 
 
 <style id="orion-v406-agencyfb-and-reveal-fix">
-/* V4.0.6: AGENCYFB typography (local font when installed) and reliable section reveal. */
+/* V4.0.8: Load the repository-hosted Agency FB font for every visitor. */
 @font-face{
   font-family:"AGENCYFB";
-  src:local("Agency FB"),local("AGENCYFB");
+  src:url("./fonts/AgencyFB.ttf") format("truetype");
   font-style:normal;
   font-weight:100 900;
   font-display:swap;
@@ -2930,7 +2930,8 @@ body.entered .rv.in{opacity:1!important;transform:translate3d(0,0,0)!important;v
     <div class="footer-brand"><span data-i="mahmud">MAHMUD</span> <span data-i="uday">UDAY</span><small data-i="founder">Founder of ORION GRAPHY</small></div>
     
     
-    <div class="ft glass">© <span id="yr"></span>&nbsp;<span data-i="full_name">Mahmud Uday</span><svg class="vb" aria-label="Verified" data-aria="verified"><use href="#vbadge"/></svg>&nbsp;· <span data-i="orion_graphy">Orion Graphy</span>.&nbsp;<span data-i="rights">All rights reserved.</span></div>
+    <div class="ft">© <span id="yr"></span>&nbsp;<span data-i="full_name">Mahmud Uday</span><svg class="vb" aria-label="Verified" data-aria="verified"><use href="#vbadge"/></svg>&nbsp;· <span data-i="orion_graphy">Orion Graphy</span>.&nbsp;<span data-i="rights">All rights reserved.</span></div>
+    <div class="visits" aria-live="polite"><span data-i="total_visitors">Total visitors</span><strong id="vcount" aria-busy="true">—</strong></div>
   </div>
 </footer>
 
@@ -3078,9 +3079,14 @@ function enterWebsite(){
   home.setAttribute("tabindex","-1");
   home.focus({preventScroll:true});
   requestAnimationFrame(()=>{
-    /* The reveal observer was initialized while the page was visibility:hidden.
-       Explicitly reveal all static content once the welcome screen is dismissed. */
-    $$(".rv").forEach(el=>el.classList.add("in"));
+    /* Re-arm the original IntersectionObserver after the welcome overlay is dismissed.
+       Do not force .in: each section must keep its normal scroll reveal animation. */
+    $$(".rv").filter(el=>!el.closest("#home")).forEach(el=>{
+      el.classList.remove("in");
+      io.unobserve(el);
+      io.observe(el);
+    });
+    $$("#grid .item.rv").forEach(el=>{io.unobserve(el);io.observe(el)});
   });
   setTimeout(()=>screen.remove(),760);
 }
@@ -3934,7 +3940,7 @@ footer::before,footer::after{display:none!important;content:none!important}
 .footer-brand span:first-child{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;background:none!important}
 .footer-brand span:nth-child(2){color:#3b82f6!important;-webkit-text-fill-color:#3b82f6!important;background:none!important}
 .footer-brand small{display:block!important;margin:10px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;font-size:.76rem!important;letter-spacing:.12em!important;font-weight:550!important}
-footer .footer-links,footer .footer-social,footer .visits{display:none!important}
+footer .footer-links,footer .footer-social{display:none!important}
 footer .ft,footer .ft.glass{display:block!important;width:auto!important;max-width:100%!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:.82rem!important;line-height:1.7!important;text-align:center!important}
 footer .ft::before,footer .ft::after{display:none!important;content:none!important}
 footer .ft [data-i="full_name"]{color:var(--text)!important}
@@ -3944,6 +3950,22 @@ footer .ft .vb{vertical-align:middle!important}
 #skills .extra-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:760px){#services .srv{grid-template-columns:1fr!important}#skills .extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){#skills .extra-grid{grid-template-columns:1fr!important}}
+</style>
+
+
+<style id="orion-v407-reveal-footer-fix">
+/* V4.0.7: preserve scroll reveals after intro and restore a clean, functional footer. */
+body.entered footer{background:var(--bg)!important;background-image:none!important;border:0!important;border-top:0!important;box-shadow:none!important;}
+body.entered footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:15px!important;}
+body.entered footer .footer-brand{margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
+body.entered footer .ft,body.entered footer .ft.glass{display:block!important;margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--muted)!important;}
+body.entered footer .ft::before,body.entered footer .ft::after{display:none!important;content:none!important;}
+body.entered footer .visits{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;font-size:.8rem!important;}
+body.entered footer .visits strong{font:inherit!important;font-weight:700!important;color:var(--text)!important;}
+/* Keep the original in-view animation: items become visible only after the observer fires. */
+body.entered .rv{visibility:visible;}
+body.entered .rv:not(.in){opacity:0;}
+@media(prefers-reduced-motion:reduce){body.entered .rv{opacity:1!important;transform:none!important;}}
 </style>
 
 </body>
