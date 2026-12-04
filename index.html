@@ -4377,5 +4377,208 @@ section h2::after{
 }
 </style>
 
+
+<style id="orion-v412-hard-fix-roles-neutral-surfaces">
+/* V4.1.2 — hard override for welcome role visibility, blue panels and navbar surface. */
+
+/* Welcome: keep the full role list visible whenever the I am Uday line is active.
+   The name keeps its entrance animation; the subtitle is guaranteed not to remain hidden. */
+#welcome .intro-line.intro-name.is-active .intro-role-list{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+  -webkit-animation:none!important;
+  color:rgba(235,239,244,.88)!important;
+  max-width:min(90vw,1000px)!important;
+  margin:clamp(9px,1.5vh,16px) auto 0!important;
+  font-size:clamp(1.08rem,2.2vw,1.6rem)!important;
+  line-height:1.55!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+#welcome .intro-line.intro-name.is-active{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  min-height:0!important;
+}
+#welcome .intro-sequence{
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+#welcome .intro-name-main{
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+@media(max-width:600px){
+  #welcome .intro-line.intro-name.is-active .intro-role-list{
+    max-width:90vw!important;
+    font-size:1.03rem!important;
+    line-height:1.65!important;
+  }
+}
+
+/* Top controls: remove every possible blue fill, including glass layers and pseudo-elements. */
+html body nav#nav,
+html body nav#nav.glass,
+html body nav#nav::before,
+html body nav#nav::after,
+html body nav#nav.glass::before,
+html body nav#nav.glass::after{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body nav#nav{
+  position:fixed!important;
+  inset:0 0 auto 0!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-height:60px!important;
+  margin:0!important;
+  border-radius:0!important;
+  padding:9px clamp(14px,3vw,48px)!important;
+  transform:translate3d(0,-120px,0);
+}
+html body nav#nav .logo,
+html body nav#nav .tools,
+html body nav#nav .btn-i,
+html body nav#nav .language-switch,
+html body nav#nav .theme-switch,
+html body nav#nav .lang,
+html body nav#nav .theme{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body nav#nav .btn-i{
+  border-color:rgba(255,255,255,.18)!important;
+}
+html[data-theme="light"] body nav#nav .btn-i{
+  border-color:rgba(20,25,35,.18)!important;
+}
+body.ready nav#nav{transform:translate3d(0,0,0)!important}
+
+/* Replace remaining blue/cyan/violet card and section surfaces with neutral translucent
+   black/white surfaces. Keep photographic imagery, text and small blue identity accents. */
+html body main .glass,
+html body main .card,
+html body main .extra-card,
+html body main .timeline-group,
+html body main .project-card,
+html body main .contact-shell,
+html body main .about-txt,
+html body main .skill-cloud,
+html body main .s-card,
+html body main .contact-direct-item,
+html body main .role,
+html body main .skill-chip,
+html body main .tag,
+html body main .hud-bar,
+html body main .mini-icon,
+html body main .si,
+html body main .project-tags span,
+html body main .filter-btn,
+html body main .filters button,
+html body main .contact-kicker,
+html body main .contact-form-wrap,
+html body main .timeline-item,
+html body main .timeline-content,
+html body main .srv>.card{
+  background:rgba(255,255,255,.035)!important;
+  background-color:rgba(255,255,255,.035)!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html[data-theme="light"] body main .glass,
+html[data-theme="light"] body main .card,
+html[data-theme="light"] body main .extra-card,
+html[data-theme="light"] body main .timeline-group,
+html[data-theme="light"] body main .project-card,
+html[data-theme="light"] body main .contact-shell,
+html[data-theme="light"] body main .about-txt,
+html[data-theme="light"] body main .skill-cloud,
+html[data-theme="light"] body main .s-card,
+html[data-theme="light"] body main .contact-direct-item,
+html[data-theme="light"] body main .role,
+html[data-theme="light"] body main .skill-chip,
+html[data-theme="light"] body main .tag,
+html[data-theme="light"] body main .hud-bar,
+html[data-theme="light"] body main .mini-icon,
+html[data-theme="light"] body main .si,
+html[data-theme="light"] body main .project-tags span,
+html[data-theme="light"] body main .filter-btn,
+html[data-theme="light"] body main .filters button,
+html[data-theme="light"] body main .contact-kicker,
+html[data-theme="light"] body main .contact-form-wrap,
+html[data-theme="light"] body main .timeline-item,
+html[data-theme="light"] body main .timeline-content,
+html[data-theme="light"] body main .srv>.card{
+  background:rgba(20,25,35,.025)!important;
+  background-color:rgba(20,25,35,.025)!important;
+  background-image:none!important;
+  border-color:rgba(20,25,35,.14)!important;
+  box-shadow:none!important;
+}
+
+/* Specific old gradient surfaces that were using stronger selectors. */
+html body #home .tag,
+html body #home .hud-bar,
+html body #home .cta .btn.pri,
+html body #home .cta .btn:not(.pri),
+html body #services .si,
+html body #skills .mini-icon,
+html body #contact .contact-kicker,
+html body #gallery .filters button,
+html body #gallery .filter-btn,
+html body #projects .project-tags span{
+  background:rgba(255,255,255,.045)!important;
+  background-color:rgba(255,255,255,.045)!important;
+  background-image:none!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:none!important;
+}
+html[data-theme="light"] body #home .tag,
+html[data-theme="light"] body #home .hud-bar,
+html[data-theme="light"] body #home .cta .btn.pri,
+html[data-theme="light"] body #home .cta .btn:not(.pri),
+html[data-theme="light"] body #services .si,
+html[data-theme="light"] body #skills .mini-icon,
+html[data-theme="light"] body #contact .contact-kicker,
+html[data-theme="light"] body #gallery .filters button,
+html[data-theme="light"] body #gallery .filter-btn,
+html[data-theme="light"] body #projects .project-tags span{
+  background:rgba(20,25,35,.035)!important;
+  background-color:rgba(20,25,35,.035)!important;
+  background-image:none!important;
+  border-color:rgba(20,25,35,.16)!important;
+  box-shadow:none!important;
+}
+
+/* Neutralize blue glows cast by decorative backgrounds, without touching content photos. */
+html body .bg::after,
+html body #welcome::before,
+html body #welcome::after{
+  background-image:none!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body>
 </html>
