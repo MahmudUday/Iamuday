@@ -2679,6 +2679,28 @@ footer .visits{background:transparent!important;border:0!important;}
 @media(max-width:520px){#welcome .intro-line.intro-name{font-size:clamp(3.15rem,14vw,5.1rem)!important;}#welcome .intro-role-list{max-width:340px!important;font-size:.92rem!important;line-height:1.6!important;}}
 </style>
 
+
+<style id="orion-v406-agencyfb-and-reveal-fix">
+/* V4.0.6: AGENCYFB typography (local font when installed) and reliable section reveal. */
+@font-face{
+  font-family:"AGENCYFB";
+  src:local("Agency FB"),local("AGENCYFB");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+html,body{font-family:"AGENCYFB","Agency FB","Arial Narrow",Arial,sans-serif!important}
+body:not(.bn) *:not(svg):not(path):not(i):not([class*="icon"]):not([class*="fa-"]){
+  font-family:"AGENCYFB","Agency FB","Arial Narrow",Arial,sans-serif!important;
+}
+/* Agency FB has no Bengali glyph coverage; preserve readable Bengali fallback. */
+body.bn,body.bn *:not(svg):not(path):not(i):not([class*="icon"]):not([class*="fa-"]){
+  font-family:"Noto Sans Bengali","Hind Siliguri","AGENCYFB",sans-serif!important;
+}
+/* Once the intro is gone, no static section may remain hidden behind an un-fired observer. */
+body.entered .rv.in{opacity:1!important;transform:translate3d(0,0,0)!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){body.entered .rv{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -3055,7 +3077,11 @@ function enterWebsite(){
   const home=$("#home");
   home.setAttribute("tabindex","-1");
   home.focus({preventScroll:true});
-  requestAnimationFrame(()=>{$$("#home .rv").forEach(el=>el.classList.add("in"));});
+  requestAnimationFrame(()=>{
+    /* The reveal observer was initialized while the page was visibility:hidden.
+       Explicitly reveal all static content once the welcome screen is dismissed. */
+    $$(".rv").forEach(el=>el.classList.add("in"));
+  });
   setTimeout(()=>screen.remove(),760);
 }
 (()=>{
