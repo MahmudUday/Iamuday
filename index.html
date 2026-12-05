@@ -2926,7 +2926,13 @@ body.entered .rv.in{opacity:1!important;transform:translate3d(0,0,0)!important;v
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-note" aria-label="Orion Graphy note"><span class="footer-note-mark" aria-hidden="true">✦</span><span data-i="footer_note">A little space for moments, ideas &amp; experiments.</span></div>
+    <div class="footer-note" aria-label="Personal note">
+        <span class="footer-note-mark" aria-hidden="true">✦</span>
+        <span class="footer-note-copy">
+          <span data-i="footer_note">A little space for moments, ideas &amp; experiments.</span>
+          <span class="footer-note-quote">“I am whatever I am,<br>Only Allah can judge me.”</span>
+        </span>
+      </div>
     <div class="footer-brand"><span data-i="mahmud">MAHMUD</span> <span data-i="uday">UDAY</span><small data-i="founder">Founder of ORION GRAPHY</small></div>
     
     
@@ -4761,6 +4767,24 @@ body.entered footer{background:transparent!important;background-image:none!impor
 @media(max-width:760px){body.entered footer .footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important}body.entered footer .footer-note{order:4;justify-self:center;align-self:center;max-width:300px;text-align:center;justify-content:center;font-size:.78rem}body.entered footer .footer-brand{order:1}body.entered footer .ft{order:2}body.entered footer .visits{order:3}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){main .card,main .extra-card,main .timeline-item,main .project-card,main .contact-direct-item{transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .42s ease,box-shadow .42s ease!important}}
 @media(prefers-reduced-motion:reduce){#social .s-card,#social .s-card .ic{transition:none!important}}
+</style>
+
+
+<style>
+/* V4.1.5 — footer quote, bright social icons, subtle title glow */
+body.entered footer .footer-note{grid-column:1!important;grid-row:1 / span 3!important;justify-self:start!important;align-self:center!important;width:100%!important;max-width:320px!important;margin:0!important;padding:0!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;gap:11px!important;text-align:left!important}
+body.entered footer .footer-note-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-width:0!important;text-align:left!important}
+body.entered footer .footer-note-quote{display:block!important;color:var(--text)!important;font-size:.82rem!important;line-height:1.55!important;font-style:italic!important;letter-spacing:.012em!important;opacity:.9!important;text-shadow:0 0 12px rgba(225,232,242,.13)!important}
+#social .s-card,#social .s-card .ic,#social .s-card .ic svg{opacity:1!important;filter:none!important;mix-blend-mode:normal!important}
+#social .s-card .ic{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;padding:0!important}
+#social .s-card .ic svg{display:block!important;width:100%!important;height:100%!important;visibility:visible!important}
+#social .s-card:hover .ic{filter:drop-shadow(0 0 9px rgba(230,235,245,.45))!important}
+main section>h2,main section>.section-head h2,main section h3.timeline-heading,main section .section-title,main section .section-heading,#home .hero-title,#home #hero-greeting,#home #hero-time-kicker{text-shadow:0 0 7px rgba(235,240,248,.22),0 0 17px rgba(220,228,240,.13)!important}
+#home #hero-greeting{filter:drop-shadow(0 0 8px rgba(230,238,248,.19))!important}
+#home #hero-time-kicker{text-shadow:0 0 8px rgba(235,240,248,.23),0 0 18px rgba(220,228,240,.14)!important}
+html[data-theme="light"] main section>h2,html[data-theme="light"] main section>.section-head h2,html[data-theme="light"] main section h3.timeline-heading,html[data-theme="light"] main section .section-title,html[data-theme="light"] main section .section-heading,html[data-theme="light"] #home .hero-title,html[data-theme="light"] #home #hero-greeting,html[data-theme="light"] #home #hero-time-kicker{text-shadow:0 0 6px rgba(35,35,35,.18),0 0 14px rgba(35,35,35,.10)!important}
+html[data-theme="light"] #home #hero-greeting{filter:drop-shadow(0 0 7px rgba(35,35,35,.14))!important}
+@media(max-width:760px){body.entered footer .footer-note{grid-column:1 / -1!important;grid-row:auto!important;justify-self:center!important;align-self:auto!important;max-width:100%!important;text-align:center!important}body.entered footer .footer-note-copy{align-items:center!important;text-align:center!important}}
 </style>
 
 </body>
