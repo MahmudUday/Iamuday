@@ -3870,6 +3870,48 @@ html[data-theme="light"] body.entered footer .footer-brand > span[data-i="uday"]
 body.entered footer .footer-note{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 body.entered footer .footer-note-copy{align-items:center!important;text-align:center!important}
 }
+
+/* ==================== [50] dynamic UI layer (compositor-only motion) ==================== */
+:root{--dp-a:#75dce9;--dp-b:#91aaff;--dp-c:#d49aff;--dyn-ease:cubic-bezier(.22,.8,.24,1)}
+html[data-daypart="morning"]{--dp-a:#ffb36b;--dp-b:#ff7e8a;--dp-c:#ffd98a}
+html[data-daypart="afternoon"]{--dp-a:#5fe0f0;--dp-b:#4f9dff;--dp-c:#9ef0d2}
+html[data-daypart="evening"]{--dp-a:#ff9a6b;--dp-b:#c97bff;--dp-c:#ffcf8a}
+html[data-daypart="night"]{--dp-a:#75dce9;--dp-b:#91aaff;--dp-c:#d49aff}
+/* 1 + 11: progress bar follows the time-of-day palette */
+html #prog{background:linear-gradient(90deg,var(--dp-a),var(--dp-b),var(--dp-c))!important;will-change:transform}
+html body #home #hero-greeting{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--dp-a) 38%,transparent))!important}
+/* 4: slow hero zoom (individual scale property, composited) */
+#home .night-image{will-change:transform;animation:dynZoom 30s ease-in-out infinite alternate}
+@keyframes dynZoom{from{scale:1.03}to{scale:1.1}}
+/* 3 + 7: gradient ring + cursor spotlight on cards */
+.dyn-fx{position:absolute!important;inset:0;border-radius:inherit;pointer-events:none;z-index:3;transform:none!important}
+.dyn-fx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;opacity:0;transition:opacity .45s var(--dyn-ease);
+  background:linear-gradient(135deg,var(--dp-a),var(--dp-b) 50%,var(--dp-c));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dyn-fx::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--dp-a) 16%,transparent),transparent 70%)}
+.dyn-host:hover>.dyn-fx::before,.dyn-host:focus-within>.dyn-fx::before{opacity:.9}
+@media(hover:hover) and (pointer:fine){.dyn-host:hover>.dyn-fx::after{opacity:1}}
+/* 5: section title reveal */
+.dyn-ch{display:inline-block;opacity:0;transform:translate3d(0,.45em,0);animation:dynCh .6s var(--dyn-ease) forwards;will-change:transform,opacity}
+@keyframes dynCh{to{opacity:1;transform:none}}
+/* 8: theme circle reveal */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+/* 10: richer gallery hover */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  #gallery #grid .item:hover img{transform:translateZ(9px) scale(1.06)!important}
+  #gallery #grid .item .cap{transition:opacity .35s var(--dyn-ease),transform .45s var(--dyn-ease)!important}
+}
+#gallery #grid .item .cap{transform:translate3d(0,18px,0)}
+#gallery #grid .item:hover .cap,#gallery #grid .item:focus-visible .cap{transform:none!important}
+/* 12: button shine on the compositor */
+html .btn::before{left:-60%!important;transform:translate3d(0,0,0) skewX(-20deg)!important;transition:transform .85s var(--dyn-ease)!important;
+  background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--dp-c) 30%,rgba(255,255,255,.35)),transparent)!important}
+html .btn:hover::before{left:-60%!important;transform:translate3d(340%,0,0) skewX(-20deg)!important}
+/* respect reduced motion + site motion settings */
+@media(prefers-reduced-motion:reduce){#home .night-image,.dyn-ch{animation:none!important;opacity:1;transform:none}}
+html.reduce-motion #home .night-image,html.motion-off #home .night-image,html.reduce-motion .dyn-ch,html.motion-off .dyn-ch{animation:none!important;opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -4767,5 +4809,73 @@ $$(".rv").filter(e=>!e.closest("#home")).forEach((e,i)=>{
  });
 })();
 </script>
+<script id="orion-dynamic-ui">
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||root.classList.contains("reduce-motion")||root.classList.contains("motion-off");
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* 1: time-of-day palette (Bangladesh time) */
+const hourFmt=new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"Asia/Dhaka"});
+function daypart(){const h=Number(hourFmt.format(new Date()))%24;root.dataset.daypart=h>=5&&h<12?"morning":h>=12&&h<16?"afternoon":h>=16&&h<21?"evening":"night"}
+daypart();setInterval(daypart,60000);
+/* 4: hero parallax, only while hero is on screen */
+const hero=$("#home"),img=$("#home .night-image");let heroOn=true,tk=false,lastY=-1;
+if(hero&&img){
+  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting},{rootMargin:"100px"}).observe(hero);
+  const upd=()=>{tk=false;if(!heroOn||reduced())return;const y=Math.round(Math.min(scrollY,innerHeight*1.2)*.22);if(y!==lastY){lastY=y;img.style.translate=`0 ${y}px`}};
+  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+}
+/* 3 + 7: card ring + spotlight */
+$$("#services .srv>.card,#skills .extra-grid>.extra-card,#projects .project-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card").forEach(el=>{
+  if(el.querySelector(":scope>.dyn-fx"))return;
+  if(getComputedStyle(el).position==="static")el.style.position="relative";
+  el.classList.add("dyn-host");const fx=document.createElement("span");fx.className="dyn-fx";fx.setAttribute("aria-hidden","true");el.appendChild(fx);
+  if(!fine)return;let raf=0,mx=0,my=0;
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;fx.style.setProperty("--mx",mx+"px");fx.style.setProperty("--my",my+"px")})},{passive:true});
+});
+/* 5: section titles reveal letter by letter (words in Bangla) */
+const seg=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+function split(h){
+  if(reduced()||h.dataset.dynBusy)return;h.dataset.dynBusy="1";const orig=h.innerHTML,bn=root.lang==="bn";let n=0;
+  const walk=node=>{[...node.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=bn?c.textContent.split(/(\s+)/):(seg?[...seg.segment(c.textContent)].map(s=>s.segment):[...c.textContent]);
+      const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+        const s=document.createElement("span");s.className="dyn-ch";s.style.animationDelay=(n++*(bn?90:38))+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
+    else if(c.nodeType===1)walk(c)})};
+  walk(h);setTimeout(()=>{h.innerHTML=orig;delete h.dataset.dynBusy},n*(bn?90:38)+700);
+}
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);split(e.target)}}),{threshold:.6});
+$$("main section h2.rv").forEach(h=>hio.observe(h));
+/* 6: visitor counter counts up */
+const vc=$("#vcount"),visits=$(".visits");
+if(vc&&visits){
+  const toNum=t=>{const d=String(t).replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/\D/g,"");return d?Number(d):null};
+  let done=false,seen=false,animating=false;
+  const run=()=>{const target=toNum(vc.textContent);if(done||!seen||target===null||reduced())return;done=true;animating=true;
+    const loc=root.lang==="bn"?"bn-BD":"en-US",t0=performance.now(),dur=1300;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(target*(1-Math.pow(1-k,3)));vc.textContent=v.toLocaleString(loc);if(k<1)requestAnimationFrame(step);else animating=false};requestAnimationFrame(step)};
+  new MutationObserver(()=>{if(!animating)run()}).observe(vc,{childList:true,characterData:true,subtree:true});
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){seen=true;run()}},{threshold:.5}).observe(visits);
+}
+/* 8: circular theme reveal from the theme button */
+const tb=$("#theme");
+if(tb&&typeof tb.onclick==="function"){const orig=tb.onclick;
+  tb.onclick=e=>{if(!document.startViewTransition||reduced())return orig.call(tb,e);
+    const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const t=document.startViewTransition(()=>orig.call(tb,e));
+    t.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:560,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})}}
+/* 9: gallery photo grows from its tile into the viewer */
+if(typeof window.openLb==="function"){const origOpen=window.openLb;
+  window.openLb=function(i){const tile=document.querySelector(`#grid .item[data-index="${i}"] img`),r0=tile&&tile.getBoundingClientRect();
+    origOpen.apply(this,arguments);if(!r0||!r0.width||reduced())return;
+    const im=document.getElementById("lbPhoto");if(!im)return;
+    const go=()=>{const r1=im.getBoundingClientRect();if(!r1.width)return;
+      const s=Math.max(r0.width/r1.width,r0.height/r1.height),dx=(r0.left+r0.width/2)-(r1.left+r1.width/2),dy=(r0.top+r0.height/2)-(r1.top+r1.height/2);
+      im.animate([{transform:`translate3d(${dx}px,${dy}px,0) scale(${s})`,opacity:.6},{transform:"none",opacity:1}],{duration:440,easing:"cubic-bezier(.2,.8,.2,1)"})};
+    if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener("load",()=>requestAnimationFrame(go),{once:true})}}
+})();
+</script>
+
 </body>
 </html>
