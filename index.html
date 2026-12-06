@@ -4823,5 +4823,31 @@ html[data-theme="light"] #home #hero-greeting{filter:drop-shadow(0 0 7px rgba(35
 @media(max-width:760px){body.entered footer .footer-note{grid-column:1 / -1!important;grid-row:auto!important;justify-self:center!important;align-self:auto!important;max-width:100%!important;text-align:center!important}body.entered footer .footer-note-copy{align-items:center!important;text-align:center!important}}
 </style>
 
+
+<style id="orion-v416-footer-identity-final">
+/* Final footer identity colour fix: MAHMUD white, UDAY blue.
+   Explicit theme rules and -webkit-text-fill-color prevent earlier overrides. */
+html body.entered footer .footer-brand > span[data-i="mahmud"],
+html[data-theme="dark"] body.entered footer .footer-brand > span[data-i="mahmud"],
+html[data-theme="light"] body.entered footer .footer-brand > span[data-i="mahmud"]{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:none!important;
+  background-image:none!important;
+}
+html body.entered footer .footer-brand > span[data-i="uday"],
+html[data-theme="dark"] body.entered footer .footer-brand > span[data-i="uday"],
+html[data-theme="light"] body.entered footer .footer-brand > span[data-i="uday"]{
+  color:#3b82f6!important;
+  -webkit-text-fill-color:#3b82f6!important;
+  background:none!important;
+  background-image:none!important;
+}
+@media(max-width:760px){
+  html body.entered footer .footer-brand > span[data-i="mahmud"]{-webkit-text-fill-color:#ffffff!important;color:#ffffff!important}
+  html body.entered footer .footer-brand > span[data-i="uday"]{-webkit-text-fill-color:#3b82f6!important;color:#3b82f6!important}
+}
+</style>
+
 </body>
 </html>
