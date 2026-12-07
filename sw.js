@@ -1,4 +1,4 @@
-const CACHE_VERSION = "orion-v4600";
+const CACHE_VERSION = "orion-v4700";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.ttf"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
