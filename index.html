@@ -3913,6 +3913,48 @@ html .btn:hover::before{left:-60%!important;transform:translate3d(340%,0,0) skew
 @media(prefers-reduced-motion:reduce){#home .night-image,.dyn-ch{animation:none!important;opacity:1;transform:none}}
 html.reduce-motion #home .night-image,html.motion-off #home .night-image,html.reduce-motion .dyn-ch,html.motion-off .dyn-ch{animation:none!important;opacity:1!important;transform:none!important}
 </style>
+
+<style id="v44-motion-intro">
+/* v4.4: instant section reveals */
+html body section>h2.rv,html body section>.sub.rv{transition-delay:0s!important}
+html body .dyn-ch{animation-duration:.42s!important}
+/* v4.4: dynamic welcome intro (opacity/transform only) */
+html body #welcome#welcome{background:#04030a!important;font-family:"AGENCYFB","Agency FB","Hind Siliguri","Arial Narrow",Arial,sans-serif!important;transition:opacity .52s ease,visibility .52s ease!important}
+#welcome#welcome::before,#welcome#welcome::after{display:none!important}
+#welcome .wx-aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#welcome .wx-aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.42;will-change:transform;transform:translate3d(0,0,0)}
+#welcome .wx-aura i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(124,92,255,.75),transparent);animation:wxA 9s ease-in-out infinite alternate}
+#welcome .wx-aura i:nth-child(2){right:-28vmax;bottom:-32vmax;background:radial-gradient(closest-side,rgba(34,211,238,.6),transparent);animation:wxB 11s ease-in-out infinite alternate}
+#welcome .wx-aura i:nth-child(3){left:20vw;top:35vh;width:48vmax;height:48vmax;background:radial-gradient(closest-side,rgba(255,79,216,.45),transparent);animation:wxA 13s ease-in-out infinite alternate-reverse}
+@keyframes wxA{to{transform:translate3d(12vw,10vh,0) scale(1.15)}}
+@keyframes wxB{to{transform:translate3d(-10vw,-8vh,0) scale(1.1)}}
+#welcome .wx-stage{position:relative;z-index:1;display:grid;place-items:center;width:min(94vw,1000px);min-height:60vh;text-align:center;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .55s ease}
+#welcome.wx-exit .wx-stage{transform:scale(1.06);opacity:0}
+#welcome .wx-scene{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);visibility:hidden;color:#fff;letter-spacing:0}
+#welcome .wx-scene.on,#welcome .wx-scene.out{visibility:visible}
+#welcome .wx-word{display:block;font-weight:400;line-height:1.05;font-size:clamp(3.2rem,12vw,6.6rem);text-shadow:0 0 22px rgba(124,92,255,.45),0 0 48px rgba(34,211,238,.18)}
+#welcome .wx-name{font-size:clamp(3.8rem,15vw,8rem);font-weight:700}
+#welcome .wx-scene[data-s="2"] .wx-word{font-size:clamp(2.3rem,7.6vw,4.6rem)}
+#welcome .wx-w{display:inline-block;white-space:nowrap}
+#welcome .wx-c{display:inline-block;opacity:0;transform:translate3d(0,.55em,0) scale(.85);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.9,.25,1.15);transition-delay:calc(.22s + var(--i)*42ms)}
+#welcome .wx-scene.on .wx-c{opacity:1;transform:none}
+#welcome .wx-scene.out .wx-c{opacity:0;transform:translate3d(0,-.4em,0) scale(1.04);transition-duration:.38s;transition-delay:calc(var(--i)*12ms)}
+#welcome .wx-name .wx-w:last-child .wx-c{background:linear-gradient(100deg,#22d3ee,#a78bfa 50%,#ff4fd8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#welcome .wx-line{display:block;width:min(220px,40vw);height:3px;border-radius:9px;background:linear-gradient(90deg,transparent,#22d3ee,#7c5cff,#ff4fd8,transparent);transform:scaleX(0);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s,opacity .5s ease .45s}
+#welcome .wx-scene.on .wx-line{transform:scaleX(1);opacity:1}
+#welcome .wx-scene.out .wx-line{transform:scaleX(0);opacity:0;transition-delay:0s;transition-duration:.35s}
+#welcome .wx-roles{display:block;max-width:820px;padding:0 12px;color:#c9d4ea;font-size:clamp(1.05rem,3vw,1.45rem);line-height:1.8;letter-spacing:.02em}
+#welcome .wx-role,#welcome .wx-sep{display:inline-block;opacity:0;transform:translate3d(0,14px,0);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.75s + var(--r,0)*.16s)}
+#welcome .wx-sep{color:#7c5cff;margin:0 .15em}
+#welcome .wx-role:nth-child(4n+1){color:#9be7f4}#welcome .wx-role:nth-child(4n+3){color:#c7b8ff}
+#welcome .wx-scene.on .wx-role,#welcome .wx-scene.on .wx-sep{opacity:1;transform:none}
+#welcome .wx-scene.out .wx-role,#welcome .wx-scene.out .wx-sep{opacity:0;transition-delay:0s;transition-duration:.3s}
+#welcome .wx-dots{position:absolute;z-index:1;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#welcome .wx-dots i{display:block;width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.25);transition:width .45s cubic-bezier(.2,.8,.2,1),background-color .45s ease}
+#welcome .wx-dots i.on{width:26px;background:linear-gradient(90deg,#22d3ee,#7c5cff)}
+@media(max-width:520px){#welcome .wx-word{font-size:clamp(2.7rem,11vw,4rem)}#welcome .wx-name{font-size:clamp(3.5rem,15vw,5.4rem)}#welcome .wx-scene[data-s="2"] .wx-word{font-size:clamp(2rem,9vw,2.8rem)}#welcome .wx-roles{max-width:350px;font-size:1rem}#welcome .wx-aura i{opacity:.34}}
+@media(prefers-reduced-motion:reduce){#welcome .wx-aura i{animation:none}#welcome .wx-c,#welcome .wx-role,#welcome .wx-sep,#welcome .wx-line{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -3921,11 +3963,13 @@ html.reduce-motion #home .night-image,html.motion-off #home .night-image,html.re
 <div id="glow"></div>
 
 <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Mahmud Uday’s world">
-  <div class="intro-sequence" aria-live="polite" aria-atomic="true">
-    <p class="intro-line is-active" data-intro="0">Assalamualaikum!</p>
-    <p class="intro-line intro-name" data-intro="1"><span class="intro-name-main">I am Uday!</span><span class="intro-role-list">A Chemist · A Photographer · A WordPress Designer · A Content Writer · An AI App &amp; Web Developer · A Dreamer</span></p>
-    <p class="intro-line" data-intro="3">Welcome to my portfolio...</p>
+  <div class="wx-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wx-stage" aria-live="polite" aria-atomic="true">
+    <p class="wx-scene" data-s="0"><span class="wx-word">Assalamualaikum!</span><span class="wx-line" aria-hidden="true"></span></p>
+    <p class="wx-scene" data-s="1"><span class="wx-word wx-name">I am Uday!</span><span class="wx-roles"><span class="wx-role" style="--r:0">A Chemist</span> <b class="wx-sep" style="--r:0.5" aria-hidden="true">·</b> <span class="wx-role" style="--r:1">A Photographer</span> <b class="wx-sep" style="--r:1.5" aria-hidden="true">·</b> <span class="wx-role" style="--r:2">A WordPress Designer</span> <b class="wx-sep" style="--r:2.5" aria-hidden="true">·</b> <span class="wx-role" style="--r:3">A Content Writer</span> <b class="wx-sep" style="--r:3.5" aria-hidden="true">·</b> <span class="wx-role" style="--r:4">An AI App &amp; Web Developer</span> <b class="wx-sep" style="--r:4.5" aria-hidden="true">·</b> <span class="wx-role" style="--r:5">A Dreamer</span></span></p>
+    <p class="wx-scene" data-s="2"><span class="wx-word">Welcome to my portfolio...</span><span class="wx-line" aria-hidden="true"></span></p>
   </div>
+  <div class="wx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
@@ -4324,34 +4368,29 @@ function enterWebsite(){
 (()=>{
   const screen=$("#welcome");
   if(!screen)return;
-  const lines=$$("#welcome .intro-line");
+  const scenes=$$("#welcome .wx-scene"),dots=$$("#welcome .wx-dots i");
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const holds=reduced?[450,650,700]:[1900,2600,2200];
-  let index=0;
-  let roleRevealTimer=0;
-  const advance=()=>{
-    if(index<lines.length-1){
-      lines[index].classList.remove("is-active","roles-visible");
-      index++;
-      lines[index].classList.add("is-active");
-      /* On the name screen, reveal the role list only after the name has appeared. */
-      if(lines[index].classList.contains("intro-name")){
-        window.clearTimeout(roleRevealTimer);
-        if(reduced){
-          lines[index].classList.add("roles-visible");
-        }else{
-          roleRevealTimer=window.setTimeout(()=>{
-            if(lines[index] && lines[index].classList.contains("is-active"))
-              lines[index].classList.add("roles-visible");
-          },1150);
-        }
-      }
-      window.setTimeout(advance,holds[index]);
-    }else{
-      window.setTimeout(enterWebsite,reduced?350:950);
-    }
+  const seg=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+  $$("#welcome .wx-word").forEach(w=>{
+    const txt=w.textContent;w.setAttribute("aria-label",txt);w.textContent="";let i=0;
+    txt.split(/(\s+)/).forEach(part=>{
+      if(!part)return;
+      if(/^\s+$/.test(part)){w.appendChild(document.createTextNode(" "));return}
+      const wd=document.createElement("span");wd.className="wx-w";wd.setAttribute("aria-hidden","true");
+      (seg?[...seg.segment(part)].map(x=>x.segment):[...part]).forEach(ch=>{
+        const c=document.createElement("span");c.className="wx-c";c.style.setProperty("--i",i++);c.textContent=ch;wd.appendChild(c)});
+      w.appendChild(wd);
+    });
+  });
+  const holds=reduced?[700,1100,900]:[2150,3900,2300];
+  let idx=-1;
+  const show=n=>{
+    if(idx>=0){scenes[idx].classList.remove("on");scenes[idx].classList.add("out")}
+    idx=n;const sc=scenes[n];sc.classList.remove("out");void sc.offsetWidth;sc.classList.add("on");
+    dots.forEach((d,k)=>d.classList.toggle("on",k===n));
+    window.setTimeout(()=>{if(n<scenes.length-1)show(n+1);else{screen.classList.add("wx-exit");window.setTimeout(enterWebsite,reduced?150:520)}},holds[n]);
   };
-  window.setTimeout(advance,holds[0]);
+  requestAnimationFrame(()=>show(0));
 })();
 $(".skip-link").addEventListener("click",enterWebsite);
 $("#welcome").addEventListener("keydown",e=>{if(e.key==="Escape")e.preventDefault()});
@@ -4372,7 +4411,7 @@ const io=new IntersectionObserver(entries=>{
       for(const el of batch)el.classList.add("in");
     });
   }
-},{root:null,threshold:0.08,rootMargin:"0px 0px -8% 0px"});
+},{root:null,threshold:0,rootMargin:"0px 0px -2% 0px"});
 
 /* ---------- language / theme / menu ---------- */
 function applyLang(){
@@ -4841,11 +4880,11 @@ function split(h){
   const walk=node=>{[...node.childNodes].forEach(c=>{
     if(c.nodeType===3){const parts=bn?c.textContent.split(/(\s+)/):(seg?[...seg.segment(c.textContent)].map(s=>s.segment):[...c.textContent]);
       const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
-        const s=document.createElement("span");s.className="dyn-ch";s.style.animationDelay=(n++*(bn?90:38))+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
+        const s=document.createElement("span");s.className="dyn-ch";s.style.animationDelay=(n++*(bn?50:20))+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
     else if(c.nodeType===1)walk(c)})};
-  walk(h);setTimeout(()=>{h.innerHTML=orig;delete h.dataset.dynBusy},n*(bn?90:38)+700);
+  walk(h);setTimeout(()=>{h.innerHTML=orig;delete h.dataset.dynBusy},n*(bn?50:20)+560);
 }
-const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);split(e.target)}}),{threshold:.6});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);split(e.target)}}),{threshold:0,rootMargin:"0px 0px -2% 0px"});
 $$("main section h2.rv").forEach(h=>hio.observe(h));
 /* 6: visitor counter counts up */
 const vc=$("#vcount"),visits=$(".visits");
