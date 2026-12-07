@@ -4208,7 +4208,7 @@ html body #welcome#welcome{background:#04030a!important;font-family:"AGENCYFB","
 </footer>
 
 <button id="top" class="glass gl" aria-label="Back to top" data-aria="back_top" title="Top">
-  <svg class="pr" viewBox="0 0 52 52"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#00c2ff"/></linearGradient></defs><circle class="tr" cx="26" cy="26" r="23"/><circle class="pg" id="pg" cx="26" cy="26" r="23"/></svg>
+  <svg class="pr" viewBox="0 0 52 52"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#ff4fd8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="26" cy="26" r="23"/><circle class="pg" id="pg" cx="26" cy="26" r="23"/></svg>
   <span class="ar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 11l7-7 7 7"/></svg>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 11l7-7 7 7"/></svg>
@@ -4849,7 +4849,7 @@ $$(".rv").filter(e=>!e.closest("#home")).forEach((e,i)=>{
   el.addEventListener("pointermove",e=>{
    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
    if(raf)cancelAnimationFrame(raf);
-   raf=requestAnimationFrame(()=>{el.style.setProperty("--og-pointer-x",(x*3.2).toFixed(2)+"deg");el.style.setProperty("--og-pointer-y",(-y*3.2).toFixed(2)+"deg")});
+   raf=requestAnimationFrame(()=>{el.style.setProperty("--og-pointer-x",(x*7).toFixed(2)+"deg");el.style.setProperty("--og-pointer-y",(-y*7).toFixed(2)+"deg")});
   },{passive:true});
   el.addEventListener("pointerleave",()=>{if(raf)cancelAnimationFrame(raf);el.style.removeProperty("--og-pointer-x");el.style.removeProperty("--og-pointer-y")},{passive:true});
  });
@@ -4990,5 +4990,50 @@ html body footer .ft{font-size:14.5px!important}
 body:not(.bn) footer .footer-note-quote{font-size:14px!important}
 @media(max-width:520px){body:not(.bn) main h2{font-size:clamp(2.1rem,10vw,2.5rem)!important}body:not(.bn) #home .hero-p{font-size:16px!important}body:not(.bn) main .sub{font-size:15.5px!important}body:not(.bn) #services .card p,body:not(.bn) #skills .extra-card p{font-size:15px!important}html body footer .ft{font-size:13.8px!important}}
 </style>
+<style id="orion-v46-beauty">
+/* 1 skills marquee */
+.skill-cloud.mq{display:block!important;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mqMove 48s linear infinite;will-change:transform}
+.mq-track .skill-chip{flex:0 0 auto;white-space:nowrap}
+.skill-cloud.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mqMove{to{transform:translate3d(-50%,0,0)}}
+/* 2 section dividers */
+main>section+section::before{content:"";position:absolute;top:0;left:50%;width:min(620px,68%);height:2px;transform:translateX(-50%);border-radius:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--accent,#7c5cff),var(--accent3,#ff4fd8),var(--accent2,#22d3ee),transparent);opacity:.55;
+ box-shadow:0 0 14px color-mix(in srgb,var(--accent3,#ff4fd8) 45%,transparent)}
+main>section#home+section::before{display:none}
+/* 3 tilt glare */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+ .dyn-host:hover>.dyn-fx::after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),color-mix(in srgb,var(--accent3,#ff4fd8) 12%,transparent) 45%,transparent 72%)}}
+/* 4 scrollbar + selection */
+html{scrollbar-color:var(--accent,#7c5cff) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:9px!important}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent,#7c5cff),var(--accent3,#ff4fd8),var(--accent2,#22d3ee))!important;border-radius:9px!important;border:2px solid transparent;background-clip:padding-box!important}
+::selection{background:color-mix(in srgb,var(--accent3,#ff4fd8) 70%,var(--accent,#7c5cff));color:#fff}
+/* 5 back-to-top ring glow */
+#top .pg{stroke-width:3.2;filter:drop-shadow(0 0 4px rgba(255,79,216,.55))}
+#top.show{box-shadow:0 10px 26px -10px rgba(124,92,255,.6)}
+/* 6 gallery blur-up */
+#gallery #grid .im img.bu{filter:blur(14px);opacity:.45}
+#gallery #grid .im img.bu.ld{filter:none;opacity:1}
+html:not(.reduce-motion):not(.motion-off) #gallery #grid .im img.bu{transition:transform .85s var(--ease),filter .7s ease,opacity .7s ease!important}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mq-track [aria-hidden]{display:none}#gallery #grid .im img.bu{filter:none;opacity:1}}
+html.reduce-motion .mq-track,html.motion-off .mq-track{animation:none}
+</style>
+<script id="orion-v46-beauty-js">
+(()=>{
+const c=document.querySelector("#skills .skill-cloud");
+if(c&&!c.classList.contains("mq")){
+ const t=document.createElement("div");t.className="mq-track";
+ const chips=[...c.children];chips.forEach(x=>t.appendChild(x));
+ for(let r=0;r<3;r++)chips.forEach(x=>{const k=x.cloneNode(true);k.setAttribute("aria-hidden","true");t.appendChild(k)});
+ c.appendChild(t);c.classList.add("mq");c.classList.remove("rv");c.style.opacity="";
+}
+const g=document.getElementById("grid");if(!g)return;
+const done=i=>i.classList.add("ld");
+const prep=()=>g.querySelectorAll(".im img:not(.bu)").forEach(i=>{i.classList.add("bu");if(i.complete&&i.naturalWidth)requestAnimationFrame(()=>done(i));else{i.addEventListener("load",()=>done(i),{once:true});i.addEventListener("error",()=>done(i),{once:true})}});
+prep();new MutationObserver(prep).observe(g,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
