@@ -4718,7 +4718,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&skillModal.classList.contain
 /* ---------- visitor counter: one canonical source + 30-minute visitor sessions ---------- */
 (()=>{
   const num=$("#vcount");
-  const LAST="orion_last_counted_at_v3",CACHE="orion_vcount";
+  const LAST="orion_last_counted_at_v3"/* kept: browsers already counted are not counted again */,CACHE="orion_vcount";
   const ENDPOINT="https://abacus.jasoncameron.dev";
   const NS="mahmududay-orion-graphy",KEY="visitors";
   const request=async action=>{
@@ -4741,13 +4741,16 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&skillModal.classList.contain
   num.setAttribute("aria-busy","true");
   (async()=>{
     const now=Date.now(),last=Number(store.get(LAST));
-    const isNewSession=!Number.isFinite(last)||last<=0||(now-last)>30*60*1000;
+    /* v4.8: count each real browser once (unique visitor); skip bots, headless, prefetch & local previews */
+    const ua=navigator.userAgent||"";
+    const isBot=navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegram|discord|curl|wget/i.test(ua)||document.visibilityState==="prerender"||!/vercel\.app$|^itsuday\./i.test(location.hostname);
+    const isNewSession=!isBot&&!(Number.isFinite(last)&&last>0);
     const action=isNewSession?"hit":"get";
     try{
       const value=await request(action);
       if(isNewSession)store.set(LAST,String(now));
       show(value);
-      num.title=lang==="bn"?"মোট দর্শক সেশন (প্রতি ব্রাউজারে ৩০ মিনিটে একবার গণনা)":"Total recorded visitor sessions (one count per browser every 30 minutes)";
+      num.title=lang==="bn"?"মোট ইউনিক দর্শক (প্রতি ব্রাউজার একবার গণনা, বট বাদ)":"Total unique visitors (each browser counted once, bots excluded)";
     }catch(error){
       num.removeAttribute("aria-busy");
       if(!(Number.isSafeInteger(cached)&&cached>0))num.textContent="—";
@@ -5070,6 +5073,43 @@ html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body:not(.welcome-open) .btn
 #welcome .wx-line{background:linear-gradient(90deg,transparent,#fff,#9cc3ff,transparent)!important}
 #welcome .wx-dots i.on{background:linear-gradient(90deg,#fff,#9cc3ff)!important}
 </style>
+<style id="v48-blue-glow">
+/* v4.8: blue-only accent, colorful icons, glowy headings/greetings (static glows, no animation cost) */
+html:not(#_a):not(#_b):not(#_c),html:not(#_a):not(#_b):not(#_c) body:not(.welcome-open){--ice:#5ea8ff;--dp-a:#5ea8ff;--dp-b:#3b82f6;--dp-c:#93c5fd}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c),html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body:not(.welcome-open){--ice:#2563eb;--dp-a:#2563eb;--dp-b:#1d4ed8;--dp-c:#3b82f6}
+/* footer identity: MAHMUD white, UDAY blue */
+html:not(#_a):not(#_b):not(#_c) body footer .footer-brand>span[data-i="mahmud"]{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.25)!important}
+html:not(#_a):not(#_b):not(#_c) body footer .footer-brand>span[data-i="uday"]{background:none!important;color:#3b82f6!important;-webkit-text-fill-color:#3b82f6!important;text-shadow:0 0 16px rgba(59,130,246,.45)!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body footer .footer-brand>span[data-i="mahmud"]{text-shadow:0 0 2px rgba(0,0,0,.75),0 0 1px rgba(0,0,0,.9),0 3px 12px rgba(0,0,0,.35)!important}
+/* headings: white→blue gradient accent + glow */
+html:not(#_a):not(#_b):not(#_c) body main section h2{text-shadow:0 0 12px rgba(255,255,255,.26),0 0 30px rgba(94,168,255,.45)!important}
+html:not(#_a):not(#_b):not(#_c) body main section h2 em,html:not(#_a):not(#_b):not(#_c) body #roleword{background:linear-gradient(100deg,#ffffff 0%,#bcd8ff 40%,#5ea8ff 75%,#ffffff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;text-shadow:none!important;filter:none!important}
+html:not(#_a):not(#_b):not(#_c) body main section h3.timeline-heading{text-shadow:0 0 18px rgba(94,168,255,.35)!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body main section h2{text-shadow:0 0 18px rgba(37,99,235,.28),0 0 2px rgba(37,99,235,.15)!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body main section h2 em{background:linear-gradient(100deg,#0b0b0b 0%,#1d4ed8 60%,#2563eb 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:none!important}
+/* greetings: matching glow */
+html:not(#_a):not(#_b):not(#_c) body #home #hero-greeting{background:linear-gradient(100deg,#ffffff 10%,#cfe2ff 50%,#5ea8ff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 12px rgba(94,168,255,.5))!important}
+html:not(#_a):not(#_b):not(#_c) body #home #hero-time-kicker{color:#bcd8ff!important;-webkit-text-fill-color:#bcd8ff!important;text-shadow:0 0 12px rgba(94,168,255,.55),0 0 26px rgba(59,130,246,.28)!important}
+/* colorful icons */
+#services .srv>.card:nth-child(6n+1),#skills .extra-grid>.extra-card:nth-child(6n+1){--ic:#4f9dff}
+#services .srv>.card:nth-child(6n+2),#skills .extra-grid>.extra-card:nth-child(6n+2){--ic:#22d3ee}
+#services .srv>.card:nth-child(6n+3),#skills .extra-grid>.extra-card:nth-child(6n+3){--ic:#a78bfa}
+#services .srv>.card:nth-child(6n+4),#skills .extra-grid>.extra-card:nth-child(6n+4){--ic:#f472b6}
+#services .srv>.card:nth-child(6n+5),#skills .extra-grid>.extra-card:nth-child(6n+5){--ic:#fbbf24}
+#services .srv>.card:nth-child(6n+6),#skills .extra-grid>.extra-card:nth-child(6n+6){--ic:#34d399}
+#journey .timeline-group:nth-child(1){--ic:#4f9dff}#journey .timeline-group:nth-child(2){--ic:#f472b6}
+#contact .contact-direct-icon{--ic:#4f9dff}#contact .contact-direct-icon.wa{--ic:#25d366}
+#gallery .lock-ic{--ic:#fbbf24}#skill-modal-icon{--ic:#4f9dff}
+html:not(#_a):not(#_b):not(#_c) body .card .si,html:not(#_a):not(#_b):not(#_c) body .extra-card .mini-icon,html:not(#_a):not(#_b):not(#_c) body .timeline-heading-icon,html:not(#_a):not(#_b):not(#_c) body .contact-direct-icon,html:not(#_a):not(#_b):not(#_c) body .lock-ic,html:not(#_a):not(#_b):not(#_c) body .extra-card:nth-child(n) .mini-icon,html:not(#_a):not(#_b):not(#_c) body .card:nth-child(n) .si,html:not(#_a):not(#_b):not(#_c) body #skill-modal-icon{--ic2:var(--ic,#4f9dff);background:linear-gradient(145deg,color-mix(in srgb,var(--ic2) 34%,transparent),color-mix(in srgb,var(--ic2) 8%,transparent))!important;border:1px solid color-mix(in srgb,var(--ic2) 55%,transparent)!important;color:var(--ic2)!important;-webkit-text-fill-color:var(--ic2)!important;text-shadow:0 0 10px color-mix(in srgb,var(--ic2) 60%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 22px -10px color-mix(in srgb,var(--ic2) 70%,transparent)!important}
+html:not(#_a):not(#_b):not(#_c) body .card .si svg,html:not(#_a):not(#_b):not(#_c) body .lock-ic svg{stroke:var(--ic,#4f9dff)!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .card .si,html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .extra-card .mini-icon,html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .timeline-heading-icon,html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .contact-direct-icon,html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .extra-card:nth-child(n) .mini-icon,html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .card:nth-child(n) .si{background:linear-gradient(145deg,color-mix(in srgb,var(--ic,#4f9dff) 22%,#fff),color-mix(in srgb,var(--ic,#4f9dff) 6%,#fff))!important;border-color:color-mix(in srgb,var(--ic,#4f9dff) 45%,transparent)!important;color:color-mix(in srgb,var(--ic,#4f9dff) 80%,#000)!important;-webkit-text-fill-color:color-mix(in srgb,var(--ic,#4f9dff) 80%,#000)!important;text-shadow:none!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body .card .si svg{stroke:color-mix(in srgb,var(--ic,#4f9dff) 80%,#000)!important}
+#welcome .wx-role:nth-child(4n+1){color:#bcd8ff!important}#welcome .wx-role:nth-child(4n+3){color:#7fb6ff!important}#welcome .wx-roles{color:#dbe7f7!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body #home #hero-greeting{background:linear-gradient(100deg,#ffffff 10%,#cfe2ff 50%,#5ea8ff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body #home #hero-time-kicker{color:#bcd8ff!important;-webkit-text-fill-color:#bcd8ff!important}
+html[data-theme="light"]:not(#_a):not(#_b):not(#_c) body #roleword{background:linear-gradient(100deg,#ffffff 0%,#bcd8ff 40%,#5ea8ff 75%,#ffffff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+</style>
+
 <script id="orion-v46-beauty-js">
 (()=>{
 const c=document.querySelector("#skills .skill-cloud");
