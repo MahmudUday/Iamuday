@@ -1,4 +1,4 @@
-const CACHE_VERSION = "orion-v5100";
+const CACHE_VERSION = "orion-v5200";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=5100", "./js/main.js?v=5100", "./js/pointer.js?v=5100", "./js/dynamic-ui.js?v=5100", "./js/beauty.js?v=5100"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
