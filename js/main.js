@@ -70,7 +70,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* Defensive cleanup: strip legacy section links if an older cached shell is served. */
 (()=>{const n=document.getElementById("nav");if(!n)return;n.querySelectorAll(".links, a[href^=\"#\"]:not(.logo)").forEach(el=>el.remove());})();
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("lang")||"en", theme=store.get("theme")||"dark", cur="all", visible=[], idx=0, expanded=false;
+let lang=store.get("lang")||"en", theme=store.get("theme")||"dark", cur="all", visible=[], idx=0, expanded=false, shown=6;
 const LIMIT=6;
 let ri=0;const rw=$("#roleword");
 
@@ -289,10 +289,10 @@ function filter(anim){
     items.forEach(el=>{
       const match=cur==="all"||el.dataset.cat===cur;
       let show=match;
-      if(match){total++;if(!expanded&&total>LIMIT)show=false}
+      if(match){total++;if(!expanded&&total>shown)show=false}
       el.classList.toggle("hide",!show);if(show)visible.push(+el.dataset.index);
     });
-    const rest=total-LIMIT;
+    const rest=total-shown;
     $("#moreWrap").classList.toggle("hide",expanded||rest<=0);
     $("#moreN").textContent=rest>0?`(+${lang==="bn"?rest.toLocaleString("bn-BD"):rest})`:"";
   };
@@ -307,6 +307,10 @@ function filter(anim){
   },320);
 }
 $("#moreBtn").onclick=()=>{expanded=true;filter(false)};
+/* v5.3: progressive gallery - next 6 photos load automatically as you scroll near the end. */
+(()=>{const w=$("#moreWrap");if(!w||!("IntersectionObserver" in window))return;let busy=false;
+ const gio=new IntersectionObserver(es=>{if(!es[0].isIntersecting||busy||expanded||w.classList.contains("hide")||!$("#vault").classList.contains("open"))return;busy=true;shown+=6;filter(false);setTimeout(()=>{busy=false;gio.unobserve(w);gio.observe(w)},450)},{rootMargin:"0px 0px 320px 0px"});gio.observe(w);
+ $("#vault").addEventListener("transitionend",()=>{gio.unobserve(w);gio.observe(w)});$("#knob").addEventListener("click",()=>setTimeout(()=>{gio.unobserve(w);gio.observe(w)},500))})();
 
 /* ---------- lightbox ---------- */
 let lbScale=1,lbStartDist=0,lbStartScale=1,lastTap=0;

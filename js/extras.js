@@ -1,0 +1,48 @@
+/* v5.3 extras: Photo of the Day, Now card text, ambient sound, footer easter egg. */
+(()=>{
+if(typeof T==="undefined")return;
+Object.assign(T.en,{potd_k:"PHOTO OF THE DAY",potd_aria:"Open photo of the day",now_t:"Currently",now_work_k:"Working as",now_work:"Technical Chemist",now_learn_k:"Learning",now_learn:"AI App & Web Development",now_shoot_k:"Shooting",now_shoot:"Light, people & everyday moments",now_where_k:"Based in",now_where:"Bangladesh",sound_title:"Ambient sound",egg:"✦ You found the secret! Thanks for exploring every corner."});
+Object.assign(T.bn,{potd_k:"আজকের ছবি",potd_aria:"আজকের ছবি খুলুন",now_t:"এই মুহূর্তে",now_work_k:"কর্মরত",now_work:"কারিগরি রসায়নবিদ",now_learn_k:"শিখছি",now_learn:"এআই অ্যাপ ও ওয়েব ডেভেলপমেন্ট",now_shoot_k:"ক্যামেরায় ধরছি",now_shoot:"আলো, মানুষ আর প্রতিদিনের মুহূর্ত",now_where_k:"বসবাস",now_where:"বাংলাদেশ",sound_title:"হালকা আবহ সংগীত",egg:"✦ গোপন জিনিসটা খুঁজে পেয়েছেন! প্রতিটা কোণ ঘুরে দেখার জন্য ধন্যবাদ।"});
+const reduced=()=>document.documentElement.classList.contains("reduce-motion")||document.documentElement.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Photo of the Day */
+const card=document.getElementById("potd"),grid=document.getElementById("grid");
+const paint=()=>{
+ if(!card||typeof CONFIG==="undefined"||!CONFIG.photos||!CONFIG.photos.length||!grid.querySelector(".item"))return false;
+ const now=new Date(),day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const i=(day*7+3)%CONFIG.photos.length,p=CONFIG.photos[i],bn=lang==="bn";
+ const img=document.getElementById("potdImg"),src=typeof thumbOf==="function"?thumbOf(p.src):p.src;
+ if(img.dataset.src!==src){img.dataset.src=src;img.onerror=()=>{if(img.src.indexOf("/thumbs/")>-1)img.src=p.src};img.src=src}
+ img.alt=p.title;document.getElementById("potdTitle").textContent=p.title;
+ document.getElementById("potdDate").textContent=now.toLocaleDateString(bn?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+ card.setAttribute("aria-label",T[lang].potd_aria);card.dataset.index=i;card.classList.remove("hide");return true};
+if(card&&grid){
+ if(!paint()){const mo=new MutationObserver(()=>{if(paint())mo.disconnect()});mo.observe(grid,{childList:true})}
+ card.addEventListener("click",()=>{const i=+card.dataset.index;if(Number.isNaN(i))return;if(!visible.includes(i))visible.push(i);openLb(i)});
+}
+/* keep new texts in sync with language switch */
+if(typeof applyLang==="function"){const orig=applyLang;window.applyLang=applyLang=function(){orig.apply(this,arguments);try{paint()}catch(e){}}}
+try{document.querySelectorAll("[data-i^=now_],[data-i=potd_k]").forEach(e=>{const v=T[lang][e.dataset.i];if(v)e.textContent=v});const sb=document.getElementById("sound");if(sb){sb.title=T[lang].sound_title;sb.setAttribute("aria-label",T[lang].sound_title)}}catch(e){}
+
+/* Ambient sound (generated in-browser, off by default, starts only on click) */
+const btn=document.getElementById("sound");let ctx=null,master=null,on=false,nodes=[];
+const start=()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=.6;lp.connect(master);master.connect(ctx.destination);
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.05;lg.gain.value=420;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  [110,164.81,220,261.63,329.63,392].forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.createOscillator(),tg=ctx.createGain();
+   o.type=k%2?"sine":"triangle";o.frequency.value=f;o.detune.value=(k%3-1)*6;g.gain.value=.11/(1+k*.35);
+   t.frequency.value=.07+k*.023;tg.gain.value=g.gain.value*.7;t.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(lp);o.start();t.start();nodes.push(o,t)})}
+ ctx.resume();const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(.16,n+2.2)};
+const stop=()=>{if(!ctx)return;const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(0,n+.9);setTimeout(()=>{if(!on)ctx.suspend()},1000)};
+if(btn){btn.addEventListener("click",()=>{on=!on;btn.setAttribute("aria-pressed",String(on));btn.classList.toggle("on",on);on?start():stop()});
+ document.addEventListener("visibilitychange",()=>{if(!on||!ctx)return;document.hidden?ctx.suspend():ctx.resume()})}
+
+/* Easter egg: click the big footer name 5 times quickly */
+const brand=document.querySelector(".footer-brand");let hits=[];
+if(brand){brand.style.cursor="default";brand.addEventListener("click",()=>{const t=Date.now();hits=hits.filter(x=>t-x<2500);hits.push(t);if(hits.length<5)return;hits=[];
+ if(!reduced()){brand.querySelectorAll(".ch").forEach((c,k)=>{c.classList.remove("egg-jump");void c.offsetWidth;c.style.animationDelay=(k*55)+"ms";c.classList.add("egg-jump")})}
+ let toast=document.getElementById("egg-toast");if(!toast){toast=document.createElement("div");toast.id="egg-toast";toast.className="glass";toast.setAttribute("role","status");document.body.appendChild(toast)}
+ toast.textContent=T[lang].egg;toast.classList.remove("show");void toast.offsetWidth;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),3600)})}
+})();

@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/AgencyFB.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=5200">
+<link rel="stylesheet" href="css/style.css?v=5300">
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -62,6 +62,7 @@
   <div class="tools">
     <button class="btn-i" id="lang" title="Language" data-title="language_title" aria-label="Change language" data-aria="change_language">BN</button>
     <button class="btn-i" id="theme" title="Theme" data-title="theme_title" aria-label="Toggle dark and light mode" data-aria="toggle_theme">☀</button>
+    <button class="btn-i" id="sound" type="button" title="Ambient sound" data-title="sound_title" aria-label="Ambient sound" data-aria="sound_title" aria-pressed="false">♪</button>
     <button class="btn-i" id="preferences-open" title="Preferences" data-title="preferences_title" aria-label="Website preferences" data-aria="website_preferences">⚙</button>
   </div>
 </nav>
@@ -122,6 +123,18 @@
         <span class="role" data-i="r4">Content Writer</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="now-card-wrap" class="now-wrap">
+  <div class="now-card glass rv">
+    <div class="now-head"><span class="now-dot" aria-hidden="true"></span><span data-i="now_t">Currently</span></div>
+    <ul class="now-list">
+      <li><span class="now-ic">⚗</span><span><small data-i="now_work_k">Working as</small><b data-i="now_work">Technical Chemist</b></span></li>
+      <li><span class="now-ic">✦</span><span><small data-i="now_learn_k">Learning</small><b data-i="now_learn">AI App &amp; Web Development</b></span></li>
+      <li><span class="now-ic">📷</span><span><small data-i="now_shoot_k">Shooting</small><b data-i="now_shoot">Light, people &amp; everyday moments</b></span></li>
+      <li><span class="now-ic">📍</span><span><small data-i="now_where_k">Based in</small><b data-i="now_where">Bangladesh</b></span></li>
+    </ul>
   </div>
 </section>
 
@@ -196,6 +209,11 @@
 <section id="gallery">
   <h2 class="rv"><span data-i="gal_t">Orion</span> <em data-i="gal_e">Graphy</em></h2>
   <p class="sub rv d1" data-i="gal_s">A selection of my favourite frames. Tap any photo to view it large.</p>
+  <button class="potd glass rv d1 hide" id="potd" type="button" aria-label="Photo of the Day">
+    <span class="potd-im"><img id="potdImg" alt="" decoding="async" loading="lazy"></span>
+    <span class="potd-txt"><small data-i="potd_k">PHOTO OF THE DAY</small><b id="potdTitle">—</b><span id="potdDate"></span></span>
+    <span class="potd-go" aria-hidden="true">↗</span>
+  </button>
   <div id="vault" class="locked">
     <div class="inner">
       <div class="filters" id="filters"></div>
@@ -339,10 +357,11 @@
   </section>
 </div>
 
-<script src="js/main.js?v=5200"></script>
-<script src="js/pointer.js?v=5200"></script>
-<script src="js/dynamic-ui.js?v=5200"></script>
+<script src="js/main.js?v=5300"></script>
+<script src="js/pointer.js?v=5300"></script>
+<script src="js/dynamic-ui.js?v=5300"></script>
 
-<script src="js/beauty.js?v=5200"></script>
+<script src="js/beauty.js?v=5300"></script>
+<script src="js/extras.js?v=5300"></script>
 </body>
 </html>
