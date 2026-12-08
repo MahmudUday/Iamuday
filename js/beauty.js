@@ -18,3 +18,22 @@ const split=el=>{if(el.querySelector(".ch"))return;const t=el.textContent;if(!t.
 document.querySelectorAll(".footer-brand>span[data-i]").forEach(el=>{split(el);new MutationObserver(()=>split(el)).observe(el,{childList:true})});
 document.querySelectorAll(".cell,.skill-chip,.visits,.footer-note,.si,.mini-icon,.timeline-heading-icon,.timeline-year,.skill-modal-close,.orion-settings-close").forEach(e=>e.classList.add("hv-t"));
 })();
+/* v5.4: smooth footer-name wave — pointer tracked on the whole name, letters eased per frame (no hover flicker). */
+(()=>{
+const b=document.querySelector(".footer-brand");if(!b||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L=[],px=-1e4,inside=false,raf=0,hot=null;
+const measure=()=>{L=[...b.querySelectorAll(".ch")].map(el=>{const r=el.getBoundingClientRect();return{el,x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,c:0}})};
+const tick=()=>{raf=0;let moving=false,best=null,bd=1e9;
+ const sig=(L[0]?L[0].w:30)*1.15;
+ for(const o of L){const d=px-o.x,t=inside?Math.exp(-(d*d)/(2*sig*sig)):0;
+  o.c+=(t-o.c)*.18;if(Math.abs(t-o.c)>.002)moving=true;else o.c=t;
+  const ad=Math.abs(d);if(inside&&ad<bd){bd=ad;best=o}
+  o.el.style.transform=o.c>.001?`translate3d(0,${(-.2*o.c).toFixed(4)}em,0) scale(${(1+.14*o.c).toFixed(4)})`:"";}
+ const h=best&&bd<best.w*.9?best.el:null;if(h!==hot){hot&&hot.classList.remove("hot");h&&h.classList.add("hot");hot=h}
+ if(moving)raf=requestAnimationFrame(tick);else if(!inside)b.classList.remove("fx-on")};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+b.addEventListener("pointerenter",e=>{if(off())return;const keep=new Map(L.map(o=>[o.el,o.c]));measure();L.forEach(o=>o.c=keep.get(o.el)||0);b.classList.add("fx-on");inside=true;px=e.clientX;go()});
+b.addEventListener("pointermove",e=>{if(!inside)return;px=e.clientX;go()},{passive:true});
+b.addEventListener("pointerleave",()=>{inside=false;go()});
+})();
