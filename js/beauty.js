@@ -37,3 +37,19 @@ b.addEventListener("pointerenter",e=>{if(off())return;const keep=new Map(L.map(o
 b.addEventListener("pointermove",e=>{if(!inside)return;px=e.clientX;go()},{passive:true});
 b.addEventListener("pointerleave",()=>{inside=false;go()});
 })();
+/* v5.5: touch feedback (springy press) + footer-name tap wave. Passive listeners only. */
+(()=>{
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SEL=".cell,.skill-chip,.visits,.footer-note,.now-list li,.potd,.btn,.btn-i,.fbtn,.footer-social a,.footer-links a,#services .srv>.card,#skills .extra-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card,#grid .item";
+let cur=null,t0=0;
+const up=()=>{if(!cur)return;const el=cur;cur=null;const wait=Math.max(0,90-(performance.now()-t0));setTimeout(()=>{el.classList.remove("tap");el.classList.add("untap");setTimeout(()=>el.classList.remove("untap"),520)},wait)};
+document.addEventListener("pointerdown",e=>{if(off()||e.pointerType==="mouse")return;const el=e.target.closest&&e.target.closest(SEL);if(!el)return;cur=el;t0=performance.now();el.classList.remove("untap");el.classList.add("tap")},{passive:true});
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,up,{passive:true}));
+addEventListener("scroll",()=>{if(cur)up()},{passive:true,capture:true});
+const b=document.querySelector(".footer-brand");
+if(b)b.addEventListener("click",e=>{if(off())return;const L=[...b.querySelectorAll(".ch")];if(!L.length)return;
+ let k=L.indexOf(e.target.closest(".ch"));if(k<0){let bd=1e9;L.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;k=i}})}
+ L.forEach((c,i)=>{if(c.classList.contains("egg-jump"))return;c.classList.remove("m-wave");void c.offsetWidth;c.style.animationDelay=(Math.abs(i-k)*60)+"ms";c.classList.add("m-wave")});
+ setTimeout(()=>L.forEach(c=>{if(c.classList.contains("m-wave")){c.classList.remove("m-wave");c.style.animationDelay=""}}),1400)});
+})();
