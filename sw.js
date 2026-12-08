@@ -1,5 +1,5 @@
-const CACHE_VERSION = "orion-v5000";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.ttf"];
+const CACHE_VERSION = "orion-v5100";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=5100", "./js/main.js?v=5100", "./js/pointer.js?v=5100", "./js/dynamic-ui.js?v=5100", "./js/beauty.js?v=5100"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -13,9 +13,9 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (request.mode === "navigate" || url.pathname.endsWith("/index.html")) {
+  if (request.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/photos.json")) {
     event.respondWith(fetch(request, { cache: "no-store" }).then(response => {
-      if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_VERSION).then(cache => cache.put("./index.html", copy)); }
+      if (response && response.ok && !url.pathname.endsWith("/photos.json")) { const copy = response.clone(); caches.open(CACHE_VERSION).then(cache => cache.put("./index.html", copy)); }
       return response;
     }).catch(async () => (await caches.match(request)) || (await caches.match("./index.html")) || (await caches.match(OFFLINE_URL))));
     return;
