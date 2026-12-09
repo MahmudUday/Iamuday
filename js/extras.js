@@ -46,3 +46,12 @@ if(brand){brand.style.cursor="default";brand.addEventListener("click",()=>{const
  let toast=document.getElementById("egg-toast");if(!toast){toast=document.createElement("div");toast.id="egg-toast";toast.className="glass";toast.setAttribute("role","status");document.body.appendChild(toast)}
  toast.textContent=T[lang].egg;toast.classList.remove("show");void toast.offsetWidth;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),3600)})}
 })();
+/* v5.6: install button — hidden when already installed; iOS gets Add-to-Home-Screen hint */
+(()=>{const b=document.getElementById("installApp");if(!b)return;
+const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa){b.hidden=true;return}
+const bn=()=>document.documentElement.lang==="bn";const t=()=>{b.title=b.ariaLabel=bn()?"অ্যাপ হিসেবে ইনস্টল":"Install app"};t();
+new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(ios){b.hidden=false;b.onclick=()=>{let o=document.getElementById("egg-toast");if(!o){o=document.createElement("div");o.id="egg-toast";o.className="glass";o.setAttribute("role","status");document.body.appendChild(o)}
+ o.textContent=bn()?"Share ⬆️ চাপুন → “Add to Home Screen” বেছে নিন":"Tap Share ⬆️ → “Add to Home Screen”";o.classList.add("show");clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove("show"),4200)}}
+})();

@@ -107,3 +107,5 @@ html:not(.reduce-motion):not(.motion-off) .potd:hover .potd-im img{transform:sca
 html:not(.reduce-motion):not(.motion-off) .potd:hover .potd-go{transform:translate3d(3px,-3px,0);opacity:1}
 }
 html.reduce-motion .now-dot,html.motion-off .now-dot{animation:none}
+
+#egg-toast{background:rgba(8,12,20,.94)!important;color:#fff!important}
