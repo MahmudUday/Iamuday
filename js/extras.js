@@ -55,3 +55,22 @@ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="
 if(ios){b.hidden=false;b.onclick=()=>{let o=document.getElementById("egg-toast");if(!o){o=document.createElement("div");o.id="egg-toast";o.className="glass";o.setAttribute("role","status");document.body.appendChild(o)}
  o.textContent=bn()?"Share ⬆️ চাপুন → “Add to Home Screen” বেছে নিন":"Tap Share ⬆️ → “Add to Home Screen”";o.classList.add("show");clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove("show"),4200)}}
 })();
+/* v5.7: grain, entry sheen, section numbers, custom cursor */
+(()=>{
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const g=document.createElement("div");g.className="og-grain";g.setAttribute("aria-hidden","true");document.body.appendChild(g);
+const sheen=()=>{if(off())return;const s=document.createElement("div");s.className="og-sheen";s.setAttribute("aria-hidden","true");document.body.appendChild(s);setTimeout(()=>s.remove(),1700)};
+if(document.body.classList.contains("entered"))sheen();else new MutationObserver((m,o)=>{if(document.body.classList.contains("entered")){o.disconnect();setTimeout(sheen,120)}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+const hs=[...document.querySelectorAll("main section:not(#home):not(#now-card-wrap)")].map(s=>s.querySelector("h2")).filter(Boolean);
+const num=()=>{const bn=R.lang==="bn";hs.forEach((h,i)=>{let n=String(i+1).padStart(2,"0");if(bn)n=n.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);let e=h.querySelector(":scope>.sec-no");if(!e){e=document.createElement("span");e.className="sec-no";e.setAttribute("aria-hidden","true");h.prepend(e)}e.textContent=n})};num();
+new MutationObserver(num).observe(R,{attributes:true,attributeFilter:["lang"]});
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const c=document.createElement("div"),r=document.createElement("div");c.className="og-cur";r.className="og-ring";r.appendChild(document.createElement("i"));[c,r].forEach(e=>{e.setAttribute("aria-hidden","true");document.body.appendChild(e)});
+let x=-100,y=-100,rx=-100,ry=-100,raf=0;
+const loop=()=>{raf=0;rx+=(x-rx)*.2;ry+=(y-ry)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;r.style.transform=`translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(loop)};
+const HOT="a,button,[role=button],label,select,.item,.potd,.skill-chip,.cell,summary";
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(off()){R.classList.remove("og-on");return}x=e.clientX;y=e.clientY;R.classList.add("og-on");const t=e.target.closest?e.target.closest(HOT):null;r.classList.toggle("big",!!t);const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]");c.style.opacity=r.style.opacity=txt?"0":"";if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+document.addEventListener("pointerleave",()=>R.classList.remove("og-on"));
+addEventListener("blur",()=>R.classList.remove("og-on"));
+addEventListener("pointerdown",()=>r.classList.add("down"),{passive:true});addEventListener("pointerup",()=>r.classList.remove("down"),{passive:true});
+})();
