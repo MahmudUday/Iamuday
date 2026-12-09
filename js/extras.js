@@ -88,3 +88,18 @@ else if("IntersectionObserver"in window){const io=new IntersectionObserver(e=>{i
 line.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!box.classList.contains("fm-done"))return;const cs=[...line.children];let k=0,b=1e9;cs.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-e.clientX);if(d<b){b=d;k=i}});
 cs.forEach((c,i)=>{c.classList.remove("tw");c.style.setProperty("--d",Math.abs(i-k))});void line.offsetWidth;cs.forEach(c=>c.classList.add("tw"))},{passive:true});
 line.addEventListener("animationend",e=>{const c=e.target.parentNode;c&&c.classList.remove("tw")});})();
+
+/* v5.9 hero typing line */
+(()=>{const rw=document.getElementById("roleword"),caret=document.querySelector(".tw-caret");if(!rw||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null,gs=t=>seg?[...seg.segment(t)].map(x=>x.segment):[...t];
+const words=()=>[...document.querySelectorAll(".roles .role[data-i]")].map(e=>e.textContent.trim()).filter(Boolean);
+let wi=0,ci=0,del=false,tm=0,vis=true,gen=0;
+function step(){tm=0;if(!vis||document.hidden)return;const w=words();if(!w.length)return;const g=gs(w[wi%w.length]);
+ if(!del){ci++;rw.textContent=g.slice(0,ci).join("");caret&&caret.classList.add("typing");if(ci>=g.length){del=true;caret&&caret.classList.remove("typing");tm=setTimeout(step,1800);return}tm=setTimeout(step,75+Math.random()*45)}
+ else{ci--;rw.textContent=g.slice(0,Math.max(ci,0)).join("");caret&&caret.classList.add("typing");if(ci<=0){del=false;wi++;caret&&caret.classList.remove("typing");tm=setTimeout(step,380);return}tm=setTimeout(step,38)}}
+const kick=()=>{if(!tm&&vis&&!document.hidden)tm=setTimeout(step,120)};
+const start=()=>{const w=words();ci=w.length?gs(w[0]).length:0;del=true;wi=0;rw.textContent=w[0]||rw.textContent;clearTimeout(tm);tm=setTimeout(step,2200)};
+start();
+new MutationObserver(()=>{clearTimeout(tm);tm=0;start()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick()});
+if("IntersectionObserver"in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(rw);})();

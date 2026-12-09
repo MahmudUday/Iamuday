@@ -34,7 +34,7 @@ const T = {
   gal_t:"ORION",gal_e:"GRAPHY",gal_s:"A selection of my favourite frames. Tap any photo to view it large.",
   soc_t:"Find me on",soc_e:"Social",soc_s:"Follow my journey and daily shots.",
   con_t:"Let's",con_e:"Talk",con_s:"Want a shoot or collaboration? Send me a message.",con_kicker:"OPEN FOR CONVERSATIONS",con_card_title:"Have an idea in mind?",con_card_copy:"Whether it’s a creative collaboration, a photography conversation or a simple hello — I’d be glad to hear from you.",con_email_label:"EMAIL ME",con_whatsapp_label:"WHATSAPP",con_whatsapp_value:"Let’s chat directly",con_location:"Bangladesh",con_form_kicker:"SEND A MESSAGE",
-  showall:"Show all photos",lk_t:"Orion Graphy Collection",lk_s:"Slide or tap to unlock",sl:"Slide to open",
+  showall:"See all",lk_t:"Orion Graphy Collection",lk_s:"Slide or tap to unlock",sl:"Slide to open",
   send:"Send Message",rights:"All rights reserved.",quote_1:"“I am whatever I am,",quote_2:"Only Allah can judge me.”",motto:"I AM WHATEVER I AM, ONLY ALLAH CAN JUDGE ME",all:"All",portrait:"Portrait",nature:"Nature",street:"Street",
   ph_name:"Your name",ph_email:"Your email",ph_msg:"Your message",
   skills_t:"Skills &",skills_e:"Interests",skills_s:"A balanced mix of professional knowledge and creative work.",
@@ -57,7 +57,7 @@ const T = {
   gal_t:"অরিয়ন",gal_e:"গ্রাফি",gal_s:"আমার প্রিয় কিছু ফ্রেম। যেকোনো ছবিতে ট্যাপ করে বড় করে দেখুন।",
   soc_t:"আমাকে পাবেন",soc_e:"সোশ্যালে",soc_s:"আমার যাত্রা ও প্রতিদিনের ছবি ফলো করুন।",
   con_t:"চলুন",con_e:"কথা বলি",con_s:"শুট বা কাজের জন্য মেসেজ দিন।",con_kicker:"কথা বলার জন্য প্রস্তুত",con_card_title:"তোমার কি কোনো ভাবনা আছে?",con_card_copy:"সৃজনশীল কাজ, আলোকচিত্র নিয়ে আলোচনা কিংবা শুধু শুভেচ্ছা জানাতে—তোমার বার্তা পেলে ভালো লাগবে।",con_email_label:"ইমেইল পাঠান",con_whatsapp_label:"হোয়াটসঅ্যাপ",con_whatsapp_value:"সরাসরি কথা বলুন",con_location:"বাংলাদেশ",con_form_kicker:"একটি বার্তা পাঠান",
-  showall:"সব ছবি দেখুন",lk_t:"অরিয়ন গ্রাফির আলোকচিত্র সংগ্রহ",lk_s:"খুলতে টেনে নিন অথবা স্পর্শ করুন",sl:"টেনে খুলুন",
+  showall:"সব দেখুন",lk_t:"অরিয়ন গ্রাফির আলোকচিত্র সংগ্রহ",lk_s:"খুলতে টেনে নিন অথবা স্পর্শ করুন",sl:"টেনে খুলুন",
   send:"মেসেজ পাঠান",rights:"সর্বস্বত্ব সংরক্ষিত।",quote_1:"“আমি যা, আমি তা-ই,",quote_2:"আমার বিচার কেবল আল্লাহই করতে পারেন।”",motto:"আমি যা, আমি তা-ই — আমার বিচার কেবল আল্লাহই করতে পারেন",all:"সব",portrait:"পোর্ট্রেট",nature:"প্রকৃতি",street:"স্ট্রিট",
   ph_name:"আপনার নাম",ph_email:"আপনার ইমেইল",ph_msg:"আপনার মেসেজ",
   skills_t:"দক্ষতা ও",skills_e:"আগ্রহ",skills_s:"পেশাগত জ্ঞান ও সৃজনশীল কাজের সমন্বয়।",
@@ -307,10 +307,7 @@ function filter(anim){
   },320);
 }
 $("#moreBtn").onclick=()=>{expanded=true;filter(false)};
-/* v5.3: progressive gallery - next 6 photos load automatically as you scroll near the end. */
-(()=>{const w=$("#moreWrap");if(!w||!("IntersectionObserver" in window))return;let busy=false;
- const gio=new IntersectionObserver(es=>{if(!es[0].isIntersecting||busy||expanded||w.classList.contains("hide")||!$("#vault").classList.contains("open"))return;busy=true;shown+=6;filter(false);setTimeout(()=>{busy=false;gio.unobserve(w);gio.observe(w)},450)},{rootMargin:"0px 0px 320px 0px"});gio.observe(w);
- $("#vault").addEventListener("transitionend",()=>{gio.unobserve(w);gio.observe(w)});$("#knob").addEventListener("click",()=>setTimeout(()=>{gio.unobserve(w);gio.observe(w)},500))})();
+/* v5.9: no auto-load; remaining photos load only via "See all". */
 
 /* ---------- lightbox ---------- */
 let lbScale=1,lbStartDist=0,lbStartScale=1,lastTap=0;

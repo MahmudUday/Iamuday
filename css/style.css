@@ -159,3 +159,9 @@ html[data-theme=light] .fm-done .fm-c:hover>i{color:#2563eb;text-shadow:0 0 12px
 @media (prefers-reduced-motion:reduce){.fm-c>i{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important}.footer-motto::before{transform:none;transition:none}}
 @media (max-width:700px){.footer-motto{margin-bottom:58px}}
 html[lang=bn] .fm-c>i{transition-delay:calc(var(--i)*70ms)}html[lang=bn] .fm-c.sp{width:.2em}
+
+/* v5.9 hero typing line */
+.tw-caret{display:inline-block!important;width:2px!important;height:1.05em!important;padding:0!important;margin-left:3px;vertical-align:-.12em;background:#3b82f6;border-radius:2px;box-shadow:0 0 8px rgba(59,130,246,.7);animation:twBlink 1s steps(1) infinite}
+.tw-caret.typing{animation:none;opacity:1}
+@keyframes twBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw-caret{display:none}}
