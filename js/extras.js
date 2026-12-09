@@ -74,3 +74,17 @@ document.addEventListener("pointerleave",()=>R.classList.remove("og-on"));
 addEventListener("blur",()=>R.classList.remove("og-on"));
 addEventListener("pointerdown",()=>r.classList.add("down"),{passive:true});addEventListener("pointerup",()=>r.classList.remove("down"),{passive:true});
 })();
+
+/* v5.8 footer motto */
+(()=>{const box=document.querySelector(".footer-motto"),line=box&&box.querySelector(".fm-line");if(!line)return;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;let busy=false,shown=false;
+function split(){if(busy)return;busy=true;const t=line.textContent;line.setAttribute("aria-label",t);line.textContent="";const parts=document.documentElement.lang==="bn"?t.split(/( )/).filter(Boolean):(seg?[...seg.segment(t)].map(x=>x.segment):[...t]);const f=document.createDocumentFragment();
+parts.forEach((ch,i)=>{const c=document.createElement("span");c.className="fm-c"+(ch===" "?" sp":"");c.setAttribute("aria-hidden","true");c.style.setProperty("--i",i);const s=document.createElement("i");s.textContent=ch===" "?"\u00a0":ch;c.appendChild(s);f.appendChild(c)});
+line.appendChild(f);if(shown){box.classList.add("fm-in","fm-done")}busy=false}
+split();new MutationObserver(m=>{if(!busy&&m.some(r=>[...r.addedNodes].some(n=>n.nodeType===3)))split()}).observe(line,{childList:true});
+const reveal=()=>{if(shown)return;shown=true;box.classList.add("fm-in");const n=line.children.length;setTimeout(()=>box.classList.add("fm-done"),n*38+750)};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){reveal();box.classList.add("fm-done")}
+else if("IntersectionObserver"in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){reveal();io.disconnect()}},{threshold:.6});io.observe(box)}else reveal();
+line.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!box.classList.contains("fm-done"))return;const cs=[...line.children];let k=0,b=1e9;cs.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-e.clientX);if(d<b){b=d;k=i}});
+cs.forEach((c,i)=>{c.classList.remove("tw");c.style.setProperty("--d",Math.abs(i-k))});void line.offsetWidth;cs.forEach(c=>c.classList.add("tw"))},{passive:true});
+line.addEventListener("animationend",e=>{const c=e.target.parentNode;c&&c.classList.remove("tw")});})();
