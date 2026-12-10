@@ -299,3 +299,46 @@ html:not(.reduce-motion):not(.motion-off) section.live .rv.in :is(.si,.mini-icon
 #services .card:nth-child(3n) .si::after,#skills .extra-card:nth-child(3n) .mini-icon::after{animation-delay:2.3s!important}
 @keyframes icoFloat{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -4px;rotate:-4deg}60%{translate:0 -2px;rotate:3deg}}
 @keyframes icoGlow{0%,100%{opacity:0;transform:scale(.85)}35%{opacity:.85;transform:scale(1.08)}70%{opacity:.3;transform:scale(1)}}
+/* v6.3: intro type — no glow, chrome-silver fill + light sweep */
+html body #welcome .wx-word,html body #welcome .wx-c{text-shadow:none!important;filter:none!important}
+html body #welcome .wx-word{letter-spacing:.015em!important}
+html body #welcome .wx-c{background:linear-gradient(110deg,transparent 0 40%,rgba(255,255,255,.95) 47%,rgba(190,215,255,.9) 50%,rgba(255,255,255,.95) 53%,transparent 60% 100%) 100% 0/300% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#f1f5fb 42%,#c3cfdf 78%,#93a4bb 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html body #welcome .wx-name .wx-w:last-child .wx-c{background:linear-gradient(110deg,transparent 0 40%,rgba(255,255,255,.95) 47%,#ffffff 50%,rgba(255,255,255,.95) 53%,transparent 60% 100%) 100% 0/300% 100% no-repeat,linear-gradient(180deg,#e6f0ff 0%,#93c5fd 45%,#3b82f6 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.on .wx-c{animation:wxSweep 1.5s cubic-bezier(.4,0,.2,1) calc(.75s + var(--i)*45ms) both}
+html:not(.reduce-motion):not(.motion-off) body #welcome.wx-bn .wx-scene.on .wx-c{animation-delay:calc(.9s + var(--i)*110ms)}
+@keyframes wxSweep{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
+html body #welcome .wx-roles{letter-spacing:.05em!important}
+html body #welcome .wx-sep{color:#60a5fa!important;text-shadow:none!important}
+html body #welcome .wx-line{box-shadow:none!important;filter:none!important}
+/* v6.4 */
+#sound{display:none!important}
+.og-grain{opacity:.03!important}
+html.light .og-grain,html[data-theme=light] .og-grain{opacity:.035!important}
+section h2{text-shadow:0 0 10px rgba(255,255,255,.18),0 0 22px rgba(94,168,255,.3)!important}
+#gallery h2{font-size:clamp(2.2rem,4.8vw,3.6rem)!important}
+@media (max-width:600px){.identity-ribbon{padding-inline:3.5%!important}.identity-inner{gap:0 6px!important;padding:12px 12px!important}.identity-inner>*{letter-spacing:.03em!important}.identity-location{letter-spacing:.08em!important;padding:.4em .7em!important}.identity-kicker{letter-spacing:.06em!important}}
+.about-sign{margin:14px 0 4px;max-width:250px;opacity:.95}
+.about-sign svg{display:block;width:100%;height:auto;overflow:visible}
+.about-sign text{font-family:"AgencyFB","Agency FB",sans-serif;font-size:50px;font-style:italic;letter-spacing:.04em;fill:transparent;stroke:#9cc8ff;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900;transform:skewX(-10deg);transform-origin:0 50%}
+.about-sign path{fill:none;stroke:#5ea8ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;opacity:.8}
+.about-sign.drawn text{animation:sig-draw 2.2s cubic-bezier(.45,.05,.25,1) forwards,sig-fill .8s ease 1.7s forwards}
+.about-sign.drawn path{animation:sig-draw .9s ease 2s forwards}
+@keyframes sig-draw{to{stroke-dashoffset:0}}
+@keyframes sig-fill{to{fill:#f4f8ff;stroke-width:.4}}
+html.light .about-sign.drawn text,html[data-theme=light] .about-sign.drawn text{animation:sig-draw 2.2s cubic-bezier(.45,.05,.25,1) forwards,sig-fill-l .8s ease 1.7s forwards}
+@keyframes sig-fill-l{to{fill:#111827;stroke-width:.4}}
+html.reduce-motion .about-sign text,html.motion-off .about-sign text{animation:none!important;stroke-dashoffset:0;fill:currentColor}
+html.reduce-motion .about-sign path,html.motion-off .about-sign path{animation:none!important;stroke-dashoffset:0}
+.contact-eta{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.86rem;color:var(--muted);letter-spacing:.02em}
+.contact-eta span:first-child{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(94,168,255,.12);border:1px solid rgba(94,168,255,.28);font-size:.8rem}
+.sec-nav{position:fixed;right:22px;top:50%;z-index:60;display:flex;flex-direction:column;gap:6px;transform:translate3d(14px,-50%,0);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.sec-nav.ready{opacity:1;transform:translate3d(0,-50%,0);pointer-events:auto}
+.sec-nav a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:22px;text-decoration:none;color:inherit}
+.sec-nav i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.sec-nav span{font-family:"AgencyFB","Agency FB","Hind Siliguri",sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(10,14,22,.62);border:1px solid rgba(255,255,255,.12);color:#e8f0ff;opacity:0;transform:translate3d(8px,0,0);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sec-nav a:hover span,.sec-nav a:focus-visible span{opacity:1;transform:none}
+.sec-nav a:hover i{transform:scale(1.35);background:rgba(255,255,255,.7)}
+.sec-nav a.on i{background:#5ea8ff;border-color:#9cc8ff;transform:scale(1.45);box-shadow:0 0 10px rgba(94,168,255,.7)}
+html.light .sec-nav i,html[data-theme=light] .sec-nav i{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.3)}
+html.light .sec-nav span,html[data-theme=light] .sec-nav span{background:rgba(255,255,255,.85);color:#111827;border-color:rgba(0,0,0,.1)}
+@media (max-width:1099px),(hover:none){.sec-nav{display:none}}

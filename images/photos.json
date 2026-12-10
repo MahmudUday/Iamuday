@@ -1,5 +1,5 @@
 {
- "_note": "Gallery photo list. Add new file names here in order. Thumbnails in images/thumbs/ are optional.",
+ "_note": "Gallery photo list. Add new file names here in order. Optional: add a title/location for any photo under \"details\" (English + Bangla), e.g. \"photo1.jpg\": {\"title\":\"Golden Hour\",\"title_bn\":\"সোনালি আলো\",\"place\":\"Cumilla\",\"place_bn\":\"কুমিল্লা\"}.",
  "photos": [
   "photo1.jpg",
   "photo2.jpg",
@@ -24,5 +24,6 @@
   "photo21.jpg",
   "photo22.jpg",
   "photo23.jpg"
- ]
+ ],
+ "details": {}
 }

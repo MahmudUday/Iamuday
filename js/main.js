@@ -246,13 +246,14 @@ async function scan(cat){
 async function loadPhotos(){
   /* Fast path: images/photos.json lists the gallery files (no probing). Falls back to auto-detect. */
   let listed=null;
-  try{const r=await fetch("images/photos.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(Array.isArray(j.photos)&&j.photos.length)listed=j.photos}}catch(e){}
+  try{const r=await fetch("images/photos.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(Array.isArray(j.photos)&&j.photos.length){window.PHOTO_META=j.details||{};listed=j.photos.map(x=>typeof x==="string"?x:(x&&x.file?(window.PHOTO_META[x.file]=Object.assign({},window.PHOTO_META[x.file],x),x.file):"")).filter(Boolean)}}}catch(e){}
   /* If a newer photoN.jpg was uploaded but not added to the list, auto-detect everything instead. */
   if(listed){const nums=listed.map(f=>(/^photo-?(\d+)\./i.exec(f)||[])[1]).filter(Boolean).map(Number);const next=(nums.length?Math.max(...nums):0)+1;if(await exists(`images/photo${next}.jpg`))listed=null}
   if(listed){
     const catBn={portrait:"প্রতিকৃতি",nature:"প্রকৃতি",street:"পথঘাট",wedding:"বিয়ে",travel:"ভ্রমণ",event:"অনুষ্ঠান",other:"ছবি"},counts={};
     const byCat={};listed.forEach(f=>{const m=/^([a-z]+)-?(\d+)\.(jpe?g|png|webp)$/i.exec(f);const c=m&&CONFIG.categories.includes(m[1].toLowerCase())?m[1].toLowerCase():"other";(byCat[c]=byCat[c]||[]).push(f)});
     CONFIG.photos=CONFIG.categories.flatMap(cat=>(byCat[cat]||[]).map(f=>{const n=counts[cat]=(counts[cat]||0)+1;return{src:`images/${f}`,cat,title:(lang==="bn"?(catBn[cat]||"ছবি"):(cat==="other"?"Photo":cap(cat)))+" "+(lang==="bn"?n.toLocaleString("bn-BD"):n)}}));
+    const M=window.PHOTO_META||{},bn=lang==="bn";CONFIG.photos.forEach(p=>{const m=M[p.src.replace(/^images\//,"")];if(!m)return;const t=bn?(m.title_bn||m.title):m.title,pl=bn?(m.place_bn||m.place):m.place;if(t)p.title=t;if(pl){p.place=pl;p.title=(t||p.title)+" · "+pl}});
   }else{
     const groups=await Promise.all(CONFIG.categories.map(scan));
     CONFIG.photos=groups.flat();
