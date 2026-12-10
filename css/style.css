@@ -342,3 +342,46 @@ html.reduce-motion .about-sign path,html.motion-off .about-sign path{animation:n
 html.light .sec-nav i,html[data-theme=light] .sec-nav i{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.3)}
 html.light .sec-nav span,html[data-theme=light] .sec-nav span{background:rgba(255,255,255,.85);color:#111827;border-color:rgba(0,0,0,.1)}
 @media (max-width:1099px),(hover:none){.sec-nav{display:none}}
+/* v6.5 intro slide-in (same feel as footer motto) */
+@media (prefers-reduced-motion:no-preference){
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-c{opacity:0;transform:translate3d(-.38em,0,0);filter:blur(5px)!important;transition:opacity .55s ease,transform .75s cubic-bezier(.22,1,.36,1),filter .55s ease!important;transition-delay:calc(.2s + var(--i)*40ms)!important;will-change:transform,opacity}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.on .wx-c{opacity:1;transform:none;filter:none!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.out .wx-c{opacity:0;transform:translate3d(.3em,0,0);filter:blur(4px)!important;transition-duration:.34s!important;transition-delay:calc(var(--i)*10ms)!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome.wx-bn .wx-c{transition-delay:calc(.2s + var(--i)*150ms)!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome.wx-bn .wx-scene.out .wx-c{transition-delay:calc(var(--i)*20ms)!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-role,html:not(.reduce-motion):not(.motion-off) body #welcome .wx-sep{opacity:0;transform:translate3d(-14px,0,0);filter:blur(4px);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease!important;transition-delay:calc(.75s + var(--r,0)*.16s)!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.on .wx-role,html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.on .wx-sep{opacity:1;transform:none;filter:none}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.out .wx-role,html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.out .wx-sep{opacity:0;transform:translate3d(10px,0,0);transition-duration:.3s!important;transition-delay:0s!important}
+html:not(.reduce-motion):not(.motion-off) body #welcome .wx-scene.on .wx-c{animation-delay:calc(1s + var(--i)*40ms)}
+}
+/* v6.5 weather in the 4th Currently cell */
+.now-list .wx-li{grid-column:auto!important;display:flex!important;flex-direction:column;align-items:stretch;gap:10px}
+.now-list .wx-li .wx-main{gap:10px}
+.now-list .wx-li .wx-ic{font-size:1.6rem!important}
+.now-list .wx-li b#wxTxt{font-size:1.05rem}
+.now-list .wx-li .wx-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.now-list .wx-li .wx-s{padding:5px 7px;column-gap:6px;border-radius:9px}
+.now-list .wx-li .wx-s>span{font-size:.85rem}
+.now-list .wx-li .wx-s small{font-size:.6rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.now-list .wx-li .wx-s b{font-size:.8rem!important;white-space:nowrap}
+.now-list li{align-self:stretch}
+@media (max-width:420px){.now-list .wx-li .wx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v6.5 footer credit */
+.footer-credit{margin:0;text-align:center;font-size:.86rem;letter-spacing:.06em;color:var(--muted);opacity:.85;line-height:1.5}
+.footer-credit [data-i=credit_dev]{color:var(--text);opacity:.9}
+.footer-credit .fc-heart{display:inline-block;margin-left:2px}
+html:not(.reduce-motion):not(.motion-off) .footer-credit .fc-heart{animation:fcBeat 2.4s ease-in-out infinite}
+@keyframes fcBeat{0%,60%,100%{transform:scale(1)}10%{transform:scale(1.22)}20%{transform:scale(1)}30%{transform:scale(1.14)}}
+html[lang=bn] .footer-credit{font-family:"Hind Siliguri",sans-serif;letter-spacing:0}
+body.entered footer .footer-credit{grid-column:1/-1;grid-row:4;justify-self:center;margin-top:-4px!important}
+@media (max-width:760px){body.entered footer .footer-credit{order:4;font-size:.8rem}}
+/* v6.5 preferences */
+html.no-grain .og-grain{display:none!important}
+html.no-ogcur .og-cur,html.no-ogcur .og-ring{display:none!important}
+html.no-secnav .sec-nav{display:none!important}
+html.hide-now #now-card-wrap{display:none!important}
+html.hi-contrast{--muted:#c9d2e3!important}
+html.hi-contrast[data-theme=light]{--muted:#2b3447!important}
+html.hi-contrast body :is(p,small,li,.sub,figcaption){opacity:1!important}
+html.hi-contrast body .glass{border-color:rgba(255,255,255,.28)!important}
+html.hi-contrast[data-theme=light] body .glass{border-color:rgba(0,0,0,.22)!important}

@@ -69,7 +69,7 @@ const c=document.createElement("div"),r=document.createElement("div");c.classNam
 let x=-100,y=-100,rx=-100,ry=-100,raf=0;
 const loop=()=>{raf=0;rx+=(x-rx)*.2;ry+=(y-ry)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;r.style.transform=`translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(loop)};
 const HOT="a,button,[role=button],label,select,.item,.potd,.skill-chip,.cell,summary";
-addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(off()){R.classList.remove("og-on");return}x=e.clientX;y=e.clientY;R.classList.add("og-on");const t=e.target.closest?e.target.closest(HOT):null;r.classList.toggle("big",!!t);const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]");c.style.opacity=r.style.opacity=txt?"0":"";if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(off()||R.classList.contains("no-ogcur")){R.classList.remove("og-on");return}x=e.clientX;y=e.clientY;R.classList.add("og-on");const t=e.target.closest?e.target.closest(HOT):null;r.classList.toggle("big",!!t);const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]");c.style.opacity=r.style.opacity=txt?"0":"";if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
 document.addEventListener("pointerleave",()=>R.classList.remove("og-on"));
 addEventListener("blur",()=>R.classList.remove("og-on"));
 addEventListener("pointerdown",()=>r.classList.add("down"),{passive:true});addEventListener("pointerup",()=>r.classList.remove("down"),{passive:true});
