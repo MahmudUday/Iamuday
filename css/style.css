@@ -385,3 +385,10 @@ html.hi-contrast[data-theme=light]{--muted:#2b3447!important}
 html.hi-contrast body :is(p,small,li,.sub,figcaption){opacity:1!important}
 html.hi-contrast body .glass{border-color:rgba(255,255,255,.28)!important}
 html.hi-contrast[data-theme=light] body .glass{border-color:rgba(0,0,0,.22)!important}
+/* ===== v6.6 smoothness & polish ===== */
+.v66-off,.v66-off *,.v66-off *::before,.v66-off *::after,.v66-hidden *,.v66-hidden *::before,.v66-hidden *::after,body:not(.entered) #main-content *,body:not(.entered) #main-content *::before,body:not(.entered) #main-content *::after{animation-play-state:paused!important}
+@media (hover:hover) and (pointer:fine){.v66-scrolling .dyn-host,.v66-scrolling .tilt,.v66-scrolling .card,.v66-scrolling .s-card{pointer-events:none}}
+.fm-c>i,.footer-brand .ch{will-change:auto}
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+img{-webkit-user-drag:none}
+@media (max-width:480px){#social .soc{display:grid!important;grid-template-columns:repeat(5,auto);justify-content:center!important;gap:10px!important}#social .s-card{width:58px!important;height:58px!important}}

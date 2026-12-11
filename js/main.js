@@ -407,7 +407,8 @@ $("#copyEmail").onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG
 
 /* ---------- scroll: minimal rAF-throttled handler ---------- */
 const prog=$("#prog"),navEl=$("#nav"),topBtn=$("#top"),pg=$("#pg");
-let ticking=false,lastShow=false,lastSm=false,lastProgress=-1;
+let ticking=false,lastShow=false,lastSm=false,lastProgress=-1,footVis=false;
+{const ft=document.querySelector("footer");if(ft)new IntersectionObserver(es=>{footVis=es[0].isIntersecting;if(!ticking){ticking=true;requestAnimationFrame(onScroll)}}).observe(ft)}
 function onScroll(){
   ticking=false;
   const de=document.documentElement;
@@ -417,9 +418,7 @@ function onScroll(){
   if(prog&&Math.abs(p-lastProgress)>.001){lastProgress=p;prog.style.transform=`scaleX(${p})`}
   const sm=st>60;
   if(sm!==lastSm){lastSm=sm;if(navEl)navEl.classList.toggle("sm",sm)}
-  const footer=document.querySelector("footer");
-  const footerRect=footer?footer.getBoundingClientRect():null;
-  const footerVisible=!!footerRect&&footerRect.top<window.innerHeight&&footerRect.bottom>0;
+  const footerVisible=footVis;
   const show=footerVisible&&st>120;
   if(show!==lastShow){lastShow=show;if(topBtn)topBtn.classList.toggle("show",show)}
   if(show&&pg)pg.style.strokeDashoffset=144.5*(1-p);
