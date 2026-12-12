@@ -1,5 +1,5 @@
-const CACHE_VERSION = "orion-v6700";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=6700", "./js/main.js?v=6700", "./js/pointer.js?v=6700", "./js/dynamic-ui.js?v=6700", "./js/beauty.js?v=6700", "./js/extras.js?v=6700", "./js/daily.js?v=6700", "./js/v61.js?v=6700", "./js/v62.js?v=6700", "./js/v64.js?v=6700", "./js/v65.js?v=6700", "./js/v66.js?v=6700", "./js/v67.js?v=6700", "./images/site-qr.svg"];
+const CACHE_VERSION = "orion-v6800";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=6800", "./js/main.js?v=6800", "./js/pointer.js?v=6800", "./js/dynamic-ui.js?v=6800", "./js/beauty.js?v=6800", "./js/extras.js?v=6800", "./js/daily.js?v=6800", "./js/v61.js?v=6800", "./js/v62.js?v=6800", "./js/v64.js?v=6800", "./js/v65.js?v=6800", "./js/v66.js?v=6800", "./js/v67.js?v=6800", "./js/v68.js?v=6800", "./images/site-qr.svg"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

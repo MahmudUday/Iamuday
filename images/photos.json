@@ -1,5 +1,5 @@
 {
- "_note": "Gallery photo list. Add new file names here in order. Optional: add a title/location for any photo under \"details\" (English + Bangla), e.g. \"photo1.jpg\": {\"title\":\"Golden Hour\",\"title_bn\":\"সোনালি আলো\",\"place\":\"Cumilla\",\"place_bn\":\"কুমিল্লা\"}.",
+ "_note": "Gallery photo list. Add new file names here in order. Optional: add a title/location for any photo under \"details\" (English + Bangla), e.g. \"photo1.jpg\": {\"title\":\"Golden Hour\",\"title_bn\":\"সোনালি আলো\",\"place\":\"Cumilla\",\"place_bn\":\"কুমিল্লা\"}. Category: add \"cat\" (nature, sky, city, street, portrait, travel, event) to show the photo under that gallery filter.",
  "photos": [
   "photo1.jpg",
   "photo2.jpg",
@@ -25,5 +25,75 @@
   "photo22.jpg",
   "photo23.jpg"
  ],
- "details": {}
+ "details": {
+  "photo1.jpg": {
+   "cat": "nature"
+  },
+  "photo2.jpg": {
+   "cat": "nature"
+  },
+  "photo4.jpg": {
+   "cat": "nature"
+  },
+  "photo9.jpg": {
+   "cat": "nature"
+  },
+  "photo10.jpg": {
+   "cat": "nature"
+  },
+  "photo18.jpg": {
+   "cat": "nature"
+  },
+  "photo5.jpg": {
+   "cat": "sky"
+  },
+  "photo6.jpg": {
+   "cat": "sky"
+  },
+  "photo7.jpg": {
+   "cat": "sky"
+  },
+  "photo14.jpg": {
+   "cat": "sky"
+  },
+  "photo17.jpg": {
+   "cat": "sky"
+  },
+  "photo19.jpg": {
+   "cat": "sky"
+  },
+  "photo20.jpg": {
+   "cat": "sky"
+  },
+  "photo21.jpg": {
+   "cat": "sky"
+  },
+  "photo23.jpg": {
+   "cat": "sky"
+  },
+  "photo3.jpg": {
+   "cat": "city"
+  },
+  "photo11.jpg": {
+   "cat": "city"
+  },
+  "photo12.jpg": {
+   "cat": "city"
+  },
+  "photo22.jpg": {
+   "cat": "city"
+  },
+  "photo8.jpg": {
+   "cat": "street"
+  },
+  "photo13.jpg": {
+   "cat": "street"
+  },
+  "photo15.jpg": {
+   "cat": "street"
+  },
+  "photo16.jpg": {
+   "cat": "street"
+  }
+ }
 }

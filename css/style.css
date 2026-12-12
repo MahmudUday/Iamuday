@@ -414,3 +414,55 @@ footer .footer-inner>.share-site{grid-column:2;grid-row:4;justify-self:center;or
 footer .footer-credit{grid-row:5!important;order:5!important}
 #v67-qr .qr-card{background:rgba(10,16,30,.92)!important}
 html[data-theme=light] #v67-qr .qr-card{background:rgba(255,255,255,.95)!important}
+
+/* ===== v6.8: Mahmud Uday focus ===== */
+/* hero name */
+#home .hero-name{margin:0 auto 6px;font-family:"AGENCYFB","Agency FB","Hind Siliguri",sans-serif;font-size:clamp(1.25rem,2.6vw,1.9rem);letter-spacing:.34em;text-indent:.34em;font-weight:700;line-height:1.2;color:#fff;text-align:center;text-shadow:0 0 18px rgba(96,165,250,.28)}
+#home .hero-name b{color:#60a5fa;font-weight:700;text-shadow:0 0 16px rgba(96,165,250,.55)}
+html[data-theme=light] #home .hero-name{color:#0d1117;text-shadow:none}
+html[data-theme=light] #home .hero-name b{color:#2563eb;text-shadow:none}
+body.bn #home .hero-name{letter-spacing:.12em;text-indent:.12em}
+@media (max-width:760px){#home .hero-name{font-size:1.15rem;letter-spacing:.26em;text-indent:.26em;margin-bottom:2px}}
+
+/* floating dock */
+.u-dock{position:fixed;left:50%;will-change:transform;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;transform:translate3d(-50%,140%,0);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.u-dock.show{transform:translate3d(-50%,0,0);opacity:1;pointer-events:auto}
+.u-dock-in{position:relative;display:flex;gap:4px;padding:6px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(96,165,250,.08)),rgba(10,13,19,.86);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -18px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.25)}
+.u-dock a{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:16px;color:rgba(235,240,248,.72);text-decoration:none;translate:var(--mx,0) var(--my,0);transition:color .25s ease,translate .3s cubic-bezier(.22,1,.36,1)}
+.u-dock a svg{width:21px;height:21px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.u-dock a.on{color:#fff}
+.u-dock a.on svg{filter:drop-shadow(0 0 6px rgba(96,165,250,.75))}
+.u-dock-pill{position:absolute;left:0;top:6px;height:44px;width:44px;border-radius:16px;background:linear-gradient(140deg,#2563eb,#60a5fa);box-shadow:0 6px 18px -6px rgba(59,130,246,.75),inset 0 1px 0 rgba(255,255,255,.35);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),width .3s ease,opacity .3s ease}
+.u-dock.has-act .u-dock-pill{opacity:1}
+.u-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px);padding:5px 10px;border-radius:9px;background:rgba(10,13,19,.94);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s ease}
+@media (hover:hover) and (pointer:fine){.u-dock a:hover{color:#fff}.u-dock a:hover svg{transform:translateY(-2px) scale(1.12)}.u-dock a:hover .u-tip,.u-dock a:focus-visible .u-tip{opacity:1;transform:translate(-50%,0)}}
+.u-dock a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+html[data-theme=light] .u-dock-in{background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(240,244,250,.94));border-color:rgba(15,23,42,.12);box-shadow:inset 0 1px 0 #fff,0 18px 40px -18px rgba(15,23,42,.35)}
+html[data-theme=light] .u-dock a{color:rgba(15,23,42,.62)}
+html[data-theme=light] .u-dock a.on,html[data-theme=light] .u-dock a:hover{color:#fff}
+html[data-theme=light] .u-dock a:hover:not(.on){color:#0f172a}
+html[data-theme=light] .u-tip{background:#0f172a}
+html.v68 .sec-nav{display:none!important}
+html.no-secnav .u-dock{display:none!important}
+.u-dock.blocked,body.welcome-open .u-dock{opacity:0!important;pointer-events:none!important}
+@media (max-width:760px){.u-dock-in{gap:2px;padding:5px;border-radius:20px}.u-dock a{width:42px;height:42px;border-radius:15px}.u-dock-pill{top:5px;height:42px;border-radius:15px}.u-dock a svg{width:20px;height:20px}
+ html:not(#_a):not(#_b):not(#_c):not(#_d) body #top{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}
+footer{padding-bottom:calc(var(--u-foot-pad,0px) + 84px)!important}
+
+/* journey timeline drawn on scroll */
+#journey .timeline-list .tl-fill{position:absolute;left:3px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(180deg,#93c5fd,#3b82f6);box-shadow:0 0 10px rgba(59,130,246,.7);transform:scaleY(0);transform-origin:top;pointer-events:none;z-index:1;will-change:transform}
+html:not(#_a):not(#_b):not(#_c):not(#_d).tl-on body #journey .timeline-item::before{opacity:.38;box-shadow:none!important;transform:scale(.85);transition:opacity .4s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+html:not(#_a):not(#_b):not(#_c):not(#_d).tl-on body #journey .timeline-item.lit::before{opacity:1;transform:scale(1.25);background:#60a5fa!important;box-shadow:0 0 0 4px rgba(96,165,250,.18),0 0 14px #60a5fa!important}
+
+/* magnetic buttons */
+@media (hover:hover) and (pointer:fine){html.mag-on:not(.reduce-motion):not(.motion-off):not(#_a):not(#_b):not(#_c) body :is(.cta .btn,.contact-submit,#copyEmail,.share-btn,.more-btn,nav#nav .btn-i){translate:var(--mx,0px) var(--my,0px)!important;transition-property:translate,transform,background-color,color,border-color,box-shadow,opacity!important;transition-duration:.3s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}}
+
+/* custom cursor in blue */
+.og-cur{background:#60a5fa;box-shadow:0 0 10px rgba(96,165,250,.9)}
+.og-ring{border-color:rgba(96,165,250,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(59,130,246,.25)}
+html[data-theme=light] .og-cur{background:#2563eb}
+html[data-theme=light] .og-ring{border-color:rgba(37,99,235,.5)}
+
+/* accessibility */
+:where(a,button,input,textarea,select,[role=button],[tabindex]):focus-visible{outline:2px solid #60a5fa!important;outline-offset:3px!important}
+@media (prefers-reduced-motion:reduce){.u-dock,.u-dock a,.u-dock-pill,.u-dock a svg,#journey .tl-fill{transition:none!important}}

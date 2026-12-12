@@ -34,7 +34,7 @@ if(m){const want=decodeURIComponent(m[1]);let tries=0;
 /* 2) Share site + QR */
 const setTxt=()=>{const a=document.querySelector(".ss-t"),q=document.querySelector(".ss-q");if(a)a.textContent=L("Share this site","সাইটটি শেয়ার করুন");if(q)q.textContent=L("QR code","কিউআর কোড");if(sb){sb.setAttribute("aria-label",L("Share photo","ছবি শেয়ার করুন"));sb.title=sb.getAttribute("aria-label")}};
 setTxt();new MutationObserver(setTxt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-document.getElementById("shareSite")?.addEventListener("click",()=>share("Mahmud Uday | Orion Graphy",SITE));
+document.getElementById("shareSite")?.addEventListener("click",()=>share("Mahmud Uday - The official website",SITE));
 let qr;
 function closeQr(){if(!qr)return;qr.classList.remove("open");qr.setAttribute("aria-hidden","true");document.getElementById("qrSite")?.focus({preventScroll:true})}
 document.getElementById("qrSite")?.addEventListener("click",()=>{

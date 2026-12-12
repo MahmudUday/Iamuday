@@ -1,5 +1,5 @@
 # Iamuday
-Mahmud Uday's portfolio website (Orion Graphy) — live at https://itsuday.vercel.app
+Mahmud Uday's personal portfolio website — live at https://itsuday.vercel.app
 
 ## Folder structure
 | Path | What it is |
