@@ -466,3 +466,9 @@ html[data-theme=light] .og-ring{border-color:rgba(37,99,235,.5)}
 /* accessibility */
 :where(a,button,input,textarea,select,[role=button],[tabindex]):focus-visible{outline:2px solid #60a5fa!important;outline-offset:3px!important}
 @media (prefers-reduced-motion:reduce){.u-dock,.u-dock a,.u-dock-pill,.u-dock a svg,#journey .tl-fill{transition:none!important}}
+
+/* v6.9: lighter phone-sized hero photos (same sharpness, centre crop) */
+@media (max-width:760px) and (orientation:portrait){#home[data-time-period=morning] .night-image{background-image:url(../images/hero/m/hero-a.webp)!important}#home[data-time-period=afternoon] .night-image{background-image:url(../images/hero/m/hero-b.webp)!important}#home[data-time-period=evening] .night-image{background-image:url(../images/hero/m/hero-c.webp)!important}#home[data-time-period=night] .night-image{background-image:url(../images/hero/m/hero-d.webp)!important}}
+/* v6.9: small-phone fixes (name ribbon readable on 2 lines, social icons fit at 320-360px) */
+@media (max-width:400px){html body .identity-ribbon .identity-inner{flex-wrap:wrap!important;justify-content:center!important;row-gap:7px!important;padding:10px 14px!important;border-radius:22px!important}html body .identity-ribbon .identity-inner::before{content:"";order:1;flex-basis:100%;height:0}html body .identity-ribbon .identity-kicker{order:0;font-size:9px!important}html body .identity-ribbon .identity-name{order:2}html body .identity-ribbon .identity-divider{order:3}html body .identity-ribbon .identity-location{order:4;font-size:9px!important}}
+@media (max-width:370px){html body #social .soc{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;width:100%!important}html body #social .soc .s-card{width:auto!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important}}

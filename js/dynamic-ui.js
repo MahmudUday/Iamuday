@@ -14,9 +14,11 @@ if(hero&&img){
   addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
 }
 /* 3 + 7: card ring + spotlight */
-$$("#services .srv>.card,#skills .extra-grid>.extra-card,#projects .project-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card").forEach(el=>{
-  if(el.querySelector(":scope>.dyn-fx"))return;
-  if(getComputedStyle(el).position==="static")el.style.position="relative";
+/* v6.9: read all positions first, then write (avoids a style recalculation per card on load) */
+const dynEls=$$("#services .srv>.card,#skills .extra-grid>.extra-card,#projects .project-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card").filter(el=>!el.querySelector(":scope>.dyn-fx"));
+const dynStatic=dynEls.map(el=>getComputedStyle(el).position==="static");
+dynEls.forEach((el,di)=>{
+  if(dynStatic[di])el.style.position="relative";
   el.classList.add("dyn-host");const fx=document.createElement("span");fx.className="dyn-fx";fx.setAttribute("aria-hidden","true");el.appendChild(fx);
   if(!fine)return;let raf=0,mx=0,my=0;
   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;

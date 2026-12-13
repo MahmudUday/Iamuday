@@ -49,7 +49,7 @@ const frame=()=>{ticking=false;const y=scrollY,vh=innerHeight;
   o.items.forEach((i,j)=>{const l=o2||g.items[j]<line;if(st[k].lit[j]!==l){st[k].lit[j]=l;i.classList.toggle("lit",l)}})});
 };
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-measure();addEventListener("scroll",req,{passive:true});addEventListener("resize",()=>{measure();req()},{passive:true});addEventListener("load",()=>{measure();req()});
+addEventListener("scroll",req,{passive:true});addEventListener("resize",()=>{measure();req()},{passive:true});addEventListener("load",()=>{measure();req()});
 if("ResizeObserver" in window){const ro=new ResizeObserver(()=>{measure();req()});ro.observe(document.body)}
 req();
 /* hide dock while photo viewer / settings / skill popup is open */
