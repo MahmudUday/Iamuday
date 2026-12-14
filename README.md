@@ -6,8 +6,7 @@ Mahmud Uday's personal portfolio website — live at https://itsuday.vercel.app
 |---|---|
 | `index.html` | Page content (HTML only) |
 | `css/style.css` | All styles (kept in their original order; later blocks override earlier ones) |
-| `js/main.js` | Main site logic: intro, language, theme, gallery, contact form, settings |
-| `js/pointer.js`, `js/dynamic-ui.js`, `js/beauty.js` | Extra motion / UI effects |
+| `js/app.js` | All site logic in one file (intro, language, theme, gallery, contact form, settings, effects). The editable `CONFIG` is at the top. |
 | `fonts/` | Agency FB (`.woff2` used first, `.ttf` fallback) |
 | `images/` | Profile, gallery photos, hero backgrounds, share image (`og-cover.jpg`) |
 | `images/thumbs/` | Small `.webp` gallery thumbnails (optional) |
@@ -23,7 +22,7 @@ Mahmud Uday's personal portfolio website — live at https://itsuday.vercel.app
 
 ## When you change CSS or JS
 Bump the version in **both** places, otherwise visitors may keep the old file:
-- `index.html`: `css/style.css?v=XXXX` and every `js/*.js?v=XXXX`
+- `index.html`: `css/style.css?v=XXXX` and `js/app.js?v=XXXX`
 - `sw.js`: `CACHE_VERSION` and the same `?v=XXXX` URLs in `APP_SHELL`
 
 ## Notes

@@ -1,3 +1,4 @@
+/* ===== main.js ===== */
 /* ============ EDIT THIS PART ============ */
 const CONFIG = {
   email: "mahmududay.info@gmail.com",
@@ -604,4 +605,685 @@ $$(".rv").filter(e=>!e.closest("#home")).forEach((e,i)=>{
  const oldCloseLb=closeLb;closeLb=function(){stopSlide();exifPanel.hidden=true;oldCloseLb()};
  $("#lbx").onclick=closeLb;
  addEventListener("keydown",e=>{if(e.key==="Escape")stopSlide()});
+})();
+
+;
+/* ===== pointer.js ===== */
+/* Lightweight pointer parallax: update transforms only on desktop fine pointers. */
+(()=> {
+ if(!matchMedia("(hover:hover) and (pointer:fine) and (min-width:761px)").matches) return;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ const targets=document.querySelectorAll("#home .night-glass-panel,#about .royal,#about .about-txt,#services .srv>.card,#skills .extra-grid>.extra-card,#journey .timeline-item,#projects .project-card,#gallery #grid .item,#social .s-card,#contact .contact-direct-item");
+ targets.forEach(el=>{
+  let raf=0;
+  el.addEventListener("pointermove",e=>{
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   if(raf)cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{el.style.setProperty("--og-pointer-x",(x*4.5).toFixed(2)+"deg");el.style.setProperty("--og-pointer-y",(-y*4.5).toFixed(2)+"deg")});
+  },{passive:true});
+  el.addEventListener("pointerleave",()=>{if(raf)cancelAnimationFrame(raf);el.style.removeProperty("--og-pointer-x");el.style.removeProperty("--og-pointer-y")},{passive:true});
+ });
+})();
+
+;
+/* ===== dynamic-ui.js ===== */
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||root.classList.contains("reduce-motion")||root.classList.contains("motion-off");
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* 1: time-of-day palette (Bangladesh time) */
+const hourFmt=new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"Asia/Dhaka"});
+function daypart(){const h=Number(hourFmt.format(new Date()))%24;root.dataset.daypart=h>=5&&h<12?"morning":h>=12&&h<16?"afternoon":h>=16&&h<21?"evening":"night"}
+daypart();setInterval(daypart,60000);
+/* 4: hero parallax, only while hero is on screen */
+const hero=$("#home"),img=$("#home .night-image");let heroOn=true,tk=false,lastY=-1;
+if(hero&&img){
+  const upd=()=>{tk=false;if(!heroOn||reduced())return;const y=Math.round(Math.min(scrollY,innerHeight*1.2)*.22);if(y!==lastY){lastY=y;img.style.translate=`0 ${y}px`}};
+  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn&&!tk){tk=true;requestAnimationFrame(upd)}},{rootMargin:"100px"}).observe(hero);
+}
+/* 3 + 7: card ring + spotlight */
+/* v6.9: read all positions first, then write (avoids a style recalculation per card on load) */
+const dynEls=$$("#services .srv>.card,#skills .extra-grid>.extra-card,#projects .project-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card").filter(el=>!el.querySelector(":scope>.dyn-fx"));
+const dynStatic=dynEls.map(el=>getComputedStyle(el).position==="static");
+dynEls.forEach((el,di)=>{
+  if(dynStatic[di])el.style.position="relative";
+  el.classList.add("dyn-host");const fx=document.createElement("span");fx.className="dyn-fx";fx.setAttribute("aria-hidden","true");el.appendChild(fx);
+  if(!fine)return;let raf=0,mx=0,my=0;
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;fx.style.setProperty("--mx",mx+"px");fx.style.setProperty("--my",my+"px")})},{passive:true});
+});
+/* 5: section titles reveal letter by letter (words in Bangla) */
+const seg=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+function split(h){
+  if(reduced()||h.dataset.dynBusy)return;h.dataset.dynBusy="1";const orig=h.innerHTML,bn=root.lang==="bn";let n=0;
+  const walk=node=>{[...node.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=bn?c.textContent.split(/(\s+)/):(seg?[...seg.segment(c.textContent)].map(s=>s.segment):[...c.textContent]);
+      const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+        const s=document.createElement("span");s.className="dyn-ch";s.style.animationDelay=(n++*(bn?50:20))+"ms";s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
+    else if(c.nodeType===1)walk(c)})};
+  walk(h);setTimeout(()=>{h.innerHTML=orig;delete h.dataset.dynBusy},n*(bn?50:20)+560);
+}
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);split(e.target)}}),{threshold:0,rootMargin:"0px 0px -2% 0px"});
+/* v4.5: heading letter-split removed for smooth reveals */
+const vio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("h-vis",e.isIntersecting)),{rootMargin:"60px 0px"});
+$$("main section h2").forEach(h=>vio.observe(h));
+/* 6: visitor counter counts up */
+const vc=$("#vcount"),visits=$(".visits");
+if(vc&&visits){
+  const toNum=t=>{const d=String(t).replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/\D/g,"");return d?Number(d):null};
+  let done=false,seen=false,animating=false;
+  const run=()=>{const target=toNum(vc.textContent);if(done||!seen||target===null||reduced())return;done=true;animating=true;
+    const loc=root.lang==="bn"?"bn-BD":"en-US",t0=performance.now(),dur=1300;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(target*(1-Math.pow(1-k,3)));vc.textContent=v.toLocaleString(loc);if(k<1)requestAnimationFrame(step);else animating=false};requestAnimationFrame(step)};
+  new MutationObserver(()=>{if(!animating)run()}).observe(vc,{childList:true,characterData:true,subtree:true});
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){seen=true;run()}},{threshold:.5}).observe(visits);
+}
+/* 8: circular theme reveal from the theme button */
+const tb=$("#theme");
+if(tb&&typeof tb.onclick==="function"){const orig=tb.onclick;
+  tb.onclick=e=>{if(!document.startViewTransition||reduced())return orig.call(tb,e);
+    const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const t=document.startViewTransition(()=>orig.call(tb,e));
+    t.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:560,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{})}}
+/* 9: gallery photo grows from its tile into the viewer */
+if(typeof window.openLb==="function"){const origOpen=window.openLb;
+  window.openLb=function(i){const tile=document.querySelector(`#grid .item[data-index="${i}"] img`),r0=tile&&tile.getBoundingClientRect();
+    origOpen.apply(this,arguments);if(!r0||!r0.width||reduced())return;
+    const im=document.getElementById("lbPhoto");if(!im)return;
+    const go=()=>{const r1=im.getBoundingClientRect();if(!r1.width)return;
+      const s=Math.max(r0.width/r1.width,r0.height/r1.height),dx=(r0.left+r0.width/2)-(r1.left+r1.width/2),dy=(r0.top+r0.height/2)-(r1.top+r1.height/2);
+      im.animate([{transform:`translate3d(${dx}px,${dy}px,0) scale(${s})`,opacity:.6},{transform:"none",opacity:1}],{duration:440,easing:"cubic-bezier(.2,.8,.2,1)"})};
+    if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener("load",()=>requestAnimationFrame(go),{once:true})}}
+})();
+
+;
+/* ===== beauty.js ===== */
+(()=>{
+const c=document.querySelector("#skills .skill-cloud");
+if(c&&!c.classList.contains("mq")){
+ const t=document.createElement("div");t.className="mq-track";
+ const chips=[...c.children];chips.forEach(x=>t.appendChild(x));
+ for(let r=0;r<3;r++)chips.forEach(x=>{const k=x.cloneNode(true);k.setAttribute("aria-hidden","true");t.appendChild(k)});
+ c.appendChild(t);c.classList.add("mq");c.classList.remove("rv");c.style.opacity="";
+}
+const g=document.getElementById("grid");if(!g)return;
+const done=i=>i.classList.add("ld");
+const prep=()=>g.querySelectorAll(".im img:not(.bu)").forEach(i=>{i.classList.add("bu");if(i.complete&&i.naturalWidth)requestAnimationFrame(()=>done(i));else{i.addEventListener("load",()=>done(i),{once:true});i.addEventListener("error",()=>done(i),{once:true})}});
+prep();new MutationObserver(prep).observe(g,{childList:true,subtree:true});
+})();
+/* v5.2: split footer name into per-letter spans (re-split after language change). */
+(()=>{
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+const split=el=>{if(el.querySelector(".ch"))return;const t=el.textContent;if(!t.trim())return;const parts=seg?[...seg.segment(t)].map(s=>s.segment):[...t];el.setAttribute("aria-label",t);el.innerHTML=parts.map(c=>c===" "?" ":`<span class="ch" aria-hidden="true">${c.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[m])}</span>`).join("")};
+document.querySelectorAll(".footer-brand>span[data-i]").forEach(el=>{split(el);new MutationObserver(()=>split(el)).observe(el,{childList:true})});
+document.querySelectorAll(".cell,.skill-chip,.visits,.footer-note,.si,.mini-icon,.timeline-heading-icon,.timeline-year,.skill-modal-close,.orion-settings-close").forEach(e=>e.classList.add("hv-t"));
+})();
+/* v5.4: smooth footer-name wave — pointer tracked on the whole name, letters eased per frame (no hover flicker). */
+(()=>{
+const b=document.querySelector(".footer-brand");if(!b||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L=[],px=-1e4,inside=false,raf=0,hot=null;
+const measure=()=>{L=[...b.querySelectorAll(".ch")].map(el=>{const r=el.getBoundingClientRect();return{el,x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,c:0}})};
+const tick=()=>{raf=0;let moving=false,best=null,bd=1e9;
+ const sig=(L[0]?L[0].w:30)*1.15;
+ for(const o of L){const d=px-o.x,t=inside?Math.exp(-(d*d)/(2*sig*sig)):0;
+  o.c+=(t-o.c)*.18;if(Math.abs(t-o.c)>.002)moving=true;else o.c=t;
+  const ad=Math.abs(d);if(inside&&ad<bd){bd=ad;best=o}
+  o.el.style.transform=o.c>.001?`translate3d(0,${(-.2*o.c).toFixed(4)}em,0) scale(${(1+.14*o.c).toFixed(4)})`:"";}
+ const h=best&&bd<best.w*.9?best.el:null;if(h!==hot){hot&&hot.classList.remove("hot");h&&h.classList.add("hot");hot=h}
+ if(moving)raf=requestAnimationFrame(tick);else if(!inside)b.classList.remove("fx-on")};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+b.addEventListener("pointerenter",e=>{if(off())return;const keep=new Map(L.map(o=>[o.el,o.c]));measure();L.forEach(o=>o.c=keep.get(o.el)||0);b.classList.add("fx-on");inside=true;px=e.clientX;go()});
+b.addEventListener("pointermove",e=>{if(!inside)return;px=e.clientX;go()},{passive:true});
+b.addEventListener("pointerleave",()=>{inside=false;go()});
+})();
+/* v5.5: touch feedback (springy press) + footer-name tap wave. Passive listeners only. */
+(()=>{
+if(matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SEL=".cell,.skill-chip,.visits,.footer-note,.now-list li,.potd,.btn,.btn-i,.fbtn,.footer-social a,.footer-links a,#services .srv>.card,#skills .extra-card,#journey .timeline-item,#contact .contact-direct-item,#social .s-card,#grid .item";
+let cur=null,t0=0;
+const up=()=>{if(!cur)return;const el=cur;cur=null;const wait=Math.max(0,90-(performance.now()-t0));setTimeout(()=>{el.classList.remove("tap");el.classList.add("untap");setTimeout(()=>el.classList.remove("untap"),520)},wait)};
+document.addEventListener("pointerdown",e=>{if(off()||e.pointerType==="mouse")return;const el=e.target.closest&&e.target.closest(SEL);if(!el)return;cur=el;t0=performance.now();el.classList.remove("untap");el.classList.add("tap")},{passive:true});
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,up,{passive:true}));
+addEventListener("scroll",()=>{if(cur)up()},{passive:true,capture:true});
+const b=document.querySelector(".footer-brand");
+if(b)b.addEventListener("click",e=>{if(off())return;const L=[...b.querySelectorAll(".ch")];if(!L.length)return;
+ let k=L.indexOf(e.target.closest(".ch"));if(k<0){let bd=1e9;L.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));if(d<bd){bd=d;k=i}})}
+ L.forEach((c,i)=>{if(c.classList.contains("egg-jump"))return;c.classList.remove("m-wave");void c.offsetWidth;c.style.animationDelay=(Math.abs(i-k)*60)+"ms";c.classList.add("m-wave")});
+ setTimeout(()=>L.forEach(c=>{if(c.classList.contains("m-wave")){c.classList.remove("m-wave");c.style.animationDelay=""}}),1400)});
+})();
+
+;
+/* ===== extras.js ===== */
+/* v5.3 extras: Photo of the Day, Now card text, ambient sound, footer easter egg. */
+(()=>{
+if(typeof T==="undefined")return;
+Object.assign(T.en,{potd_k:"PHOTO OF THE DAY",potd_aria:"Open photo of the day",now_t:"Currently",now_work_k:"Working as",now_work:"Technical Chemist",now_learn_k:"Learning",now_learn:"AI App & Web Development",now_shoot_k:"Shooting",now_shoot:"Light, people & everyday moments",now_where_k:"Based in",now_where:"Bangladesh",sound_title:"Ambient sound",egg:"✦ You found the secret! Thanks for exploring every corner."});
+Object.assign(T.bn,{potd_k:"আজকের ছবি",potd_aria:"আজকের ছবি খুলুন",now_t:"এই মুহূর্তে",now_work_k:"কর্মরত",now_work:"কারিগরি রসায়নবিদ",now_learn_k:"শিখছি",now_learn:"এআই অ্যাপ ও ওয়েব ডেভেলপমেন্ট",now_shoot_k:"ক্যামেরায় ধরছি",now_shoot:"আলো, মানুষ আর প্রতিদিনের মুহূর্ত",now_where_k:"বসবাস",now_where:"বাংলাদেশ",sound_title:"হালকা আবহ সংগীত",egg:"✦ গোপন জিনিসটা খুঁজে পেয়েছেন! প্রতিটা কোণ ঘুরে দেখার জন্য ধন্যবাদ।"});
+const reduced=()=>document.documentElement.classList.contains("reduce-motion")||document.documentElement.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Photo of the Day */
+const card=document.getElementById("potd"),grid=document.getElementById("grid");
+const paint=()=>{
+ if(!card||typeof CONFIG==="undefined"||!CONFIG.photos||!CONFIG.photos.length||!grid.querySelector(".item"))return false;
+ const now=new Date(),day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const i=(day*7+3)%CONFIG.photos.length,p=CONFIG.photos[i],bn=lang==="bn";
+ const img=document.getElementById("potdImg"),src=typeof thumbOf==="function"?thumbOf(p.src):p.src;
+ if(img.dataset.src!==src){img.dataset.src=src;img.onerror=()=>{if(img.src.indexOf("/thumbs/")>-1)img.src=p.src};img.src=src}
+ img.alt=p.title;document.getElementById("potdTitle").textContent=p.title;
+ document.getElementById("potdDate").textContent=now.toLocaleDateString(bn?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+ card.setAttribute("aria-label",T[lang].potd_aria);card.dataset.index=i;card.classList.remove("hide");return true};
+if(card&&grid){
+ if(!paint()){const mo=new MutationObserver(()=>{if(paint())mo.disconnect()});mo.observe(grid,{childList:true})}
+ card.addEventListener("click",()=>{const i=+card.dataset.index;if(Number.isNaN(i))return;if(!visible.includes(i))visible.push(i);openLb(i)});
+}
+/* keep new texts in sync with language switch */
+if(typeof applyLang==="function"){const orig=applyLang;window.applyLang=applyLang=function(){orig.apply(this,arguments);try{paint()}catch(e){}}}
+try{document.querySelectorAll("[data-i^=now_],[data-i=potd_k]").forEach(e=>{const v=T[lang][e.dataset.i];if(v)e.textContent=v});const sb=document.getElementById("sound");if(sb){sb.title=T[lang].sound_title;sb.setAttribute("aria-label",T[lang].sound_title)}}catch(e){}
+
+/* Ambient sound (generated in-browser, off by default, starts only on click) */
+const btn=document.getElementById("sound");let ctx=null,master=null,on=false,nodes=[];
+const start=()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=.6;lp.connect(master);master.connect(ctx.destination);
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.05;lg.gain.value=420;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  [110,164.81,220,261.63,329.63,392].forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.createOscillator(),tg=ctx.createGain();
+   o.type=k%2?"sine":"triangle";o.frequency.value=f;o.detune.value=(k%3-1)*6;g.gain.value=.11/(1+k*.35);
+   t.frequency.value=.07+k*.023;tg.gain.value=g.gain.value*.7;t.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(lp);o.start();t.start();nodes.push(o,t)})}
+ ctx.resume();const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(.16,n+2.2)};
+const stop=()=>{if(!ctx)return;const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(0,n+.9);setTimeout(()=>{if(!on)ctx.suspend()},1000)};
+if(btn){btn.addEventListener("click",()=>{on=!on;btn.setAttribute("aria-pressed",String(on));btn.classList.toggle("on",on);on?start():stop()});
+ document.addEventListener("visibilitychange",()=>{if(!on||!ctx)return;document.hidden?ctx.suspend():ctx.resume()})}
+
+/* Easter egg: click the big footer name 5 times quickly */
+const brand=document.querySelector(".footer-brand");let hits=[];
+if(brand){brand.style.cursor="default";brand.addEventListener("click",()=>{const t=Date.now();hits=hits.filter(x=>t-x<2500);hits.push(t);if(hits.length<5)return;hits=[];
+ if(!reduced()){brand.querySelectorAll(".ch").forEach((c,k)=>{c.classList.remove("egg-jump");void c.offsetWidth;c.style.animationDelay=(k*55)+"ms";c.classList.add("egg-jump")})}
+ let toast=document.getElementById("egg-toast");if(!toast){toast=document.createElement("div");toast.id="egg-toast";toast.className="glass";toast.setAttribute("role","status");document.body.appendChild(toast)}
+ toast.textContent=T[lang].egg;toast.classList.remove("show");void toast.offsetWidth;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),3600)})}
+})();
+/* v5.6: install button — hidden when already installed; iOS gets Add-to-Home-Screen hint */
+(()=>{const b=document.getElementById("installApp");if(!b)return;
+const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa){b.hidden=true;return}
+const bn=()=>document.documentElement.lang==="bn";const t=()=>{b.title=b.ariaLabel=bn()?"অ্যাপ হিসেবে ইনস্টল":"Install app"};t();
+new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(ios){b.hidden=false;b.onclick=()=>{let o=document.getElementById("egg-toast");if(!o){o=document.createElement("div");o.id="egg-toast";o.className="glass";o.setAttribute("role","status");document.body.appendChild(o)}
+ o.textContent=bn()?"Share ⬆️ চাপুন → “Add to Home Screen” বেছে নিন":"Tap Share ⬆️ → “Add to Home Screen”";o.classList.add("show");clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove("show"),4200)}}
+})();
+/* v5.7: grain, entry sheen, section numbers, custom cursor */
+(()=>{
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const g=document.createElement("div");g.className="og-grain";g.setAttribute("aria-hidden","true");document.body.appendChild(g);
+const sheen=()=>{if(off())return;const s=document.createElement("div");s.className="og-sheen";s.setAttribute("aria-hidden","true");document.body.appendChild(s);setTimeout(()=>s.remove(),1700)};
+if(document.body.classList.contains("entered"))sheen();else new MutationObserver((m,o)=>{if(document.body.classList.contains("entered")){o.disconnect();setTimeout(sheen,120)}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+const hs=[...document.querySelectorAll("main section:not(#home):not(#now-card-wrap)")].map(s=>s.querySelector("h2")).filter(Boolean);
+const num=()=>{const bn=R.lang==="bn";hs.forEach((h,i)=>{let n=String(i+1).padStart(2,"0");if(bn)n=n.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);let e=h.querySelector(":scope>.sec-no");if(!e){e=document.createElement("span");e.className="sec-no";e.setAttribute("aria-hidden","true");h.prepend(e)}e.textContent=n})};num();
+new MutationObserver(num).observe(R,{attributes:true,attributeFilter:["lang"]});
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+const c=document.createElement("div"),r=document.createElement("div");c.className="og-cur";r.className="og-ring";r.appendChild(document.createElement("i"));[c,r].forEach(e=>{e.setAttribute("aria-hidden","true");document.body.appendChild(e)});
+let x=-100,y=-100,rx=-100,ry=-100,raf=0;
+const loop=()=>{raf=0;rx+=(x-rx)*.2;ry+=(y-ry)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;r.style.transform=`translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(loop)};
+const HOT="a,button,[role=button],label,select,.item,.potd,.skill-chip,.cell,summary";
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(off()||R.classList.contains("no-ogcur")){R.classList.remove("og-on");return}x=e.clientX;y=e.clientY;R.classList.add("og-on");const t=e.target.closest?e.target.closest(HOT):null;r.classList.toggle("big",!!t);const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]");c.style.opacity=r.style.opacity=txt?"0":"";if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+document.addEventListener("pointerleave",()=>R.classList.remove("og-on"));
+addEventListener("blur",()=>R.classList.remove("og-on"));
+addEventListener("pointerdown",()=>r.classList.add("down"),{passive:true});addEventListener("pointerup",()=>r.classList.remove("down"),{passive:true});
+})();
+
+/* v5.8 footer motto */
+(()=>{const box=document.querySelector(".footer-motto"),line=box&&box.querySelector(".fm-line");if(!line)return;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;let busy=false,shown=false;
+function split(){if(busy)return;busy=true;const t=line.textContent;line.setAttribute("aria-label",t);line.textContent="";const parts=document.documentElement.lang==="bn"?t.split(/( )/).filter(Boolean):(seg?[...seg.segment(t)].map(x=>x.segment):[...t]);const f=document.createDocumentFragment();
+parts.forEach((ch,i)=>{const c=document.createElement("span");c.className="fm-c"+(ch===" "?" sp":"");c.setAttribute("aria-hidden","true");c.style.setProperty("--i",i);const s=document.createElement("i");s.textContent=ch===" "?"\u00a0":ch;c.appendChild(s);f.appendChild(c)});
+line.appendChild(f);if(shown){box.classList.add("fm-in","fm-done")}busy=false}
+split();new MutationObserver(m=>{if(!busy&&m.some(r=>[...r.addedNodes].some(n=>n.nodeType===3)))split()}).observe(line,{childList:true});
+const reveal=()=>{if(shown)return;shown=true;box.classList.add("fm-in");const n=line.children.length;setTimeout(()=>box.classList.add("fm-done"),n*38+750)};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){reveal();box.classList.add("fm-done")}
+else if("IntersectionObserver"in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){reveal();io.disconnect()}},{threshold:.6});io.observe(box)}else reveal();
+line.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!box.classList.contains("fm-done"))return;const cs=[...line.children];let k=0,b=1e9;cs.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-e.clientX);if(d<b){b=d;k=i}});
+cs.forEach((c,i)=>{c.classList.remove("tw");c.style.setProperty("--d",Math.abs(i-k))});void line.offsetWidth;cs.forEach(c=>c.classList.add("tw"))},{passive:true});
+line.addEventListener("animationend",e=>{const c=e.target.parentNode;c&&c.classList.remove("tw")});})();
+
+/* v5.9 hero typing line */
+(()=>{const rw=document.getElementById("roleword"),caret=document.querySelector(".tw-caret");if(!rw||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null,gs=t=>seg?[...seg.segment(t)].map(x=>x.segment):[...t];
+const words=()=>[...document.querySelectorAll(".roles .role[data-i]")].map(e=>e.textContent.trim()).filter(Boolean);
+let wi=0,ci=0,del=false,tm=0,vis=true,gen=0;
+function step(){tm=0;if(!vis||document.hidden)return;const w=words();if(!w.length)return;const g=gs(w[wi%w.length]);
+ if(!del){ci++;rw.textContent=g.slice(0,ci).join("");caret&&caret.classList.add("typing");if(ci>=g.length){del=true;caret&&caret.classList.remove("typing");tm=setTimeout(step,1800);return}tm=setTimeout(step,75+Math.random()*45)}
+ else{ci--;rw.textContent=g.slice(0,Math.max(ci,0)).join("");caret&&caret.classList.add("typing");if(ci<=0){del=false;wi++;caret&&caret.classList.remove("typing");tm=setTimeout(step,380);return}tm=setTimeout(step,38)}}
+const kick=()=>{if(!tm&&vis&&!document.hidden)tm=setTimeout(step,120)};
+const start=()=>{const w=words();ci=w.length?gs(w[0]).length:0;del=true;wi=0;rw.textContent=w[0]||rw.textContent;clearTimeout(tm);tm=setTimeout(step,2200)};
+start();
+new MutationObserver(()=>{clearTimeout(tm);tm=0;start()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick()});
+if("IntersectionObserver"in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(rw);})();
+
+;
+/* ===== daily.js ===== */
+/* v6.2: Dhaka live weather (Open-Meteo, no key) + time-of-day quotes. */
+(()=>{
+if(typeof T==="undefined")return;
+Object.assign(T.en,{wx_k:"Dhaka weather now"});
+Object.assign(T.bn,{wx_k:"ঢাকার এখনকার আবহাওয়া"});
+const bnN=n=>lang==="bn"?String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):String(n);
+const dhaka=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
+/* ---- Quotes by time of day ---- */
+const SL={
+morning:["🌅","MORNING QUOTE","সকালের উক্তি",[
+ ["Verily, with hardship comes ease.","নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।","Qur'an 94:6","আল-কুরআন ৯৪:৬"],
+ ["Light makes photography. Embrace light.","আলোই ছবি গড়ে। আলোকে আপন করো।","George Eastman","জর্জ ইস্টম্যান"],
+ ["Well begun is half done.","ভালো শুরু মানেই অর্ধেক কাজ শেষ।","Aristotle","অ্যারিস্টটল"]]],
+noon:["☀️","NOON QUOTE","দুপুরের উক্তি",[
+ ["Simplicity is the ultimate sophistication.","সরলতাই সর্বোচ্চ পরিশীলন।","Leonardo da Vinci","লিওনার্দো দা ভিঞ্চি"],
+ ["Small deeds done are better than great deeds planned.","বড় পরিকল্পনার চেয়ে ছোট কাজ করে ফেলা ভালো।","Peter Marshall","পিটার মার্শাল"],
+ ["It always seems impossible until it's done.","কাজটি শেষ না হওয়া পর্যন্ত সবসময় অসম্ভবই মনে হয়।","Nelson Mandela","নেলসন ম্যান্ডেলা"]]],
+afternoon:["🌤️","AFTERNOON QUOTE","বিকেলের উক্তি",[
+ ["Nothing in life is to be feared, it is only to be understood.","জীবনে ভয়ের কিছু নেই, শুধু বোঝার আছে।","Marie Curie","মেরি কুরি"],
+ ["The best way to predict the future is to create it.","ভবিষ্যৎ জানার সবচেয়ে ভালো উপায় হলো তা নিজেই গড়ে তোলা।","Peter Drucker","পিটার ড্রাকার"],
+ ["Photography is the story I fail to put into words.","ছবি হলো সেই গল্প, যা আমি কথায় বলতে পারি না।","Destin Sparks","ডেস্টিন স্পার্কস"]]],
+evening:["🌇","EVENING QUOTE","সন্ধ্যার উক্তি",[
+ ["Verily, in the remembrance of Allah do hearts find rest.","নিশ্চয়ই আল্লাহর স্মরণেই অন্তর প্রশান্তি পায়।","Qur'an 13:28","আল-কুরআন ১৩:২৮"],
+ ["Be patient. Indeed, Allah is with the patient.","ধৈর্য ধরো। নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।","Qur'an 8:46","আল-কুরআন ৮:৪৬"],
+ ["Allah does not burden a soul beyond that it can bear.","আল্লাহ কাউকে তার সাধ্যের বাইরে বোঝা দেন না।","Qur'an 2:286","আল-কুরআন ২:২৮৬"]]],
+night:["🌙","NIGHT QUOTE","রাতের উক্তি",[
+ ["And He is with you wherever you are.","তোমরা যেখানেই থাকো, তিনি তোমাদের সাথেই আছেন।","Qur'an 57:4","আল-কুরআন ৫৭:৪"],
+ ["Stay curious. Keep learning. Keep creating.","কৌতূহলী থাকো। শিখতে থাকো। সৃষ্টি করতে থাকো।","Mahmud Uday","মাহমুদ উদয়"],
+ ["Rest is not idleness.","বিশ্রাম মানে অলসতা নয়।","John Lubbock","জন লাবক"]]]};
+const slot=h=>h>=5&&h<12?"morning":h<15&&h>=12?"noon":h>=15&&h<17?"afternoon":h>=17&&h<20?"evening":"night";
+const qEl=document.getElementById("qotd");let qKey="";
+const words=(el,txt)=>{el.textContent="";txt.split(" ").forEach((w,i)=>{const s=document.createElement("span");s.className="qw";s.style.setProperty("--i",i);s.textContent=w;el.appendChild(s);el.appendChild(document.createTextNode(" "))})};
+const paintQ=force=>{if(!qEl)return;const d=dhaka(),k=slot(d.getHours()),S=SL[k],day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),q=S[3][day%S[3].length],bn=lang==="bn",key=k+day+lang;
+ if(key===qKey&&!force)return;const first=!qKey;qKey=key;
+ const set=()=>{document.getElementById("qotdK").innerHTML='<i aria-hidden="true">'+S[0]+'</i> '+(bn?S[2]:S[1]);words(document.getElementById("qotdTxt"),bn?q[1]:q[0]);document.getElementById("qotdBy").textContent="— "+(bn?q[3]:q[2]);qEl.dataset.slot=k;qEl.classList.remove("swap");void qEl.offsetWidth;qEl.classList.add("qin")};
+ if(!first){qEl.classList.add("swap");qEl.classList.remove("qin");setTimeout(set,260)}else set()};
+/* ---- Weather ---- */
+const W={0:["☀️","Clear","পরিষ্কার আকাশ"],1:["🌤️","Mostly clear","প্রায় পরিষ্কার"],2:["⛅","Partly cloudy","আংশিক মেঘলা"],3:["☁️","Cloudy","মেঘলা"],45:["🌫️","Foggy","কুয়াশা"],48:["🌫️","Foggy","কুয়াশা"],51:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],53:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],55:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],61:["🌧️","Light rain","হালকা বৃষ্টি"],63:["🌧️","Rain","বৃষ্টি"],65:["🌧️","Heavy rain","ভারী বৃষ্টি"],80:["🌦️","Showers","ঝিরঝিরে বৃষ্টি"],81:["🌧️","Showers","বৃষ্টি"],82:["⛈️","Heavy showers","ভারী বৃষ্টি"],95:["⛈️","Thunderstorm","বজ্রঝড়"],96:["⛈️","Thunderstorm","বজ্রঝড়"],99:["⛈️","Thunderstorm","বজ্রঝড়"]};
+const li=document.getElementById("wx"),K="orion_wx_v2";let data=null;
+const hm=s=>{if(!s)return"—";const m=s.match(/T(\d\d):(\d\d)/);if(!m)return"—";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return bnN(h+":"+m[2])+(lang==="bn"?"":" "+ap)};
+const paintW=()=>{if(!li||!data)return;const bn=lang==="bn",night=data.d===0&&(data.c===0||data.c===1),w=W[data.c]||["🌡️","Weather","আবহাওয়া"],ic=night?"🌙":w[0],r=v=>bnN(Math.round(v)),F=(()=>{try{return localStorage.getItem("orion_pref_temp_v1")==="f"}catch(e){return false}})(),tc=v=>r(F?v*9/5+32:v);
+ document.getElementById("wxIc").textContent=ic;document.getElementById("wxTxt").textContent=tc(data.t)+(F?"°F · ":"°C · ")+(bn?w[2]:w[1]);
+ const ago=Math.max(0,Math.round((Date.now()-data.at)/6e4));document.getElementById("wxUpd").textContent=bn?(ago<1?"এইমাত্র আপডেট":bnN(ago)+" মিনিট আগে আপডেট"):(ago<1?"Updated just now":"Updated "+ago+" min ago");
+ const st=[["🌡️",bn?"অনুভূত":"Feels like",tc(data.f)+"°"],["💧",bn?"আর্দ্রতা":"Humidity",r(data.h)+"%"],["🍃",bn?"বাতাস":"Wind",r(data.w)+(bn?" কিমি/ঘ":" km/h")],["↕️",bn?"সর্বোচ্চ / সর্বনিম্ন":"High / Low",tc(data.hi)+"° / "+tc(data.lo)+"°"],["☔",bn?"বৃষ্টির সম্ভাবনা":"Rain chance",r(data.p||0)+"%"],[data.d?"🌇":"🌅",data.d?(bn?"সূর্যাস্ত":"Sunset"):(bn?"সূর্যোদয়":"Sunrise"),hm(data.d?data.ss:data.sr)]];
+ document.getElementById("wxStats").innerHTML=st.map((s,i)=>'<div class="wx-s" style="--i:'+i+'"><span aria-hidden="true">'+s[0]+'</span><small>'+s[1]+'</small><b>'+s[2]+'</b></div>').join("");
+ li.classList.remove("hide")};window.orionPaintW=()=>{try{paintW()}catch(e){}};
+const load=()=>{try{const c=JSON.parse(localStorage.getItem(K)||"null");if(c){data=c;paintW();if(Date.now()-c.at<18e5)return}}catch(e){}
+ if(!navigator.onLine)return;
+ fetch("https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=1&timezone=Asia%2FDhaka",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.current)return;const c=j.current,dl=j.daily||{},g=a=>a&&a[0];
+  data={t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,w:c.wind_speed_10m,c:c.weather_code,d:c.is_day,hi:g(dl.temperature_2m_max),lo:g(dl.temperature_2m_min),p:g(dl.precipitation_probability_max),sr:g(dl.sunrise),ss:g(dl.sunset),at:Date.now()};
+  try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}paintW()}).catch(()=>{})};
+const start=()=>{paintQ();const idle=window.requestIdleCallback?cb=>window.requestIdleCallback(cb,{timeout:2500}):cb=>setTimeout(cb,1200);idle(load);
+ setInterval(()=>{if(document.hidden)return;paintQ();paintW()},6e4)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){paintQ();if(data&&Date.now()-data.at>18e5)load()}});
+if(document.readyState==="complete")start();else addEventListener("load",start,{once:true});
+if(typeof applyLang==="function"){const orig=applyLang;window.applyLang=applyLang=function(){orig.apply(this,arguments);try{document.querySelectorAll("[data-i=wx_k]").forEach(e=>e.textContent=T[lang][e.dataset.i]);paintQ(true);paintW()}catch(e){}}}
+document.querySelectorAll("[data-i=wx_k]").forEach(e=>e.textContent=T[lang][e.dataset.i]);
+})();
+
+;
+/* ===== v61.js ===== */
+/* v6.1: glass pointer shape, identity reveal, motto bouncy wave */
+(()=>{
+const R=document.documentElement,off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* glass pointer */
+const c=document.querySelector(".og-cur");
+if(c&&!c.firstChild){c.innerHTML='<svg viewBox="0 0 26 30"><path class="gp-b" d="M3 2 L3 24.5 L8.6 19.4 L12.4 27.6 L16.4 25.8 L12.7 17.8 L20.2 17.4 Z"/><path class="gp-s" d="M5.4 6.5 L5.4 16"/></svg>';
+ const ring=document.querySelector(".og-ring");
+ if(ring)new MutationObserver(()=>{c.classList.toggle("big",ring.classList.contains("big"));c.classList.toggle("down",ring.classList.contains("down"))}).observe(ring,{attributes:true,attributeFilter:["class"]});}
+/* identity sheen on view */
+const rib=document.querySelector(".identity-ribbon");
+if(rib&&"IntersectionObserver"in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){rib.classList.add("in");io.disconnect()}},{threshold:.5});io.observe(rib)}
+/* motto */
+const box=document.querySelector(".footer-motto"),line=box&&box.querySelector(".fm-line");
+if(!line||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+box.classList.add("fm-js");
+let xs=[],px=null,raf=0,on=false;
+const measure=()=>{xs=[...line.children].map(ch=>{const r=ch.getBoundingClientRect();return r.left+r.width/2})};
+const paint=()=>{raf=0;const cs=line.children;const w=(line.getBoundingClientRect().width/Math.max(cs.length,1))||14;
+ for(let i=0;i<cs.length;i++){const el=cs[i],s=el.firstChild;if(!s)continue;
+  if(px===null||el.classList.contains("sp")){s.style.transform="";el.classList.remove("h1","h2");continue}
+  const d=(xs[i]-px)/w,k=Math.exp(-d*d/3.2),lift=k*11;
+  s.style.transform=lift>.3?`translate3d(0,${(-lift).toFixed(2)}px,0) scale(${(1+k*.18).toFixed(3)})`:"";
+  el.classList.toggle("h2",k>.75);el.classList.toggle("h1",k>.35&&k<=.75)}};
+const req=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+line.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse"||!box.classList.contains("fm-done")||off())return;on=true;measure()});
+line.addEventListener("pointermove",e=>{if(!on)return;px=e.clientX;req()},{passive:true});
+line.addEventListener("pointerleave",()=>{if(!on)return;on=false;px=null;req()});
+new MutationObserver(()=>{xs=[]}).observe(line,{childList:true});
+addEventListener("resize",()=>{if(on)measure()},{passive:true});
+})();
+
+;
+/* ===== v62.js ===== */
+/* v6.2: identity one-line fit + live animation, icon idle motion (only while visible) */
+(()=>{
+const rib=document.querySelector(".identity-ribbon"),inn=rib&&rib.querySelector(".identity-inner");
+if(inn){
+ const loc=inn.querySelector(".identity-location"),brand=inn.querySelector(".identity-brand");
+ if(loc&&brand&&!inn.querySelector(".identity-dot")){const mk=()=>{const d=document.createElement("span");d.className="identity-dot";d.setAttribute("aria-hidden","true");return d};
+  inn.insertBefore(mk(),inn.querySelector(".identity-name"));inn.insertBefore(mk(),loc)}
+ [...inn.children].forEach((c,i)=>c.style.setProperty("--k",i));
+ let fr=0;const fit=()=>{fr=0;inn.style.fontSize="";const max=rib.clientWidth-parseFloat(getComputedStyle(rib).paddingLeft)*2-4,w=inn.scrollWidth;
+  if(w>max){const base=parseFloat(getComputedStyle(inn).fontSize);inn.style.fontSize=Math.max(7.2,base*max/w*.985).toFixed(2)+"px"}};
+ const req=()=>{if(!fr)fr=requestAnimationFrame(fit)};
+ req();addEventListener("resize",req,{passive:true});document.fonts&&document.fonts.ready.then(req);
+ new MutationObserver(req).observe(inn,{subtree:true,characterData:true,childList:true});
+}
+if(!("IntersectionObserver"in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("live",e.isIntersecting)),{rootMargin:"60px 0px"});
+document.querySelectorAll(".identity-ribbon,#services,#skills,#journey,#qotd").forEach(el=>io.observe(el));
+})();
+
+;
+/* ===== v64.js ===== */
+/* v6.4: section nav (desktop), signature, contact note, sound in settings, calmer effects, text de-dup */
+(()=>{
+const R=document.documentElement,bn=()=>R.lang==="bn"||(typeof lang!=="undefined"&&lang==="bn");
+const off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(typeof T!=="undefined"){
+ Object.assign(T.en,{now_learn:"Modern web design & AI tools",con_eta:"Usually replies within 24 hours",pref_sound:"Ambient sound (soft background tone)",nav_home:"Home"});
+ Object.assign(T.bn,{now_learn:"আধুনিক ওয়েব ডিজাইন ও এআই টুলস",con_eta:"সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই",pref_sound:"হালকা ব্যাকগ্রাউন্ড সাউন্ড",nav_home:"হোম"});
+}
+const sync=()=>{if(typeof T==="undefined")return;const L=T[bn()?"bn":"en"];document.querySelectorAll("[data-i=now_learn],[data-i=con_eta],[data-i=pref_sound]").forEach(e=>{const v=L[e.dataset.i];if(v)e.textContent=v})};
+sync();
+
+/* ambient sound lives in Settings now (nav button hidden, still drives the audio) */
+const sb=document.getElementById("sound"),ps=document.getElementById("pref-sound");
+if(sb&&ps){ps.checked=sb.getAttribute("aria-pressed")==="true";
+ ps.addEventListener("change",()=>{if((sb.getAttribute("aria-pressed")==="true")!==ps.checked)sb.click()});
+ new MutationObserver(()=>{ps.checked=sb.getAttribute("aria-pressed")==="true"}).observe(sb,{attributes:true,attributeFilter:["aria-pressed"]});
+ const rs=document.getElementById("pref-reset");rs&&rs.addEventListener("click",()=>{if(ps.checked){ps.checked=false;ps.dispatchEvent(new Event("change"))}});}
+
+/* signature draw-in */
+const sig=document.querySelector(".about-sign");
+if(sig){if(off()||!("IntersectionObserver"in window))sig.classList.add("drawn");else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sig.classList.add("drawn");io.disconnect()}}),{threshold:.6});io.observe(sig)}}
+
+/* desktop mini section navigation */
+const desk=matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)");
+const ids=["home","about","services","skills","journey","gallery","social","contact"].filter(id=>document.getElementById(id));
+const nav=document.createElement("div");nav.className="sec-nav";nav.setAttribute("role","navigation");nav.setAttribute("aria-label","Sections");
+const links=ids.map(id=>{const a=document.createElement("a");a.href="#"+id;a.dataset.sec=id;a.innerHTML="<span></span><i></i>";nav.appendChild(a);return a});
+const label=()=>{links.forEach(a=>{const id=a.dataset.sec,h=document.querySelector("#"+id+" h2");let t=id==="home"?T[bn()?"bn":"en"].nav_home:"";
+ if(h&&!t){const c=h.cloneNode(true);c.querySelectorAll(".sec-no").forEach(n=>n.remove());t=c.textContent.replace(/\s+/g," ").trim()}a.querySelector("span").textContent=t;a.setAttribute("aria-label",t)})};
+label();new MutationObserver(label).observe(R,{attributes:true,attributeFilter:["lang"]});
+document.body.appendChild(nav);
+links.forEach(a=>a.addEventListener("click",e=>{const el=document.getElementById(a.dataset.sec);if(!el)return;e.preventDefault();el.scrollIntoView({behavior:off()?"auto":"smooth",block:"start"});history.replaceState(null,"","#"+a.dataset.sec)}));
+if("IntersectionObserver"in window){const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting?e.intersectionRatio:0));
+ let best=null,bv=0;ids.forEach(id=>{const v=vis.get(id)||0;if(v>bv){bv=v;best=id}});if(best)links.forEach(a=>a.classList.toggle("on",a.dataset.sec===best))},{rootMargin:"-35% 0px -45% 0px",threshold:[0,.01,.25,.5,1]});
+ ids.forEach(id=>io.observe(document.getElementById(id)))}
+const show=()=>nav.classList.toggle("ready",desk.matches&&document.body.classList.contains("entered"));
+show();desk.addEventListener?desk.addEventListener("change",show):desk.addListener(show);
+new MutationObserver(show).observe(document.body,{attributes:true,attributeFilter:["class"]});
+
+if(typeof applyLang==="function"){const o=applyLang;window.applyLang=applyLang=function(){o.apply(this,arguments);try{sync();label()}catch(e){}}}
+})();
+
+;
+/* ===== v65.js ===== */
+/* v6.5: extra preferences, footer credit translations */
+(()=>{
+const R=document.documentElement,$=s=>document.querySelector(s),bn=()=>R.lang==="bn"||(typeof lang!=="undefined"&&lang==="bn");
+const EN={credit_dev:"Developed by Mahmud Uday.",credit_built:"Built with",pref_temp:"Temperature unit",temp_c:"Celsius (°C)",temp_f:"Fahrenheit (°F)",pref_contrast:"High contrast text",pref_nocursor:"Use normal mouse cursor",pref_nograin:"Turn off film grain texture",pref_nosecnav:"Hide side section dots",pref_hidenow:"Hide Currently & Quote cards"};
+const BN={credit_dev:"ডেভেলপ করেছেন মাহমুদ উদয়।",credit_built:"ভালোবাসা দিয়ে তৈরি",pref_temp:"তাপমাত্রার একক",temp_c:"সেলসিয়াস (°C)",temp_f:"ফারেনহাইট (°F)",pref_contrast:"উচ্চ কনট্রাস্ট লেখা",pref_nocursor:"সাধারণ মাউস কার্সর ব্যবহার করুন",pref_nograin:"ফিল্ম গ্রেইন টেক্সচার বন্ধ",pref_nosecnav:"পাশের সেকশন ডট লুকান",pref_hidenow:"Currently ও Quote কার্ড লুকান"};
+if(typeof T!=="undefined"){Object.assign(T.en,EN);Object.assign(T.bn,BN)}
+const sync=()=>{const L=bn()?BN:EN;Object.keys(L).forEach(k=>document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>e.textContent=L[k]))};sync();
+if(typeof applyLang==="function"){const o=applyLang;window.applyLang=applyLang=function(){o.apply(this,arguments);try{sync()}catch(e){}}}
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const C=[["pref-contrast","hi-contrast"],["pref-nocursor","no-ogcur"],["pref-nograin","no-grain"],["pref-nosecnav","no-secnav"],["pref-hidenow","hide-now"]];
+C.forEach(([id,cls])=>{const el=document.getElementById(id);if(!el)return;const K="orion_"+id.replace("-","_")+"_v1";el.checked=g(K)==="1";R.classList.toggle(cls,el.checked);
+ el.addEventListener("change",()=>{s(K,el.checked?"1":"0");R.classList.toggle(cls,el.checked);if(cls==="no-ogcur"&&el.checked)R.classList.remove("og-on")})});
+const tp=$("#pref-temp"),TK="orion_pref_temp_v1";
+if(tp){tp.value=g(TK)==="f"?"f":"c";tp.addEventListener("change",()=>{s(TK,tp.value);window.orionPaintW&&window.orionPaintW()})}
+const rs=$("#pref-reset");rs&&rs.addEventListener("click",()=>{C.forEach(([id,cls])=>{const el=document.getElementById(id);if(el)el.checked=false;R.classList.remove(cls);rm("orion_"+id.replace("-","_")+"_v1")});if(tp){tp.value="c";rm(TK);window.orionPaintW&&window.orionPaintW()}});
+})();
+
+;
+/* ===== v66.js ===== */
+/* v6.6 smoothness layer: pause off-screen/looping animations, cheaper scroll work */
+(()=>{
+const R=document.documentElement,B=document.body;
+if(!("IntersectionObserver" in window))return;
+/* 1. pause infinite CSS animations in blocks that are not near the viewport */
+const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle("v66-off",!e.isIntersecting)},{rootMargin:"160px 0px"});
+document.querySelectorAll("main>section,main>.identity-ribbon,footer").forEach(el=>io.observe(el));
+/* 2. pause everything while the browser tab is hidden */
+document.addEventListener("visibilitychange",()=>R.classList.toggle("v66-hidden",document.hidden));
+/* 3. pause hover/tilt effects while the page is actively scrolling (no style churn mid-scroll) */
+let st=0;addEventListener("scroll",()=>{if(!st)B.classList.add("v66-scrolling");clearTimeout(st);st=setTimeout(()=>{B.classList.remove("v66-scrolling");st=0},140)},{passive:true});
+})();
+
+;
+/* ===== v67.js ===== */
+/* v6.7: photo share links, share/QR for site, update notice */
+(()=>{
+const bn=()=>document.documentElement.lang==="bn";
+const L=(e,b)=>bn()?b:e;
+const SITE=location.origin+location.pathname;
+let toastEl;
+function toast(msg,btnTxt,onBtn,ms=2600){
+  if(!toastEl){toastEl=document.createElement("div");toastEl.id="v67-toast";toastEl.className="glass";toastEl.setAttribute("role","status");document.body.appendChild(toastEl)}
+  toastEl.innerHTML="";const s=document.createElement("span");s.textContent=msg;toastEl.appendChild(s);
+  if(btnTxt){const b=document.createElement("button");b.type="button";b.textContent=btnTxt;b.onclick=onBtn;toastEl.appendChild(b)}
+  toastEl.classList.add("show");clearTimeout(toastEl._t);if(ms)toastEl._t=setTimeout(()=>toastEl.classList.remove("show"),ms);
+}
+async function share(title,url){
+  if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast(L("Link copied!","লিংক কপি হয়েছে!"))}
+  catch{prompt(L("Copy this link:","লিংকটি কপি করুন:"),url)}
+}
+/* 1) Photo share + deep link */
+const photoName=p=>(p&&p.src||"").split("/").pop().replace(/\.[a-z0-9]+$/i,"");
+const sb=document.getElementById("lbShare");
+if(sb){sb.onclick=()=>{try{const p=CONFIG.photos[visible[idx]];if(!p)return;share(L("Photo by Mahmud Uday","মাহমুদ উদয়ের তোলা ছবি"),SITE+"#photo="+encodeURIComponent(photoName(p)))}catch{}}}
+const m=location.hash.match(/^#photo=([\w\-.%]+)/);
+if(m){const want=decodeURIComponent(m[1]);let tries=0;
+  const go=()=>{tries++;
+    const ready=typeof CONFIG!=="undefined"&&CONFIG.photos&&CONFIG.photos.length&&document.querySelector("#grid .item")&&!document.body.classList.contains("welcome-open");
+    if(!ready){if(tries<80)setTimeout(go,250);return}
+    const i=CONFIG.photos.findIndex(p=>photoName(p)===want);
+    if(i<0)return;
+    if(typeof visible!=="undefined"&&visible.indexOf(i)<0&&typeof cur!=="undefined"&&cur!=="all"){cur="all";try{buildFilters();filter(false)}catch{}}
+    document.getElementById("gallery")?.scrollIntoView({block:"start"});
+    try{openLb(i)}catch{}
+    history.replaceState(null,"",location.pathname);
+  };go()}
+/* 2) Share site + QR */
+const setTxt=()=>{const a=document.querySelector(".ss-t"),q=document.querySelector(".ss-q");if(a)a.textContent=L("Share this site","সাইটটি শেয়ার করুন");if(q)q.textContent=L("QR code","কিউআর কোড");if(sb){sb.setAttribute("aria-label",L("Share photo","ছবি শেয়ার করুন"));sb.title=sb.getAttribute("aria-label")}};
+setTxt();new MutationObserver(setTxt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+document.getElementById("shareSite")?.addEventListener("click",()=>share("Mahmud Uday - The official website",SITE));
+let qr;
+function closeQr(){if(!qr)return;qr.classList.remove("open");qr.setAttribute("aria-hidden","true");document.getElementById("qrSite")?.focus({preventScroll:true})}
+document.getElementById("qrSite")?.addEventListener("click",()=>{
+  if(!qr){qr=document.createElement("div");qr.id="v67-qr";qr.setAttribute("role","dialog");qr.setAttribute("aria-modal","true");
+    qr.innerHTML='<div class="qr-back" data-x></div><div class="qr-card glass"><button class="qr-x" type="button" data-x aria-label="Close">×</button><img src="images/site-qr.svg" width="200" height="200" alt="QR code for itsuday.vercel.app"><p class="qr-u">itsuday.vercel.app</p><p class="qr-h"></p></div>';
+    document.body.appendChild(qr);qr.querySelectorAll("[data-x]").forEach(x=>x.onclick=closeQr);
+    addEventListener("keydown",e=>{if(e.key==="Escape"&&qr.classList.contains("open"))closeQr()})}
+  qr.querySelector(".qr-h").textContent=L("Scan with your phone camera to open the site","ফোনের ক্যামেরা দিয়ে স্ক্যান করলেই সাইট খুলবে");
+  qr.setAttribute("aria-hidden","false");requestAnimationFrame(()=>qr.classList.add("open"));qr.querySelector(".qr-x").focus({preventScroll:true});
+});
+/* 3) New version notice */
+if("serviceWorker" in navigator&&navigator.serviceWorker.controller){let shown=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(shown)return;shown=true;
+    toast(L("A new version of the site is ready.","সাইটের নতুন ভার্সন এসেছে।"),L("Refresh","রিফ্রেশ"),()=>location.reload(),0)})}
+})();
+
+;
+/* ===== v68.js ===== */
+/* v6.8: Mahmud Uday focus — floating dock nav, scroll-drawn journey timeline, magnetic buttons */
+(()=>{
+const R=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const bn=()=>R.lang==="bn"||(typeof lang!=="undefined"&&lang==="bn");
+const off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)");
+R.classList.add("v68");
+
+/* ---------- 1. Floating dock navigation ---------- */
+const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ft=document.querySelector("footer");if(ft&&!ft.id)ft.id="site-footer";
+const D=[
+ ["home",{en:"Home",bn:"হোম"},ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),["home"]],
+ ["about",{en:"About",bn:"পরিচিতি"},ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),["about","now-card-wrap"]],
+ ["skills",{en:"Skills",bn:"দক্ষতা"},ic('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),["skills"]],
+ ["journey",{en:"Journey",bn:"যাত্রা"},ic('<circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M6 7.2V10a4 4 0 004 4h4a4 4 0 014 2.8"/>'),["journey"]],
+ ["gallery",{en:"Gallery",bn:"গ্যালারি"},ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>'),["gallery"]],
+ ["contact",{en:"Contact",bn:"যোগাযোগ"},ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'),["social","contact","site-footer"]]
+].filter(d=>document.getElementById(d[0]));
+const dock=document.createElement("div");dock.className="u-dock";dock.setAttribute("role","navigation");dock.setAttribute("aria-label","Section navigation");
+dock.innerHTML=`<div class="u-dock-in">${D.map(d=>`<a href="#${d[0]}" data-d="${d[0]}">${d[2]}<span class="u-tip"></span></a>`).join("")}<i class="u-dock-pill" aria-hidden="true"></i></div>`;
+document.body.appendChild(dock);
+const links=$$(".u-dock a"),pill=dock.querySelector(".u-dock-pill");
+const labels=()=>{const L=bn()?"bn":"en";links.forEach((a,k)=>{const t=D[k][1][L];a.setAttribute("aria-label",t);a.querySelector(".u-tip").textContent=t});dock.setAttribute("aria-label",bn()?"সেকশন নেভিগেশন":"Section navigation")};
+labels();
+if(typeof applyLang==="function"){const o=applyLang;window.applyLang=applyLang=function(){o.apply(this,arguments);try{labels()}catch(e){}}}
+let act=-1;
+const setAct=k=>{if(k===act||k<0)return;act=k;links.forEach((a,i)=>{a.classList.toggle("on",i===k);if(i===k)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});const a=links[k];pill.style.transform=`translate3d(${a.offsetLeft}px,0,0)`;pill.style.width=a.offsetWidth+"px";dock.classList.add("has-act")};
+const map={};D.forEach((d,k)=>d[3].forEach(id=>map[id]=k));
+const seen=new Map();
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target.id,e.isIntersecting));for(const id of Object.keys(map).sort((a,b)=>document.getElementById(b).offsetTop-document.getElementById(a).offsetTop)){if(seen.get(id)){setAct(map[id]);break}}},{rootMargin:"-42% 0px -52% 0px"});
+Object.keys(map).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+links.forEach(a=>a.addEventListener("click",e=>{const t=document.getElementById(a.dataset.d);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:off()?"auto":"smooth",block:"start"});history.replaceState(null,"","#"+a.dataset.d)}));
+addEventListener("resize",()=>{const k=act;act=-1;setAct(k)},{passive:true});
+setAct(0);
+
+/* ---------- 2. Journey timeline drawn on scroll ---------- */
+const lists=$$("#journey .timeline-list");
+const tl=lists.map(L=>{const f=document.createElement("i");f.className="tl-fill";f.setAttribute("aria-hidden","true");L.appendChild(f);return{L,f,items:[...L.querySelectorAll(".timeline-item")]}});
+R.classList.add("tl-on");
+
+/* ---------- shared scroll loop (one rAF per frame, transform only; offsets cached) ---------- */
+let geo=[];const measure=()=>{const y=scrollY;geo=tl.map(o=>{const r=o.L.getBoundingClientRect();return{top:r.top+y,h:r.height,items:o.items.map(i=>i.getBoundingClientRect().top+y)}})};
+let ticking=false,shown=null;const st=tl.map(()=>({p:-1,lit:[]}));
+const frame=()=>{ticking=false;const y=scrollY,vh=innerHeight;
+ const sh=y>vh*.45;if(sh!==shown){shown=sh;dock.classList.toggle("show",sh)}
+ const line=y+vh*.72,o2=off();
+ tl.forEach((o,k)=>{const g=geo[k];if(!g)return;const p=o2?1:Math.min(1,Math.max(0,(line-g.top-10)/Math.max(1,g.h-20)));const q=Math.round(p*400)/400;if(q!==st[k].p){st[k].p=q;o.f.style.transform=`scaleY(${q})`}
+  o.items.forEach((i,j)=>{const l=o2||g.items[j]<line;if(st[k].lit[j]!==l){st[k].lit[j]=l;i.classList.toggle("lit",l)}})});
+};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener("scroll",req,{passive:true});addEventListener("resize",()=>{measure();req()},{passive:true});addEventListener("load",()=>{measure();req()});
+if("ResizeObserver" in window){const ro=new ResizeObserver(()=>{measure();req()});ro.observe(document.body)}
+req();
+/* hide dock while photo viewer / settings / skill popup is open */
+const blk=["lb","orion-settings","skill-modal"].map(id=>document.getElementById(id)).filter(Boolean);
+const upd=()=>dock.classList.toggle("blocked",blk.some(e=>e.getAttribute("aria-hidden")==="false"));
+const mo=new MutationObserver(upd);blk.forEach(e=>mo.observe(e,{attributes:true,attributeFilter:["aria-hidden"]}));upd();
+
+/* ---------- 3. Magnetic buttons (desktop mouse only) ---------- */
+const MAG=".cta .btn,.contact-submit,#copyEmail,.share-btn,.more-btn,nav#nav .btn-i,.u-dock a";
+let cur=null,raf=0,tx=0,ty=0;
+const apply=()=>{raf=0;if(cur)cur.style.setProperty("--mx",tx.toFixed(2)+"px"),cur.style.setProperty("--my",ty.toFixed(2)+"px")};
+const reset=el=>{el.style.setProperty("--mx","0px");el.style.setProperty("--my","0px")};
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!fine.matches||off())return;const el=e.target.closest&&e.target.closest(MAG);
+ if(el!==cur){if(cur)reset(cur);cur=el}
+ if(!el)return;R.classList.add("mag-on");const r=el.getBoundingClientRect(),k=el.closest(".u-dock")?.18:.28,lim=el.closest(".u-dock")?4:8;
+ tx=Math.max(-lim,Math.min(lim,(e.clientX-(r.left+r.width/2))*k));ty=Math.max(-lim,Math.min(lim,(e.clientY-(r.top+r.height/2))*k));if(!raf)raf=requestAnimationFrame(apply)},{passive:true});
+document.addEventListener("pointerleave",()=>{if(cur)reset(cur);cur=null});
+
+/* ---------- 4. Accessibility polish ---------- */
+const fixWx=()=>$$(".wx-word[aria-label]").forEach(w=>{if(w.getAttribute("role")!=="img")w.setAttribute("role","img")});fixWx();
+const W=document.getElementById("welcome");if(W){const m=new MutationObserver(fixWx);m.observe(W,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-label"]});setTimeout(()=>m.disconnect(),15000)}
+const setAlt=()=>$$("#grid .item img").forEach(im=>{const t=im.closest(".item")?.getAttribute("aria-label");if(t&&(!im.alt||im.alt===t))im.alt=(bn()?"মাহমুদ উদয়ের তোলা ছবি — ":"Photo by Mahmud Uday — ")+t});
+const g=$("#grid");if(g){new MutationObserver(setAlt).observe(g,{childList:true});setAlt()}
+$$("#lb .lbb,#top,.share-btn").forEach(b=>{if(!b.getAttribute("type"))b.setAttribute("type","button")});
+const prefLbl=()=>{const s=document.querySelector('[data-i="pref_nosecnav"]');if(s)s.textContent=bn()?"নিচের নেভিগেশন ডক লুকান":"Hide bottom navigation dock"};prefLbl();
+if(typeof applyLang==="function"){const o2=applyLang;window.applyLang=applyLang=function(){o2.apply(this,arguments);try{prefLbl();setAlt()}catch(e){}}}
+})();
+
+;
+/* ===== v69.js ===== */
+/* v6.9: Bangla (Bongabdo) + Hijri date rotation in the hero date box; Ken Burns slideshow polish */
+(()=>{
+const D=document,el=D.getElementById("bd-date");
+const isBn=()=>D.body.classList.contains("bn");
+const bnNum=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const BM={bn:["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"],en:["Boishakh","Joishtho","Asharh","Srabon","Bhadro","Ashwin","Kartik","Agrahayan","Poush","Magh","Falgun","Choitro"]};
+const HM={bn:["মহররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"],en:["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Sha'ban","Ramadan","Shawwal","Dhul Qa'dah","Dhul Hijjah"]};
+const dhaka=d=>{const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return p};
+/* Bangladesh revised calendar (2019): 1 Boishakh = 14 April; first six months 31 days, Falgun 30 in leap years */
+const bangla=now=>{const t=dhaka(now),Y=t.year,day=Date.UTC(Y,t.month-1,t.day);let start=Date.UTC(Y,3,14),by=Y;if(day<start){by=Y-1;start=Date.UTC(by,3,14)}
+ const leap=y=>(y%4===0&&y%100!==0)||y%400===0,len=[31,31,31,31,31,31,30,30,30,30,leap(by+1)?30:29,30];let n=Math.round((day-start)/864e5),m=0;while(n>=len[m]){n-=len[m];m++}
+ return{d:n+1,m,y:by-593}};
+/* Hijri: Umm al-Qura, one day behind as usually observed in Bangladesh */
+const hijri=now=>{const p={};try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"Asia/Dhaka",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date(now-864e5)).forEach(x=>p[x.type]=parseInt(x.value,10))}catch(e){return null}
+ return p.day&&p.month?{d:p.day,m:p.month-1,y:p.year}:null};
+if(el){
+ const wrap=D.createElement("span");wrap.className="bd-rot";wrap.dataset.p="0";el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+ const a=D.createElement("span"),h=D.createElement("span");a.className=h.className="bd-alt";a.setAttribute("aria-hidden","true");h.setAttribute("aria-hidden","true");wrap.append(a,h);
+ const fill=()=>{const now=new Date(),bn=isBn(),b=bangla(now),k=hijri(now);
+  a.textContent=bn?`${bnNum(b.d)} ${BM.bn[b.m]} ${bnNum(b.y)}`:`${b.d} ${BM.en[b.m]} ${b.y}`;
+  h.textContent=k?(bn?`${bnNum(k.d)} ${HM.bn[k.m]} ${bnNum(k.y)} হি.`:`${k.d} ${HM.en[k.m]} ${k.y} AH`):"";
+  a.title=bn?"বঙ্গাব্দ":"Bangla calendar";h.title=bn?"হিজরি":"Hijri"};
+ fill();new MutationObserver(fill).observe(D.body,{attributes:true,attributeFilter:["class"]});
+ const steps=[["0",6000],["1",4000],["2",4000]];let i=0;
+ const next=()=>{i=(i+1)%steps.length;if(steps[i][0]==="2"&&!h.textContent)i=0;if(i===1)fill();wrap.dataset.p=steps[i][0];setTimeout(next,steps[i][1])};
+ setTimeout(next,steps[0][1]);
+}
+/* Ken Burns + progress line while the gallery slideshow plays */
+const lb=D.getElementById("lb"),btn=D.getElementById("lbSlideshow"),box=D.getElementById("lbimg");
+if(lb&&btn&&box){
+ const restart=()=>{if(!lb.classList.contains("kb"))return;requestAnimationFrame(()=>{if(!lb.classList.contains("kb"))return;lb.classList.add("kb-go");lb.getAnimations({subtree:true}).forEach(a=>{if(a.animationName==="kbZoom"||a.animationName==="kbBar")a.currentTime=0})})};
+ new MutationObserver(()=>{const on=btn.classList.contains("is-playing");lb.classList.toggle("kb",on);if(on)restart();else lb.classList.remove("kb-go")}).observe(btn,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(restart).observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+}
+
+/* v7.1: festival greetings — replaces the time-of-day greeting on special days (Dhaka date) */
+const FEST={
+ fitr:["Eid Mubarak","EID UL-FITR","May this Eid bring joy, peace and blessings to you and your loved ones.","ঈদ মোবারক","ঈদুল ফিতর","ঈদের আনন্দ, শান্তি আর বরকত ছড়িয়ে পড়ুক সবার ঘরে।"],
+ adha:["Eid Mubarak","EID UL-ADHA","May Allah accept your sacrifice and fill your home with blessings.","ঈদ মোবারক","ঈদুল আজহা","আল্লাহ আপনার কুরবানি কবুল করুন, ঘরে ঘরে আসুক বরকত।"],
+ ramadan:["Ramadan Mubarak","THE BLESSED MONTH","May this Ramadan bring you peace, patience and blessings.","রমজান মোবারক","রহমতের মাস","এই রমজান আপনার জীবনে শান্তি, ধৈর্য আর বরকত নিয়ে আসুক।"],
+ boishakh:["Shubho Noboborsho","POHELA BOISHAKH","A new Bangla year begins. Wishing you joy and fresh beginnings.","শুভ নববর্ষ","পহেলা বৈশাখ","নতুন বছর বয়ে আনুক আনন্দ আর নতুন সম্ভাবনা।"],
+ ekushey:["Amar Ekushey","MOTHER LANGUAGE DAY","Remembering the language martyrs of 1952 with deep respect.","অমর একুশে","আন্তর্জাতিক মাতৃভাষা দিবস","ভাষাশহীদদের প্রতি গভীর শ্রদ্ধা ও ভালোবাসা।"],
+ independence:["Independence Day","26 MARCH","Honouring the heroes who gave us a free Bangladesh.","স্বাধীনতা দিবস","২৬ মার্চ","স্বাধীন বাংলাদেশের জন্য যাঁরা জীবন দিয়েছেন, তাঁদের প্রতি শ্রদ্ধা।"],
+ victory:["Victory Day","16 DECEMBER","Remembering the heroes of 1971 with pride and gratitude.","বিজয় দিবস","১৬ ডিসেম্বর","১৯৭১-এর বীরদের প্রতি গর্ব আর কৃতজ্ঞতা।"],
+ newyear:["Happy New Year","A FRESH YEAR","New year, new dreams. Make every day count.","শুভ নতুন বছর","নতুন বছরের শুভেচ্ছা","নতুন বছর, নতুন স্বপ্ন। প্রতিটি দিন হোক সুন্দর।"]
+};
+const festOf=now=>{const t=dhaka(now),h=hijri(now),md=t.month*100+t.day;
+ if(h){if(h.m===9&&h.d<=3)return"fitr";if(h.m===11&&h.d>=10&&h.d<=12)return"adha"}
+ return{414:"boishakh",221:"ekushey",326:"independence",1216:"victory",101:"newyear"}[md]||(h&&h.m===8?"ramadan":null)};
+if(typeof updateHeroGreeting==="function"){const base=updateHeroGreeting;
+ window.updateHeroGreeting=function(now){now=window.__festDate||now||new Date();base(now);const k=festOf(now),home=D.getElementById("home");
+  if(home){if(k)home.dataset.fest=k;else delete home.dataset.fest}if(!k)return;
+  const f=FEST[k],o=isBn()?3:0,set=(id,v)=>{const e=D.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
+  set("hero-greeting",f[o]);set("hero-time-kicker",f[o+1]);set("hero-time-copy",f[o+2])};
+ window.updateHeroGreeting()}
+})();
+
+;
+
+/* ===== v7.2: Ramadan sehri & iftar (Dhaka, Cumilla) — visible only during Ramadan ===== */
+(function(){const D=document,box=D.getElementById("rmd");if(!box)return;
+const CITY=[["Dhaka","ঢাকা",23.7104,90.4074],["Cumilla","কুমিল্লা",23.4607,91.1809]];
+const isBn=()=>D.body.classList.contains("bn")||D.documentElement.lang==="bn";
+const bnD=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const hijri=now=>{const p={};try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"Asia/Dhaka",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date(now-864e5)).forEach(x=>p[x.type]=parseInt(x.value,10))}catch(e){return null}return p.day&&p.month?{d:p.day,m:p.month-1}:null};
+const R=Math.PI/180;
+/* NOAA-style solar position; returns minutes after Dhaka midnight. Fajr 18° (Islamic Foundation), sunset 0.833° */
+function sun(now,lat,lon){const t=new Date(now.getTime()+216e5),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate();
+ const n=(Date.UTC(y,m,d)-Date.UTC(2000,0,1))/864e5+.25,g=(357.529+.98560028*n)*R,q=(280.459+.98564736*n)%360,
+ L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*n)*R,
+ ra=((Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15)%24+24)%24,dec=Math.asin(Math.sin(e)*Math.sin(L)),
+ eq=((q/15-ra)+36)%24-12,noon=(18-lon/15-eq)*60,
+ H=a=>Math.acos((-Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R*4;
+ return{sehri:Math.floor(noon-H(18)),iftar:Math.ceil(noon+H(.833))}}
+const fmt=min=>{let h=Math.floor(min/60),mm=min%60,ap=h>=12;h=h%12||12;const s=h+":"+String(mm).padStart(2,"0");
+ return isBn()?(ap?"সন্ধ্যা ":"ভোর ")+bnD(s):s+(ap?" PM":" AM")};
+const dur=m=>{const h=Math.floor(m/60),mm=m%60;return isBn()?bnD((h?h+" ঘণ্টা ":"")+mm+" মিনিট"):(h?h+"h ":"")+mm+"m"};
+function render(){const now=window.__festDate||new Date(),h=hijri(now);
+ if(!h||h.m!==8){if(!box.hidden){box.hidden=true}return}
+ const bn=isBn(),t=new Date(now.getTime()+216e5),cur=t.getUTCHours()*60+t.getUTCMinutes();
+ const rows=CITY.map(c=>{const s=sun(now,c[2],c[3]);return{n:bn?c[1]:c[0],s:s.sehri,i:s.iftar}});
+ const d=rows[0];let next="";
+ if(cur<d.s)next=(bn?"ঢাকায় সেহরির বাকি ":"Sehri ends in Dhaka in ")+dur(d.s-cur);
+ else if(cur<d.i)next=(bn?"ঢাকায় ইফতারের বাকি ":"Iftar in Dhaka in ")+dur(d.i-cur);
+ else next=bn?"আজকের রোজা সম্পন্ন — আল্লাহ কবুল করুন":"Today's fast is complete — may Allah accept it";
+ const html='<div class="rmd-head"><span class="rmd-moon" aria-hidden="true">☪</span><span>'+(bn?"রমজান মোবারক":"RAMADAN MUBARAK")+'</span><b>'+(bn?bnD(h.d)+" রমজান":"Ramadan "+h.d)+'</b></div>'+
+  '<div class="rmd-grid">'+rows.map(r=>'<div class="rmd-city"><h3>'+r.n+'</h3><p><small>'+(bn?"সেহরির শেষ সময়":"Sehri ends")+'</small><b>'+fmt(r.s)+'</b></p><p><small>'+(bn?"ইফতার":"Iftar")+'</small><b>'+fmt(r.i)+'</b></p></div>').join("")+'</div>'+
+  '<p class="rmd-next">'+next+'</p><p class="rmd-note">'+(bn?"হিসাব করা সময়; ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে ১ মিনিট এদিক-ওদিক হতে পারে।":"Calculated times; may differ from the Islamic Foundation schedule by about a minute.")+'</p>';
+ if(box.innerHTML!==html)box.innerHTML=html;box.hidden=false}
+window.__rmdRender=render;render();setInterval(render,30000);
+D.getElementById("lang")&&D.getElementById("lang").addEventListener("click",()=>setTimeout(render,60));
 })();
