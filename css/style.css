@@ -99,20 +99,3 @@ html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
 
 
 
-/* v8.3: sculpted angel-feather wings inspired by the supplied reference */
-#about .rframe{position:relative;overflow:visible!important}
-#about .portrait-wing{position:absolute;z-index:8;top:-176px;width:clamp(150px,51%,218px);height:auto;aspect-ratio:4/5;display:block;pointer-events:none;opacity:0;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));will-change:transform,opacity}
-#about .portrait-wing-left{left:-125px;transform-origin:92% 96%;transform:rotate(-22deg) scale(.78)}
-#about .portrait-wing-right{right:-125px;transform-origin:8% 96%;transform:scaleX(-1) rotate(-22deg) scale(.78)}
-#about .portrait-wing svg{display:block;width:100%;height:100%;overflow:visible}
-#about .portrait-wing .wing-base{fill:url(#platinumWingFill);stroke:#f4f6f8;stroke-width:3;stroke-linejoin:round}
-#about .portrait-wing .wing-feathers path{fill:#c5cdd5;stroke:#f4f6f8;stroke-width:2.2;stroke-linejoin:round}
-#about .portrait-wing .wing-feathers path:nth-child(even){fill:#e2e6ea}
-#about .portrait-wing .wing-inner{fill:#aeb8c2;stroke:#f8f9fa;stroke-width:2.5;stroke-linejoin:round;opacity:.94}
-#about .portrait-wing .wing-vein{fill:none;stroke:#77828d;stroke-width:2.4;stroke-linecap:round;opacity:.8}
-#about .about-grid > .rv.in .royal .portrait-wing-left{animation:platinumWingLeft 1150ms cubic-bezier(.16,.78,.22,1) 100ms both}
-#about .about-grid > .rv.in .royal .portrait-wing-right{animation:platinumWingRight 1150ms cubic-bezier(.16,.78,.22,1) 220ms both}
-@keyframes platinumWingLeft{0%{opacity:0;transform:rotate(-22deg) scale(.78)}65%{opacity:1;transform:rotate(4deg) scale(1.035)}100%{opacity:1;transform:rotate(0) scale(1)}}
-@keyframes platinumWingRight{0%{opacity:0;transform:scaleX(-1) rotate(-22deg) scale(.78)}65%{opacity:1;transform:scaleX(-1) rotate(4deg) scale(1.035)}100%{opacity:1;transform:scaleX(-1) rotate(0) scale(1)}}
-@media(max-width:760px){#about .portrait-wing{top:-142px;width:clamp(116px,48%,166px)}#about .portrait-wing-left{left:-83px}#about .portrait-wing-right{right:-83px}}
-@media(prefers-reduced-motion:reduce){#about .portrait-wing{opacity:1!important;transform:none!important;animation:none!important}#about .portrait-wing-right{transform:scaleX(-1)!important}}
