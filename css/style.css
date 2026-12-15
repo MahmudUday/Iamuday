@@ -49,3 +49,23 @@ html[data-theme=light] #projects .app-meta span{border-color:rgba(20,24,32,.12);
 @media (max-width:980px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#projects .app-tile:last-child{grid-column:1/-1;min-height:0}#projects .app-tile:last-child .app-description{min-height:0}}
 @media (max-width:620px){#projects .apps-grid{grid-template-columns:minmax(0,1fr);gap:13px}#projects .app-tile,#projects .app-tile:last-child{grid-column:auto;padding:21px 19px}#projects .app-tile-top{margin-bottom:20px}#projects .app-description{min-height:0}#projects .app-feature-block{margin-top:19px;padding-top:15px}#projects .app-meta{padding-top:19px}}
 @media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}#projects .app-tile:hover{transform:none!important}}
+
+/* v7.5: clickable app tiles and detailed app overview modal — neutral, lightweight finish */
+#projects .app-tile{cursor:pointer}
+#projects .app-tile:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+#projects .app-tile[aria-pressed="true"]{border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 34px -26px rgba(255,255,255,.2)}
+html[data-theme=light] #projects .app-tile[aria-pressed="true"]{border-color:rgba(20,24,32,.38)}
+.skill-modal-backdrop{background:rgba(0,0,0,.76);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.skill-modal-panel{width:min(100%,720px);max-height:min(86svh,780px);border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(155deg,rgba(25,28,33,.98),rgba(12,14,17,.98));color:#f4f4f4;box-shadow:0 26px 90px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08)}
+.skill-modal-close{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit}
+.skill-modal-icon{background:linear-gradient(145deg,#555b63,#24282e);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.skill-modal-kicker{color:var(--muted);letter-spacing:.16em}
+.skill-modal-copy{color:var(--muted);line-height:1.82}
+.skill-modal-copy p{margin:0 0 15px}
+.skill-modal-tags span{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.045);color:var(--text);border-radius:8px}
+html[data-theme=light] .skill-modal-panel{background:linear-gradient(155deg,rgba(255,255,255,.99),rgba(242,243,245,.99));color:#17191d;border-color:rgba(20,24,32,.16)}
+html[data-theme=light] .skill-modal-close{border-color:rgba(20,24,32,.16);background:rgba(20,24,32,.045)}
+html[data-theme=light] .skill-modal-icon{background:linear-gradient(145deg,#e7e9ec,#cfd3d8);color:#17191d;border-color:rgba(20,24,32,.12)}
+html[data-theme=light] .skill-modal-tags span{border-color:rgba(20,24,32,.14);background:rgba(20,24,32,.035)}
+@media (max-width:520px){.skill-modal{padding:10px}.skill-modal-panel{max-height:90svh;border-radius:21px;padding:25px 19px}.skill-modal-copy{font-size:.94rem;line-height:1.78}}
+@media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}.skill-modal,.skill-modal-panel{transition:none!important}}
