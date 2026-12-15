@@ -106,8 +106,8 @@ html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
 #about .portrait-wing .wing-silhouette{fill:url(#wingPlatinum);fill:#cbd1d7;stroke:#f5f7f9;stroke-width:2;stroke-linejoin:round}
 #about .portrait-wing .wing-feather{fill:#aeb7c0;stroke:#edf0f3;stroke-width:1.5;stroke-linejoin:round;opacity:.9}
 #about .portrait-wing .wing-vein{fill:none;stroke:#727d88;stroke-width:2;stroke-linecap:round;opacity:.8}
-#about .royal.in .portrait-wing-left{animation:portraitWingLeft 1050ms cubic-bezier(.16,.78,.22,1) 120ms both}
-#about .royal.in .portrait-wing-right{animation:portraitWingRight 1050ms cubic-bezier(.16,.78,.22,1) 220ms both}
+#about .about-grid > .rv.in .royal .portrait-wing-left{animation:portraitWingLeft 1050ms cubic-bezier(.16,.78,.22,1) 120ms both}
+#about .about-grid > .rv.in .royal .portrait-wing-right{animation:portraitWingRight 1050ms cubic-bezier(.16,.78,.22,1) 220ms both}
 @keyframes portraitWingLeft{0%{opacity:0;transform:rotate(-25deg) scale(.68)}65%{opacity:1;transform:rotate(5deg) scale(1.04)}100%{opacity:1;transform:rotate(0) scale(1)}}
 @keyframes portraitWingRight{0%{opacity:0;transform:scaleX(-1) rotate(-25deg) scale(.68)}65%{opacity:1;transform:scaleX(-1) rotate(5deg) scale(1.04)}100%{opacity:1;transform:scaleX(-1) rotate(0) scale(1)}}
 @media(max-width:760px){#about .portrait-wing{top:-65px;width:clamp(112px,48%,170px)}#about .portrait-wing-left{left:-78px}#about .portrait-wing-right{right:-78px}}
