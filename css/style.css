@@ -69,3 +69,9 @@ html[data-theme=light] .skill-modal-icon{background:linear-gradient(145deg,#e7e9
 html[data-theme=light] .skill-modal-tags span{border-color:rgba(20,24,32,.14);background:rgba(20,24,32,.035)}
 @media (max-width:520px){.skill-modal{padding:10px}.skill-modal-panel{max-height:90svh;border-radius:21px;padding:25px 19px}.skill-modal-copy{font-size:.94rem;line-height:1.78}}
 @media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}.skill-modal,.skill-modal-panel{transition:none!important}}
+
+/* App showcase launcher artwork */
+#projects .app-icon{width:64px;height:64px;padding:5px;overflow:hidden;border-radius:17px;background:rgba(255,255,255,.055)}
+#projects .app-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
+#projects .app-icon svg{width:42px;height:42px}
+html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
