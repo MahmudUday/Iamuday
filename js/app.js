@@ -465,7 +465,7 @@ skillModal.querySelectorAll("[data-skill-close]").forEach(el=>el.addEventListene
 addEventListener("keydown",e=>{if(e.key==="Escape"&&skillModal.classList.contains("open"))closeSkillModal()});
 
 /* ---------- app showcase detail popups ---------- */
-const appDetailCards=$("[data-app-detail]");
+const appDetailCards=$$("[data-app-detail]");
 const appDetails={
  waqt:{
   icon:"✦",title:{en:"WAQT",bn:"ওয়াক্ত"},
