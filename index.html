@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" href="fonts/AgencyFB.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(new Date()),k=h>=5&&h<12?"a":h>=12&&h<16?"b":h>=16&&h<21?"c":"d",m=matchMedia("(max-width:760px) and (orientation:portrait)").matches,l=document.createElement("link");l.rel="preload";l.as="image";l.href="images/hero/"+(m?"m/":"")+"hero-"+k+".webp";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}catch(e){}})()</script>
-<link rel="stylesheet" href="css/style.css?v=7200">
+<link rel="stylesheet" href="css/style.css?v=7300">
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -62,11 +62,11 @@
 <nav class="glass" id="nav">
   <a href="#home" class="logo"><span data-i="full_name">Mahmud Uday</span><svg class="vb" aria-label="Verified" data-aria="verified"><use href="#vbadge"/></svg></a>
   <div class="tools">
-    <button class="btn-i" id="lang" title="Language" data-title="language_title" aria-label="Change language" data-aria="change_language">BN</button>
-    <button class="btn-i" id="theme" title="Theme" data-title="theme_title" aria-label="Toggle dark and light mode" data-aria="toggle_theme">☀</button>
+    <button type="button" class="btn-i" id="lang" title="Language" data-title="language_title" aria-label="Change language" data-aria="change_language">BN</button>
+    <button type="button" class="btn-i" id="theme" title="Theme" data-title="theme_title" aria-label="Toggle dark and light mode" data-aria="toggle_theme">☀</button>
     <button class="btn-i" id="sound" type="button" title="Ambient sound" data-title="sound_title" aria-label="Ambient sound" data-aria="sound_title" aria-pressed="false">♪</button>
     <button class="btn-i" id="installApp" type="button" title="Install app" aria-label="Install app" hidden>📲</button>
-    <button class="btn-i" id="preferences-open" title="Preferences" data-title="preferences_title" aria-label="Website preferences" data-aria="website_preferences">⚙</button>
+    <button type="button" class="btn-i" id="preferences-open" title="Preferences" data-title="preferences_title" aria-label="Website preferences" data-aria="website_preferences">⚙</button>
   </div>
 </nav>
 
@@ -200,7 +200,7 @@
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
       <div class="more hide" id="moreWrap">
-        <button class="btn pri more-btn" id="moreBtn"><span data-i="showall">See all</span><i id="moreN"></i><span class="arr">↓</span></button>
+        <button type="button" class="btn pri more-btn" id="moreBtn"><span data-i="showall">See all</span><i id="moreN"></i><span class="arr">↓</span></button>
       </div>
     </div>
     <div class="lock">
@@ -210,7 +210,7 @@
       <div class="slider glass" id="slider">
         <div class="fill" id="fill"></div>
         <div class="label" data-i="sl">Slide to open</div>
-        <button class="knob" id="knob" aria-label="Open gallery" data-aria="open_gallery"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6"/><path d="M12 6l6 6-6 6" opacity=".6"/></svg></button>
+        <button type="button" class="knob" id="knob" aria-label="Open gallery" data-aria="open_gallery"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6"/><path d="M12 6l6 6-6 6" opacity=".6"/></svg></button>
       </div>
     </div>
   </div>
@@ -274,7 +274,7 @@
   </div>
 </footer>
 
-<button id="top" class="glass gl" aria-label="Back to top" data-aria="back_top" title="Top">
+<button type="button" id="top" class="glass gl" aria-label="Back to top" data-aria="back_top" title="Top">
   <svg class="pr" viewBox="0 0 52 52"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#ff4fd8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="26" cy="26" r="23"/><circle class="pg" id="pg" cx="26" cy="26" r="23"/></svg>
   <span class="ar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 11l7-7 7 7"/></svg>
@@ -283,18 +283,18 @@
 </button>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" data-aria="photo_viewer" aria-hidden="true">
-  <button class="lbb" id="lbx" aria-label="Close photo viewer" data-aria="close_viewer">✕</button>
-  <button class="lbb" id="lbp" aria-label="Previous photo" data-aria="previous_photo">‹</button>
-  <button class="lbb" id="lbn" aria-label="Next photo" data-aria="next_photo">›</button>
+  <button type="button" class="lbb" id="lbx" aria-label="Close photo viewer" data-aria="close_viewer">✕</button>
+  <button type="button" class="lbb" id="lbp" aria-label="Previous photo" data-aria="previous_photo">‹</button>
+  <button type="button" class="lbb" id="lbn" aria-label="Next photo" data-aria="next_photo">›</button>
   <div class="lb-tools" aria-label="Photo controls" data-aria="photo_controls">
-    <button class="lbb" id="lbZoomOut" aria-label="Zoom out" data-aria="zoom_out">−</button>
-    <button class="lbb" id="lbZoomReset" aria-label="Reset zoom" data-aria="zoom_reset">↺</button>
-    <button class="lbb" id="lbZoomIn" aria-label="Zoom in" data-aria="zoom_in">+</button>
-    <button class="lbb" id="lbDownload" aria-label="Download photo" data-aria="download_photo">↓</button>
-    <button class="lbb" id="lbFavorite" aria-label="Add to favorites" data-aria="add_favorite" title="Add to favorites" data-title="add_favorite">☆</button>
-    <button class="lbb" id="lbExif" aria-label="Show photo details" data-aria="photo_details" title="Photo details" data-title="photo_details">ⓘ</button>
-    <button class="lbb" id="lbShare" aria-label="Share photo" title="Share photo">⤴</button>
-    <button class="lbb" id="lbSlideshow" aria-label="Start slideshow" data-aria="start_slideshow" title="Start slideshow" data-title="start_slideshow">▶</button>
+    <button type="button" class="lbb" id="lbZoomOut" aria-label="Zoom out" data-aria="zoom_out">−</button>
+    <button type="button" class="lbb" id="lbZoomReset" aria-label="Reset zoom" data-aria="zoom_reset">↺</button>
+    <button type="button" class="lbb" id="lbZoomIn" aria-label="Zoom in" data-aria="zoom_in">+</button>
+    <button type="button" class="lbb" id="lbDownload" aria-label="Download photo" data-aria="download_photo">↓</button>
+    <button type="button" class="lbb" id="lbFavorite" aria-label="Add to favorites" data-aria="add_favorite" title="Add to favorites" data-title="add_favorite">☆</button>
+    <button type="button" class="lbb" id="lbExif" aria-label="Show photo details" data-aria="photo_details" title="Photo details" data-title="photo_details">ⓘ</button>
+    <button type="button" class="lbb" id="lbShare" aria-label="Share photo" title="Share photo">⤴</button>
+    <button type="button" class="lbb" id="lbSlideshow" aria-label="Start slideshow" data-aria="start_slideshow" title="Start slideshow" data-title="start_slideshow">▶</button>
   </div>
   <div id="lbimg"></div>
   <div id="lbExifPanel" hidden aria-live="polite"></div>
@@ -342,6 +342,6 @@
   </section>
 </div>
 
-<script src="js/app.js?v=7200"></script>
+<script src="js/app.js?v=7300"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE_VERSION = "orion-v7200";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=7200", "./js/app.js?v=7200", "./images/site-qr.svg"];
+const CACHE_VERSION = "orion-v7300";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=7300", "./js/app.js?v=7300", "./images/site-qr.svg"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -15,7 +15,11 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   if (request.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/photos.json")) {
     event.respondWith(fetch(request, { cache: "no-store" }).then(response => {
-      if (response && response.ok && !url.pathname.endsWith("/photos.json")) { const copy = response.clone(); caches.open(CACHE_VERSION).then(cache => cache.put("./index.html", copy)); }
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        /* keep the latest page and gallery list for offline visits */
+        caches.open(CACHE_VERSION).then(cache => cache.put(url.pathname.endsWith("/photos.json") ? request : "./index.html", copy)).catch(() => {});
+      }
       return response;
     }).catch(async () => (await caches.match(request)) || (await caches.match("./index.html")) || (await caches.match(OFFLINE_URL))));
     return;
@@ -24,7 +28,8 @@ self.addEventListener("fetch", event => {
     const cached = await cache.match(request);
     if (cached) return cached;
     const response = await fetch(request);
-    if (response && response.ok) cache.put(request, response.clone());
+    /* only full 200 responses are cacheable (206 partial/opaque responses make cache.put throw) */
+    if (response && response.status === 200) cache.put(request, response.clone()).catch(() => {});
     return response;
   }).catch(() => caches.match(request)));
 });
