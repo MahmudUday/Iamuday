@@ -93,3 +93,14 @@ html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
 #about .avatar::after{inset:8px!important;border:1px solid rgba(235,239,243,.68)!important;border-radius:1px!important;box-shadow:inset 0 0 0 1px rgba(20,24,29,.32),0 0 0 1px rgba(20,24,29,.18)!important}
 @media (max-width:760px){#about .royal::before{filter:none!important;opacity:.55!important}#about .rframe{padding:7px!important}}
 @media (prefers-reduced-motion:reduce){#about .royal::before,#about .royal::after{animation:none!important}}
+
+
+/* v8.1: matched platinum feather wings at the upper portrait corners */
+#about .rframe{overflow:visible!important}
+#about .portrait-wing{position:absolute;z-index:7;top:12px;width:clamp(38px,12%,58px);height:32px;display:block;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#about .portrait-wing-left{left:12px}
+#about .portrait-wing-right{right:12px;transform:scaleX(-1)}
+#about .portrait-wing svg{display:block;width:100%;height:100%;overflow:visible}
+#about .portrait-wing svg path:first-child{fill:rgba(220,226,232,.96);stroke:#f7f8fa;stroke-width:1.4;stroke-linejoin:round}
+#about .portrait-wing svg path:last-child{fill:none;stroke:#7d8791;stroke-width:1.6;stroke-linecap:round;opacity:.9}
+@media (max-width:760px){#about .portrait-wing{top:10px;width:clamp(32px,14%,48px);height:27px}#about .portrait-wing-left{left:9px}#about .portrait-wing-right{right:9px}}
