@@ -80,3 +80,16 @@ html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
 #about .about-grid > .rv:first-child .avatar{width:100%;aspect-ratio:1/1!important;height:auto!important;min-height:0;max-height:none;overflow:hidden;}
 #about .about-grid > .rv:first-child .avatar img{display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1;object-fit:cover!important;object-position:center 24%!important;transform:none;}
 #about .about-grid > .rv:first-child .avatar .ph{aspect-ratio:1/1;}
+
+
+/* v8.0: bespoke platinum regalia portrait frame — crisp, ornate, lightweight */
+#about .royal{isolation:isolate}
+#about .royal::before{inset:-5px!important;border-radius:12px!important;background:linear-gradient(135deg,rgba(245,247,249,.8),rgba(111,119,128,.22) 28%,rgba(235,238,241,.72) 52%,rgba(91,99,108,.2) 76%,rgba(245,247,249,.8))!important;filter:none!important;opacity:.72!important;animation:none!important}
+#about .royal::after{content:"✧";top:-24px;left:50%;margin-left:-15px;width:30px;font-size:28px;line-height:1;color:#d9dde1;text-shadow:0 1px 0 #fff,0 0 12px rgba(220,226,232,.45);animation:none!important}
+#about .rframe{position:relative;padding:9px!important;border:1px solid rgba(221,226,231,.72)!important;border-radius:5px!important;background:linear-gradient(145deg,#eef1f4 0%,#747c85 18%,#dce1e6 38%,#59616a 58%,#f4f6f8 78%,#858d96 100%)!important;box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#about .rframe::before{display:none!important;animation:none!important}
+#about .avatar{position:relative;border:1px solid rgba(231,235,239,.82)!important;border-radius:2px!important;box-shadow:0 0 0 3px rgba(22,26,31,.9),0 0 0 4px rgba(213,219,225,.72),inset 0 0 0 1px rgba(255,255,255,.2)!important}
+#about .avatar::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(#f5f7f9,#f5f7f9) left top/22px 2px,linear-gradient(#f5f7f9,#f5f7f9) left top/2px 22px,linear-gradient(#f5f7f9,#f5f7f9) right top/22px 2px,linear-gradient(#f5f7f9,#f5f7f9) right top/2px 22px,linear-gradient(#f5f7f9,#f5f7f9) left bottom/22px 2px,linear-gradient(#f5f7f9,#f5f7f9) left bottom/2px 22px,linear-gradient(#f5f7f9,#f5f7f9) right bottom/22px 2px,linear-gradient(#f5f7f9,#f5f7f9) right bottom/2px 22px;background-repeat:no-repeat;opacity:.9}
+#about .avatar::after{inset:8px!important;border:1px solid rgba(235,239,243,.68)!important;border-radius:1px!important;box-shadow:inset 0 0 0 1px rgba(20,24,29,.32),0 0 0 1px rgba(20,24,29,.18)!important}
+@media (max-width:760px){#about .royal::before{filter:none!important;opacity:.55!important}#about .rframe{padding:7px!important}}
+@media (prefers-reduced-motion:reduce){#about .royal::before,#about .royal::after{animation:none!important}}
