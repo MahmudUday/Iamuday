@@ -20,3 +20,32 @@ html body.bn *:not(.sec-no,h1,h2,h3,#hero-greeting):not(#_):not(#_){letter-spaci
 .rmd-next{margin:12px 0 0;color:#93c5fd;font-size:.95rem}.rmd-note{margin:6px 0 0;font-size:.72rem;opacity:.55}
 html[data-theme=light] .rmd-city{background:rgba(0,0,0,.025);border-color:rgba(0,0,0,.08)}html[data-theme=light] .rmd-city h3,html[data-theme=light] .rmd-next{color:#2563eb}
 @media (max-width:480px){.rmd{padding:16px 12px}.rmd-grid{gap:8px}.rmd-city{padding:10px}.rmd-city p{flex-direction:column;align-items:center;gap:0}}
+
+/* v7.4: three-app portfolio showcase — neutral Orion visual language */
+#projects .apps-grid{width:min(100%,1240px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,22px);align-items:stretch}
+#projects .app-tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:100%;padding:clamp(20px,2.2vw,30px);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:var(--orion-radius-card,14px);background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 58%,rgba(255,255,255,.028));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:transform .42s cubic-bezier(.22,1,.36,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
+#projects .app-tile::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.36),transparent);opacity:.55;pointer-events:none}
+#projects .app-tile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+#projects .app-icon{width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.045);color:var(--text);flex:none}
+#projects .app-icon svg{width:34px;height:34px}
+#projects .app-index{font-size:.72rem;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+#projects .app-kicker{margin:0 0 8px;color:var(--muted);font-size:.69rem;line-height:1.5;letter-spacing:.17em;font-weight:600}
+#projects .app-tile h3{margin:0 0 12px;color:var(--text);font-size:clamp(1.65rem,2.4vw,2.15rem);line-height:1.08;letter-spacing:.015em;font-weight:600}
+#projects .app-description{margin:0;color:var(--muted);font-size:1rem;line-height:1.72;min-height:5.15em}
+#projects .app-feature-block{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.105)}
+#projects .app-feature-label{display:block;margin-bottom:13px;color:var(--muted);font-size:.67rem;letter-spacing:.17em;font-weight:600}
+#projects .app-feature-block ul{display:grid;gap:11px;list-style:none;margin:0;padding:0}
+#projects .app-feature-block li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:8px;align-items:start;color:var(--text);font-size:.94rem;line-height:1.5}
+#projects .app-feature-block li>span:first-child{color:var(--muted);font-size:1rem;line-height:1.35}
+#projects .app-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:24px}
+#projects .app-meta span{display:inline-flex;align-items:center;min-height:27px;padding:5px 9px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(255,255,255,.025);color:var(--muted);font-size:.63rem;letter-spacing:.105em;line-height:1.25}
+#projects .apps-footnote{width:min(100%,1240px);margin:22px auto 0;color:var(--muted);font-size:.82rem;text-align:center;opacity:.8}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#projects .app-tile:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.24);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 58%,rgba(255,255,255,.04));box-shadow:0 18px 42px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08)}}
+html[data-theme=light] #projects .app-tile{border-color:rgba(20,24,32,.13);background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(244,245,247,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 32px -28px rgba(20,24,32,.32)}
+html[data-theme=light] #projects .app-tile::before{background:linear-gradient(180deg,transparent,rgba(20,24,32,.3),transparent)}
+html[data-theme=light] #projects .app-icon{border-color:rgba(20,24,32,.14);background:rgba(20,24,32,.035)}
+html[data-theme=light] #projects .app-feature-block{border-top-color:rgba(20,24,32,.12)}
+html[data-theme=light] #projects .app-meta span{border-color:rgba(20,24,32,.12);background:rgba(20,24,32,.025)}
+@media (max-width:980px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#projects .app-tile:last-child{grid-column:1/-1;min-height:0}#projects .app-tile:last-child .app-description{min-height:0}}
+@media (max-width:620px){#projects .apps-grid{grid-template-columns:minmax(0,1fr);gap:13px}#projects .app-tile,#projects .app-tile:last-child{grid-column:auto;padding:21px 19px}#projects .app-tile-top{margin-bottom:20px}#projects .app-description{min-height:0}#projects .app-feature-block{margin-top:19px;padding-top:15px}#projects .app-meta{padding-top:19px}}
+@media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}#projects .app-tile:hover{transform:none!important}}
