@@ -1369,3 +1369,7 @@ function render(){const now=window.__festDate||new Date(),h=hijri(now);
 window.__rmdRender=render;render();setInterval(render,30000);
 D.getElementById("lang")&&D.getElementById("lang").addEventListener("click",()=>setTimeout(render,60));
 })();
+
+/* v8.5: run the Who Am I portrait light effects only while the photo is on screen (saves battery and frames elsewhere) */
+(()=>{const w=document.querySelector("#about .about-grid>.rv:first-child");if(!w||!("IntersectionObserver" in window)){if(w)w.classList.add("aura-live");return}
+ new IntersectionObserver(es=>{for(const e of es)w.classList.toggle("aura-live",e.isIntersecting)},{rootMargin:"120px 0px"}).observe(w)})();

@@ -99,3 +99,39 @@ html[data-theme=light] #projects .app-icon{background:rgba(20,24,32,.045)}
 
 
 
+
+/* v8.5: Who Am I portrait — animated light-sweep border + soft light splash behind (transform/opacity only, GPU-friendly) */
+#about .about-grid>.rv:first-child{position:relative;isolation:isolate}
+#about .about-grid>.rv:first-child::before{content:"";position:absolute;left:50%;top:50%;width:min(165%,660px);aspect-ratio:1;z-index:-1;pointer-events:none;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(150,190,255,.17) 0deg 3deg,transparent 3deg 15deg);
+ -webkit-mask:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 62%,transparent 82%);mask:radial-gradient(closest-side,#000 40%,rgba(0,0,0,.5) 62%,transparent 82%);
+ transform:translate(-50%,-50%) rotate(0);animation:udayRays 48s linear infinite;will-change:transform}
+#about .about-grid>.rv:first-child::after{content:"";position:absolute;left:50%;top:50%;width:min(150%,600px);aspect-ratio:1;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 22%,rgba(170,205,255,.95) 0 2px,transparent 3px),radial-gradient(circle at 92% 70%,rgba(255,255,255,.85) 0 1.5px,transparent 2.5px),radial-gradient(circle at 18% 82%,rgba(140,185,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 50% 4%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 6% 56%,rgba(170,205,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 70% 95%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 96% 46%,rgba(140,185,255,.75) 0 1px,transparent 2px);
+ transform:translate(-50%,-50%);opacity:.35;animation:udaySpark 3.6s ease-in-out infinite alternate}
+#about .royal::before{content:""!important;position:absolute!important;inset:-30%!important;z-index:-1!important;border-radius:50%!important;pointer-events:none;opacity:.75!important;filter:none!important;
+ background:radial-gradient(closest-side,rgba(110,160,255,.55),rgba(79,141,255,.26) 45%,rgba(255,255,255,.06) 70%,transparent 100%)!important;
+ transform:scale(.94);animation:udayGlow 5.5s ease-in-out infinite alternate!important;will-change:transform,opacity;transition:opacity .5s ease}
+#about .royal:hover::before{opacity:1!important}
+#about .royal .rframe{overflow:hidden!important;isolation:isolate;background:linear-gradient(145deg,#eef1f4 0%,#747c85 18%,#dce1e6 38%,#59616a 58%,#f4f6f8 78%,#858d96 100%)!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.32),0 0 26px rgba(79,141,255,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;transition:box-shadow .5s ease}
+#about .royal:hover .rframe{box-shadow:0 16px 40px rgba(0,0,0,.34),0 0 38px rgba(79,141,255,.38),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#about .royal .rframe::before{content:""!important;display:block!important;position:absolute;left:50%;top:50%;width:160%;height:auto;padding:0;aspect-ratio:1;z-index:0;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent 0deg 170deg,rgba(79,141,255,0) 180deg,rgba(79,141,255,.95) 270deg,#fff 315deg,#cfe0ff 330deg,rgba(79,141,255,.6) 345deg,transparent 360deg)!important;
+ transform:translate(-50%,-50%) rotate(0);animation:udayRing 4.8s linear infinite!important;will-change:transform}
+#about .royal .rframe>.avatar{position:relative;z-index:1}
+@keyframes udayRing{to{transform:translate(-50%,-50%) rotate(1turn)}}
+@keyframes udayRays{to{transform:translate(-50%,-50%) rotate(1turn)}}
+@keyframes udayGlow{0%{transform:scale(.94);opacity:.6}100%{transform:scale(1.06);opacity:.9}}
+@keyframes udaySpark{0%{opacity:.25}100%{opacity:.85}}
+html[data-theme=light] #about .royal::before{background:radial-gradient(closest-side,rgba(59,118,235,.3),rgba(79,141,255,.14) 45%,transparent 100%)!important}
+html[data-theme=light] #about .about-grid>.rv:first-child::before{background:repeating-conic-gradient(from 0deg,rgba(59,118,235,.11) 0deg 3deg,transparent 3deg 15deg)}
+html[data-theme=light] #about .about-grid>.rv:first-child::after{filter:invert(.35) sepia(1) hue-rotate(185deg) saturate(3);opacity:.3}
+@media (max-width:760px){#about .about-grid>.rv:first-child::before{width:112%}#about .about-grid>.rv:first-child::after{width:108%}}
+body.v66-scrolling #about .royal::before,body.v66-scrolling #about .royal .rframe::before,body.v66-scrolling #about .about-grid>.rv:first-child::before,body.v66-scrolling #about .about-grid>.rv:first-child::after,
+body.scrolling #about .royal::before,body.scrolling #about .royal .rframe::before,body.scrolling #about .about-grid>.rv:first-child::before,body.scrolling #about .about-grid>.rv:first-child::after{animation-play-state:paused!important}
+html.motion-off #about .royal::before,html.motion-off #about .royal .rframe::before,html.motion-off #about .about-grid>.rv:first-child::before,html.motion-off #about .about-grid>.rv:first-child::after,
+html.reduce-motion #about .royal::before,html.reduce-motion #about .royal .rframe::before,html.reduce-motion #about .about-grid>.rv:first-child::before,html.reduce-motion #about .about-grid>.rv:first-child::after{animation:none!important}
+html.lite #about .about-grid>.rv:first-child::before,html.motion-low #about .about-grid>.rv:first-child::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){#about .royal::before,#about .royal .rframe::before,#about .about-grid>.rv:first-child::before,#about .about-grid>.rv:first-child::after{animation:none!important}}
+#about .about-grid>.rv:first-child:not(.aura-live)::before,#about .about-grid>.rv:first-child:not(.aura-live)::after,#about .about-grid>.rv:first-child:not(.aura-live) .royal::before,#about .about-grid>.rv:first-child:not(.aura-live) .rframe::before{animation-play-state:paused!important}
