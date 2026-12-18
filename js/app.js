@@ -1401,7 +1401,7 @@ const tick=()=>{const bd=bdNow(),M=bd.getMonth(),Y=bd.getFullYear(),bn=isBn();
   els=[...box.querySelectorAll(".ny-num")];box.hidden=false}
  if(mode==="count"){const t=Date.UTC(yr,0,1,0,0,0)-6*36e5;let d=Math.max(0,Math.floor((t-Date.now())/1000));
   const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),d%60];
-  v.forEach((n,i)=>{const s=String(n).padStart(2,"0"),o=bn?bnD(s):s;if(els[i]&&els[i].textContent!==o){els[i].textContent=o;if(i===3){els[i].classList.remove("tk");void els[i].offsetWidth;els[i].classList.add("tk")}}})}};
+  v.forEach((n,i)=>{const s=String(n).padStart(2,"0"),o=bn?bnD(s):s;const e=els[i];if(e&&e.dataset.v!==o){const pv=e.dataset.v||"";e.dataset.v=o;e.setAttribute("aria-label",o);e.innerHTML=[...o].map((c,j)=>{const q=[...pv][j];return q&&q!==c?'<span class="dg roll" aria-hidden="true"><i class="o">'+q+'</i><i class="n">'+c+'</i></span>':'<span class="dg" aria-hidden="true"><i class="n">'+c+'</i></span>'}).join("");if(pv){const cl=e.parentNode;cl.classList.remove("pulse");void cl.offsetWidth;cl.classList.add("pulse")}}})}};
 const loop=()=>{clearTimeout(tm);tick();if(!box.hidden)tm=setTimeout(loop,1000-Date.now()%1000+15);else tm=setTimeout(loop,6e5)};
 loop();
 new MutationObserver(()=>{built="";tick()}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});
