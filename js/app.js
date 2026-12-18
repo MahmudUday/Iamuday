@@ -865,18 +865,35 @@ try{document.querySelectorAll("[data-i^=now_],[data-i=potd_k]").forEach(e=>{cons
 
 /* Ambient sound (generated in-browser, off by default, starts only on click) */
 const btn=document.getElementById("sound");let ctx=null,master=null,on=false,nodes=[];
+/* v8.7: original dark cinematic synth loop (machine pulse, metal ticks, low drone, minor pads) — soft fade-in, low volume */
+let timer=null,nextT=0,step=0,noise=null,padBus=null,hitBus=null;
+const CH=[[110,130.81,164.81],[87.31,130.81,174.61],[98,123.47,146.83],[82.41,123.47,164.81]];
+const pad=(t)=>{const c=CH[Math.floor(step/32)%CH.length];c.forEach((f,k)=>{[-7,7].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=f;o.detune.value=d;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022/(1+k*.4),t+3.2);g.gain.setValueAtTime(.022/(1+k*.4),t+6.4);g.gain.linearRampToValueAtTime(0,t+9.6);o.connect(g);g.connect(padBus);o.start(t);o.stop(t+9.8)})})};
+const thump=(t,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(62,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.55);o.connect(g);g.connect(hitBus);o.start(t);o.stop(t+.6)};
+const tick=(t,v)=>{const s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;bp.type="bandpass";bp.frequency.value=3200;bp.Q.value=9;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.09);s.connect(bp);bp.connect(g);g.connect(hitBus);s.start(t);s.stop(t+.1)};
+const BEAT=.3,PAT=[1,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0];
+const sched=()=>{while(nextT<ctx.currentTime+.6){const i=step%16;if(step%32===0)pad(nextT);
+ if(PAT[i])thump(nextT,i===0?.34:.24);if(i%2===1)tick(nextT,i%4===3?.05:.025);nextT+=BEAT;step++}};
 const start=()=>{
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;
-  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.Q.value=.6;lp.connect(master);master.connect(ctx.destination);
-  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.05;lg.gain.value=420;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
-  [110,164.81,220,261.63,329.63,392].forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.createOscillator(),tg=ctx.createGain();
-   o.type=k%2?"sine":"triangle";o.frequency.value=f;o.detune.value=(k%3-1)*6;g.gain.value=.11/(1+k*.35);
-   t.frequency.value=.07+k*.023;tg.gain.value=g.gain.value*.7;t.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(lp);o.start();t.start();nodes.push(o,t)})}
- ctx.resume();const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(.16,n+2.2)};
-const stop=()=>{if(!ctx)return;const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(0,n+.9);setTimeout(()=>{if(!on)ctx.suspend()},1000)};
+ if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-24;comp.ratio.value=4;comp.connect(master);
+  const dl=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain(),dlp=ctx.createBiquadFilter();dl.delayTime.value=.45;fb.gain.value=.38;wet.gain.value=.35;dlp.type="lowpass";dlp.frequency.value=1400;
+  dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(comp);
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=650;lp.Q.value=2;lp.connect(comp);lp.connect(dl);
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.04;lg.gain.value=300;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  padBus=ctx.createGain();padBus.gain.value=1;padBus.connect(lp);hitBus=ctx.createGain();hitBus.gain.value=.8;hitBus.connect(comp);hitBus.connect(dl);
+  [55,55.3,82.4].forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=k===2?"triangle":"sawtooth";o.frequency.value=f;g.gain.value=k===2?.03:.05;o.connect(g);g.connect(lp);o.start();nodes.push(o)});
+  noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ ctx.resume();const n=ctx.currentTime;if(!timer){nextT=n+.15;timer=setInterval(sched,200);sched()}
+ master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(.2,n+5)};
+const stop=()=>{if(!ctx)return;const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(0,n+1.2);
+ setTimeout(()=>{if(!on){clearInterval(timer);timer=null;ctx.suspend()}},1300)};
 if(btn){btn.addEventListener("click",()=>{on=!on;btn.setAttribute("aria-pressed",String(on));btn.classList.toggle("on",on);on?start():stop()});
- document.addEventListener("visibilitychange",()=>{if(!on||!ctx)return;document.hidden?ctx.suspend():ctx.resume()})}
+ document.addEventListener("visibilitychange",()=>{if(!on||!ctx)return;if(document.hidden){clearInterval(timer);timer=null;ctx.suspend()}else{ctx.resume().then(()=>{if(on&&!timer){nextT=ctx.currentTime+.15;timer=setInterval(sched,200)}})}})}
 
 /* Easter egg: click the big footer name 5 times quickly */
 const brand=document.querySelector(".footer-brand");let hits=[];
@@ -1056,8 +1073,8 @@ document.querySelectorAll(".identity-ribbon,#services,#skills,#journey,#qotd").f
 const R=document.documentElement,bn=()=>R.lang==="bn"||(typeof lang!=="undefined"&&lang==="bn");
 const off=()=>R.classList.contains("reduce-motion")||R.classList.contains("motion-off")||matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(typeof T!=="undefined"){
- Object.assign(T.en,{now_learn:"Modern web design & AI tools",con_eta:"Usually replies within 24 hours",pref_sound:"Ambient sound (soft background tone)",nav_home:"Home"});
- Object.assign(T.bn,{now_learn:"আধুনিক ওয়েব ডিজাইন ও এআই টুলস",con_eta:"সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই",pref_sound:"হালকা ব্যাকগ্রাউন্ড সাউন্ড",nav_home:"হোম"});
+ Object.assign(T.en,{now_learn:"Modern web design & AI tools",con_eta:"Usually replies within 24 hours",pref_sound:"Ambient sound (soft dark synth)",nav_home:"Home"});
+ Object.assign(T.bn,{now_learn:"আধুনিক ওয়েব ডিজাইন ও এআই টুলস",con_eta:"সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই",pref_sound:"হালকা ডার্ক সিনথ সাউন্ড",nav_home:"হোম"});
 }
 const sync=()=>{if(typeof T==="undefined")return;const L=T[bn()?"bn":"en"];document.querySelectorAll("[data-i=now_learn],[data-i=con_eta],[data-i=pref_sound]").forEach(e=>{const v=L[e.dataset.i];if(v)e.textContent=v})};
 sync();
