@@ -903,15 +903,6 @@ if(document.body.classList.contains("entered"))sheen();else new MutationObserver
 const hs=[...document.querySelectorAll("main section:not(#home):not(#now-card-wrap)")].map(s=>s.querySelector("h2")).filter(Boolean);
 const num=()=>{const bn=R.lang==="bn";hs.forEach((h,i)=>{let n=String(i+1).padStart(2,"0");if(bn)n=n.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);let e=h.querySelector(":scope>.sec-no");if(!e){e=document.createElement("span");e.className="sec-no";e.setAttribute("aria-hidden","true");h.prepend(e)}e.textContent=n})};num();
 new MutationObserver(num).observe(R,{attributes:true,attributeFilter:["lang"]});
-if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
-const c=document.createElement("div"),r=document.createElement("div");c.className="og-cur";r.className="og-ring";r.appendChild(document.createElement("i"));[c,r].forEach(e=>{e.setAttribute("aria-hidden","true");document.body.appendChild(e)});
-let x=-100,y=-100,rx=-100,ry=-100,raf=0;
-const loop=()=>{raf=0;rx+=(x-rx)*.2;ry+=(y-ry)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;r.style.transform=`translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)`;if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(loop)};
-const HOT="a,button,[role=button],label,select,.item,.potd,.skill-chip,.cell,summary";
-addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(off()||R.classList.contains("no-ogcur")){R.classList.remove("og-on");return}x=e.clientX;y=e.clientY;R.classList.add("og-on");const t=e.target.closest?e.target.closest(HOT):null;r.classList.toggle("big",!!t);const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]");c.style.opacity=r.style.opacity=txt?"0":"";if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
-document.addEventListener("pointerleave",()=>R.classList.remove("og-on"));
-addEventListener("blur",()=>R.classList.remove("og-on"));
-addEventListener("pointerdown",()=>r.classList.add("down"),{passive:true});addEventListener("pointerup",()=>r.classList.remove("down"),{passive:true});
 })();
 
 /* v5.8 footer motto */
@@ -1113,7 +1104,7 @@ if(typeof T!=="undefined"){Object.assign(T.en,EN);Object.assign(T.bn,BN)}
 const sync=()=>{const L=bn()?BN:EN;Object.keys(L).forEach(k=>document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>e.textContent=L[k]))};sync();
 if(typeof applyLang==="function"){const o=applyLang;window.applyLang=applyLang=function(){o.apply(this,arguments);try{sync()}catch(e){}}}
 const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
-const C=[["pref-contrast","hi-contrast"],["pref-nocursor","no-ogcur"],["pref-nograin","no-grain"],["pref-nosecnav","no-secnav"],["pref-hidenow","hide-now"]];
+const C=[["pref-contrast","hi-contrast"],["pref-nograin","no-grain"],["pref-nosecnav","no-secnav"],["pref-hidenow","hide-now"]];
 C.forEach(([id,cls])=>{const el=document.getElementById(id);if(!el)return;const K="orion_"+id.replace("-","_")+"_v1";el.checked=g(K)==="1";R.classList.toggle(cls,el.checked);
  el.addEventListener("change",()=>{s(K,el.checked?"1":"0");R.classList.toggle(cls,el.checked);if(cls==="no-ogcur"&&el.checked)R.classList.remove("og-on")})});
 const tp=$("#pref-temp"),TK="orion_pref_temp_v1";
@@ -1373,3 +1364,29 @@ D.getElementById("lang")&&D.getElementById("lang").addEventListener("click",()=>
 /* v8.5: run the Who Am I portrait light effects only while the photo is on screen (saves battery and frames elsewhere) */
 (()=>{const w=document.querySelector("#about .about-grid>.rv:first-child");if(!w||!("IntersectionObserver" in window)){if(w)w.classList.add("aura-live");return}
  new IntersectionObserver(es=>{for(const e of es)w.classList.toggle("aura-live",e.isIntersecting)},{rootMargin:"120px 0px"}).observe(w)})();
+
+/* v8.6: New Year countdown — shows through December, celebrates Jan 1–7 (Bangladesh time) */
+(function(){const D=document,box=D.getElementById("ny");if(!box)return;
+const isBn=()=>D.body.classList.contains("bn")||D.documentElement.lang==="bn";
+const bnD=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const bdNow=()=>{const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*6e4+6*36e5)};
+let built="",els={},tm=0;
+const tick=()=>{const bd=bdNow(),M=bd.getMonth(),Y=bd.getFullYear(),bn=isBn();
+ let mode=M===11?"count":(M===0&&bd.getDate()<=7?"party":"");
+ if(!mode){box.hidden=true;return}
+ const yr=mode==="count"?Y+1:Y,yS=bn?bnD(yr):String(yr),key=mode+yr+bn;
+ if(built!==key){built=key;
+  const L=bn?["দিন","ঘণ্টা","মিনিট","সেকেন্ড"]:["Days","Hours","Minutes","Seconds"];
+  box.innerHTML=mode==="count"
+   ?'<p class="ny-kicker">'+(bn?"নতুন বছরের কাউন্টডাউন":"COUNTDOWN TO")+' <b>'+yS+'</b></p><div class="ny-grid">'+L.map((l,i)=>'<div class="ny-cell"><span class="ny-num" data-k="'+i+'">00</span><small>'+l+'</small></div>').join("")+'</div>'
+     +'<p class="ny-msg">'+(bn?"পুরোনো বছরের সব স্মৃতিকে ভালোবাসায় বিদায় জানিয়ে, নতুন আলো আর নতুন স্বপ্ন নিয়ে এগিয়ে যাই। "+yS+" হোক আপনার জীবনের সবচেয়ে সুন্দর অধ্যায়। ✨":"Let's say goodbye to the old year with gratitude and welcome new light, new dreams and new frames. May "+yS+" be the most beautiful chapter of your life. ✨")+'</p>'
+   :'<p class="ny-kicker">'+(bn?"শুভ নববর্ষ":"HAPPY NEW YEAR")+' <b>'+yS+'</b></p><p class="ny-big">🎉</p><p class="ny-msg">'+(bn?"নতুন বছর আপনার জন্য নিয়ে আসুক অফুরন্ত আনন্দ, সুস্থতা আর সাফল্য। শুভ "+yS+"! ✨":"May the new year bring you endless joy, good health and success. Happy "+yS+"! ✨")+'</p>';
+  els=[...box.querySelectorAll(".ny-num")];box.hidden=false}
+ if(mode==="count"){const t=Date.UTC(yr,0,1,0,0,0)-6*36e5;let d=Math.max(0,Math.floor((t-Date.now())/1000));
+  const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),d%60];
+  v.forEach((n,i)=>{const s=String(n).padStart(2,"0"),o=bn?bnD(s):s;if(els[i]&&els[i].textContent!==o){els[i].textContent=o;if(i===3){els[i].classList.remove("tk");void els[i].offsetWidth;els[i].classList.add("tk")}}})}};
+const loop=()=>{clearTimeout(tm);tick();if(!box.hidden)tm=setTimeout(loop,1000-Date.now()%1000+15);else tm=setTimeout(loop,6e5)};
+loop();
+new MutationObserver(()=>{built="";tick()}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});
+D.addEventListener("visibilitychange",()=>{if(!D.hidden)loop()});
+})();
