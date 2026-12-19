@@ -159,3 +159,12 @@ html[data-theme=light] .ny-num{text-shadow:0 0 12px rgba(37,99,235,.25)}
 @media (max-width:480px){.ny-cell small{font-size:.66rem;letter-spacing:.06em}.ny-msg{font-size:.95rem}}
 html.motion-off .ny::before,html.reduce-motion .ny::before,html.motion-off .ny-num .dg i,html.reduce-motion .ny-num .dg i,html.motion-off .ny-cell::after,html.reduce-motion .ny-cell::after{animation:none!important}html.motion-off .ny-num .o,html.reduce-motion .ny-num .o{display:none}
 @media (prefers-reduced-motion:reduce){.ny::before,.ny-num .dg i,.ny-cell::after{animation:none!important}.ny-num .o{display:none}}
+
+/* v8.9: app cards hover, HD icons, svg heart */
+#projects .app-icon{padding:0!important;border-radius:16px;background:none!important;border-color:rgba(255,255,255,.14)}#projects .app-icon img{border-radius:15px!important;object-fit:cover!important;image-rendering:auto}
+html:not(#_h) #projects .app-tile.rv{transition:opacity .38s cubic-bezier(.22,.72,.22,1),transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .35s ease,background .35s ease!important}
+html:not(#_h) #projects .app-icon{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+@media (hover:hover) and (pointer:fine){html:not(.reduce-motion):not(.motion-off):not(#_h) #projects .app-tile.rv:hover{transform:translateY(-6px)!important;border-color:rgba(96,165,250,.45)!important;box-shadow:0 22px 46px -24px rgba(0,0,0,.7),0 0 26px -6px rgba(59,130,246,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html:not(.reduce-motion):not(.motion-off):not(#_h) #projects .app-tile:hover .app-icon{transform:scale(1.08) rotate(-4deg);box-shadow:0 0 22px rgba(96,165,250,.45)}
+html[data-theme=light]:not(#_h) #projects .app-tile.rv:hover{border-color:rgba(37,99,235,.4)!important;box-shadow:0 20px 40px -26px rgba(20,24,32,.35),0 0 22px -8px rgba(37,99,235,.3)!important}}
+.footer-credit .fc-heart{vertical-align:-.12em;line-height:1}.footer-credit .fc-heart svg{display:block;filter:drop-shadow(0 0 4px rgba(125,211,252,.55))}
