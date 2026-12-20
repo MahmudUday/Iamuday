@@ -132,7 +132,7 @@ body.v66-scrolling #about .royal::before,body.v66-scrolling #about .royal .rfram
 body.scrolling #about .royal::before,body.scrolling #about .royal .rframe::before,body.scrolling #about .about-grid>.rv:first-child::before,body.scrolling #about .about-grid>.rv:first-child::after{animation-play-state:paused!important}
 html.motion-off #about .royal::before,html.motion-off #about .royal .rframe::before,html.motion-off #about .about-grid>.rv:first-child::before,html.motion-off #about .about-grid>.rv:first-child::after,
 html.reduce-motion #about .royal::before,html.reduce-motion #about .royal .rframe::before,html.reduce-motion #about .about-grid>.rv:first-child::before,html.reduce-motion #about .about-grid>.rv:first-child::after{animation:none!important}
-html.lite #about .about-grid>.rv:first-child::before,html.motion-low #about .about-grid>.rv:first-child::before{animation:none!important}
+html.motion-low #about .about-grid>.rv:first-child::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){#about .royal::before,#about .royal .rframe::before,#about .about-grid>.rv:first-child::before,#about .about-grid>.rv:first-child::after{animation:none!important}}
 #about .about-grid>.rv:first-child:not(.aura-live)::before,#about .about-grid>.rv:first-child:not(.aura-live)::after,#about .about-grid>.rv:first-child:not(.aura-live) .royal::before,#about .about-grid>.rv:first-child:not(.aura-live) .rframe::before{animation-play-state:paused!important}
 
@@ -168,3 +168,34 @@ html:not(#_h) #projects .app-icon{transition:transform .45s cubic-bezier(.22,1,.
 html:not(.reduce-motion):not(.motion-off):not(#_h) #projects .app-tile:hover .app-icon{transform:scale(1.08) rotate(-4deg);box-shadow:0 0 22px rgba(96,165,250,.45)}
 html[data-theme=light]:not(#_h) #projects .app-tile.rv:hover{border-color:rgba(37,99,235,.4)!important;box-shadow:0 20px 40px -26px rgba(20,24,32,.35),0 0 22px -8px rgba(37,99,235,.3)!important}}
 .footer-credit .fc-heart{vertical-align:-.12em;line-height:1}.footer-credit .fc-heart svg{display:block;filter:drop-shadow(0 0 4px rgba(125,211,252,.55))}
+
+/* v9.0: Who Am I — dedicated breathing light aura (runs on every desktop incl. low-spec "lite" mode; transform/opacity only) */
+#about .pf-aura{position:absolute;left:50%;top:50%;width:min(122%,500px);aspect-ratio:1;z-index:-1;pointer-events:none;border-radius:50%;
+ transform:translate(-50%,-50%) scale(.9);opacity:.55;
+ background:radial-gradient(closest-side,rgba(120,170,255,.62),rgba(79,141,255,.32) 42%,rgba(79,141,255,.1) 66%,transparent 100%);
+ animation:pfBreath 4.2s ease-in-out infinite alternate;will-change:transform,opacity}
+#about .pf-aura>i{position:absolute;inset:6%;border-radius:50%;opacity:.7;
+ background:conic-gradient(from 0deg,transparent 0deg,rgba(160,200,255,.5) 40deg,transparent 95deg,transparent 180deg,rgba(255,255,255,.32) 220deg,transparent 275deg,transparent 360deg);
+ -webkit-mask:radial-gradient(closest-side,transparent 52%,#000 70%,transparent 100%);mask:radial-gradient(closest-side,transparent 52%,#000 70%,transparent 100%);
+ animation:pfSpin 14s linear infinite;will-change:transform}
+@keyframes pfBreath{0%{transform:translate(-50%,-50%) scale(.9);opacity:.5}100%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+@keyframes pfSpin{to{transform:rotate(1turn)}}
+html[data-theme=light] #about .pf-aura{background:radial-gradient(closest-side,rgba(59,118,235,.34),rgba(79,141,255,.16) 45%,transparent 100%)}
+html[data-theme=light] #about .pf-aura>i{opacity:.45}
+@media (max-width:760px){#about .pf-aura{width:104%}}
+#about .about-grid>.rv:first-child:not(.aura-live) .pf-aura,#about .about-grid>.rv:first-child:not(.aura-live) .pf-aura>i,
+body.scrolling #about .pf-aura,body.scrolling #about .pf-aura>i{animation-play-state:paused!important}
+html.motion-off #about .pf-aura,html.motion-off #about .pf-aura>i,html.reduce-motion #about .pf-aura,html.reduce-motion #about .pf-aura>i{animation:none!important}
+@media (prefers-reduced-motion:reduce){#about .pf-aura,#about .pf-aura>i{animation:none!important}}
+
+/* v9.0: clickable journey cards → details popup */
+#journey .timeline-item{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#journey .timeline-item .jd-hint{position:absolute;top:10px;right:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;font:700 14px/1 "Agency FB",sans-serif;color:#9cc2ff;background:rgba(79,141,255,.12);border:1px solid rgba(120,170,255,.32);opacity:.75;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease,background .3s ease;pointer-events:none}
+@media (hover:hover) and (pointer:fine){#journey .timeline-item:hover .jd-hint{opacity:1;transform:translateX(2px) scale(1.12);background:rgba(79,141,255,.24)}}
+html[data-theme=light] #journey .timeline-item .jd-hint{color:#2f6fe0;background:rgba(59,118,235,.1)}
+.skill-modal.jd .skill-modal-copy .jd-org{margin-bottom:.4em;color:#9cc2ff;letter-spacing:.02em}
+html[data-theme=light] .skill-modal.jd .skill-modal-copy .jd-org{color:#2f6fe0}
+
+/* v9.0: smoother scrolling — keep the fixed grain overlay on its own compositor layer, no repaint per scroll frame */
+.og-grain{will-change:transform;transform:translateZ(0);contain:strict}
+html{-webkit-text-size-adjust:100%}
