@@ -199,3 +199,41 @@ html[data-theme=light] .skill-modal.jd .skill-modal-copy .jd-org{color:#2f6fe0}
 /* v9.0: smoother scrolling — keep the fixed grain overlay on its own compositor layer, no repaint per scroll frame */
 .og-grain{will-change:transform;transform:translateZ(0);contain:strict}
 html{-webkit-text-size-adjust:100%}
+
+/* v9.1 copyright consent modal */
+.cg-modal{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s cubic-bezier(.22,1,.36,1),visibility .4s}
+.cg-modal.open{opacity:1;visibility:visible}
+.cg-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,40,110,.45),rgba(0,3,12,.86) 70%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.lite .cg-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,4,16,.9)}
+.cg-panel{position:relative;width:min(100%,470px);max-height:calc(100svh - 40px);overflow:auto;padding:34px clamp(20px,5vw,34px) 26px;text-align:center;border-radius:26px!important;border-color:rgba(120,180,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(0,150,255,.08),0 30px 80px -20px rgba(0,0,0,.85),0 0 60px -18px rgba(0,150,255,.55)!important;transform:translate3d(0,26px,0) scale(.94);transition:transform .5s cubic-bezier(.22,1,.36,1);outline:0}
+.cg-modal.open .cg-panel{transform:none}
+.cg-panel::before{content:"";position:absolute;left:18%;right:18%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#5fb6ff,transparent);box-shadow:0 0 14px #2f8bff}
+.cg-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2f6bff,#00a8f0);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),0 0 34px -4px rgba(0,170,255,.75);animation:lockfloat 3s ease-in-out infinite}
+.cg-kicker{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.18em;color:#8fc8ff;margin-bottom:6px}
+.cg-panel h3{font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.2;background:linear-gradient(100deg,#fff,#a9d4ff 55%,#4fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(0,150,255,.25);margin-bottom:14px}
+.cg-body{display:grid;gap:10px;text-align:left}
+.cg-body p{font-size:.96rem;line-height:1.7;color:var(--muted)}
+.cg-body .cg-strict{padding:11px 14px;border-radius:14px;color:var(--text);background:linear-gradient(120deg,rgba(47,107,255,.16),rgba(0,170,255,.06));border:1px solid rgba(90,160,255,.32);border-left:3px solid #3d9bff}
+.cg-note{display:block;margin-top:14px;font-size:.78rem;color:var(--muted);opacity:.85}
+.cg-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cg-actions .btn{width:100%;padding:13px 16px;justify-content:center;text-align:center}
+.cg-panel.cg-shake{animation:cg-shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes cg-shake{20%,80%{translate:-4px 0}40%,60%{translate:6px 0}}
+[data-theme=light] .cg-backdrop{background:radial-gradient(ellipse at 50% 40%,rgba(150,190,255,.35),rgba(10,20,50,.55) 75%)}
+[data-theme=light] .cg-panel h3{background-image:linear-gradient(100deg,#0f2a5c,#2865b8 60%,#0a86c4)}
+[data-theme=light] .cg-kicker{color:#2f6fe0}
+body.bn .cg-kicker{letter-spacing:.02em;font-size:.78rem}
+body.bn .cg-body p{line-height:1.85}
+@media (max-width:420px){.cg-actions{grid-template-columns:1fr}.cg-actions .cg-yes{order:-1}}
+/* v9.1 send button lock + dodge */
+#contact #form #sendBtn{align-self:center;max-width:100%;transition-property:translate,max-width,transform,background,box-shadow,opacity,filter!important;transition-duration:.42s!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}
+#contact #form #sendBtn.send-locked:not(#_x):not(#_y):not(#_z){max-width:250px;translate:var(--dx,0px) var(--dy,0px)!important;opacity:.82;filter:saturate(.7);cursor:not-allowed}
+#contact #form #sendBtn.send-locked:not(#_x):hover{transform:none}
+#contact #form #sendBtn.send-locked.send-nudge span:first-child{animation:send-nudge .42s ease}
+@keyframes send-nudge{30%{transform:rotate(-4deg) scale(.96)}65%{transform:rotate(3deg)}}
+.send-hint{font-size:.8rem;text-align:center;color:#8fbfff;margin-top:2px;transition:color .3s}
+.send-hint.ok{color:#5fe3b0}
+.send-hint.flash{animation:send-flash .6s ease}
+@keyframes send-flash{30%{color:#fff;text-shadow:0 0 12px #3d9bff}}
+[data-theme=light] .send-hint{color:#2f6fe0}[data-theme=light] .send-hint.ok{color:#0f9d6b}
+@media (max-width:560px){#contact #form #sendBtn.send-locked:not(#_x):not(#_y):not(#_z){max-width:180px}}

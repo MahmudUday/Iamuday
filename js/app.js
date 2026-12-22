@@ -36,6 +36,7 @@ const T = {
   soc_t:"Find me on",soc_e:"Social",soc_s:"Follow my journey and daily shots.",
   con_t:"Let's",con_e:"Talk",con_s:"Want a shoot or collaboration? Send me a message.",con_kicker:"OPEN FOR CONVERSATIONS",con_card_title:"Have an idea in mind?",con_card_copy:"Whether it’s a creative collaboration, a photography conversation or a simple hello — I’d be glad to hear from you.",con_email_label:"EMAIL ME",con_whatsapp_label:"WHATSAPP",con_whatsapp_value:"Let’s chat directly",con_location:"Bangladesh",con_form_kicker:"SEND A MESSAGE",
   showall:"See all",lk_t:"Orion Graphy Collection",lk_s:"Slide or tap to unlock",sl:"Slide to open",
+  cg_k:"PLEASE READ BEFORE VIEWING",cg_t:"Copyright Notice",cg_1:"All photographs in the Orion Graphy Collection are original works of Mahmud Uday and are protected by copyright.",cg_2:"Downloading, copying, editing, reposting or using any image for personal or commercial purposes without prior permission is strictly prohibited.",cg_3:"For permission, please contact me through the Let’s Talk section.",cg_n:"By selecting “I Agree”, you confirm that you will respect these terms.",cg_yes:"I Agree",cg_no:"I Disagree",send_hint:"Fill in your name, a valid email and a message to unlock the button.",send_ok:"All set — you can send your message now ✓",
   send:"Send Message",rights:"All rights reserved.",quote_1:"“I am whatever I am,",quote_2:"Only Allah can judge me.”",motto:"I AM WHATEVER I AM, ONLY ALLAH CAN JUDGE ME",all:"All",portrait:"Portrait",nature:"Nature",sky:"Sky & Water",city:"City",street:"Street & Life",
   ph_name:"Your name",ph_email:"Your email",ph_msg:"Your message",
   skills_t:"Skills &",skills_e:"Interests",skills_s:"A balanced mix of professional knowledge and creative work.",
@@ -59,6 +60,7 @@ const T = {
   soc_t:"আমাকে পাবেন",soc_e:"সোশ্যালে",soc_s:"আমার যাত্রা ও প্রতিদিনের ছবি ফলো করুন।",
   con_t:"চলুন",con_e:"কথা বলি",con_s:"শুট বা কাজের জন্য মেসেজ দিন।",con_kicker:"কথা বলার জন্য প্রস্তুত",con_card_title:"তোমার কি কোনো ভাবনা আছে?",con_card_copy:"সৃজনশীল কাজ, আলোকচিত্র নিয়ে আলোচনা কিংবা শুধু শুভেচ্ছা জানাতে—তোমার বার্তা পেলে ভালো লাগবে।",con_email_label:"ইমেইল পাঠান",con_whatsapp_label:"হোয়াটসঅ্যাপ",con_whatsapp_value:"সরাসরি কথা বলুন",con_location:"বাংলাদেশ",con_form_kicker:"একটি বার্তা পাঠান",
   showall:"সব দেখুন",lk_t:"অরিয়ন গ্রাফির আলোকচিত্র সংগ্রহ",lk_s:"খুলতে টেনে নিন অথবা স্পর্শ করুন",sl:"টেনে খুলুন",
+  cg_k:"দেখার আগে অনুগ্রহ করে পড়ুন",cg_t:"কপিরাইট সতর্কবার্তা",cg_1:"অরিয়ন গ্রাফি সংগ্রহের সব ছবি মাহমুদ উদয়ের নিজস্ব সৃষ্টি এবং কপিরাইট দ্বারা সংরক্ষিত।",cg_2:"পূর্বানুমতি ছাড়া কোনো ছবি ডাউনলোড, কপি, সম্পাদনা, পুনরায় পোস্ট কিংবা ব্যক্তিগত বা বাণিজ্যিক কোনো কাজে ব্যবহার সম্পূর্ণরূপে নিষিদ্ধ।",cg_3:"অনুমতির জন্য “চলুন কথা বলি” অংশের মাধ্যমে যোগাযোগ করুন।",cg_n:"“আমি সম্মত” নির্বাচন করে আপনি এই শর্তগুলো মেনে চলার নিশ্চয়তা দিচ্ছেন।",cg_yes:"আমি সম্মত",cg_no:"আমি সম্মত নই",send_hint:"বাটনটি চালু করতে আপনার নাম, সঠিক ইমেইল ও মেসেজ লিখুন।",send_ok:"সব ঠিক আছে — এখন মেসেজ পাঠাতে পারবেন ✓",
   send:"মেসেজ পাঠান",rights:"সর্বস্বত্ব সংরক্ষিত।",quote_1:"“আমি যেমন, ঠিক তেমনই।",quote_2:"আমার বিচার করার মালিক একমাত্র আল্লাহ।”",motto:"আমি যেমন, ঠিক তেমনই। আমার বিচার করার মালিক একমাত্র আল্লাহ।",all:"সব",portrait:"পোর্ট্রেট",nature:"প্রকৃতি",sky:"আকাশ ও জল",city:"শহর",street:"জীবন ও পথ",
   ph_name:"আপনার নাম",ph_email:"আপনার ইমেইল",ph_msg:"আপনার মেসেজ",
   skills_t:"দক্ষতা ও",skills_e:"আগ্রহ",skills_s:"পেশাগত জ্ঞান ও সৃজনশীল কাজের সমন্বয়।",
@@ -350,7 +352,22 @@ $("#lb").addEventListener("touchend",e=>{if(!swipeReady||e.changedTouches.length
 const vault=$("#vault"),knob=$("#knob"),sl=$("#slider"),fill=$("#fill");
 let dragging=false,downX=0,offX=0,moved=0,x=0,max=0;
 const setX=v=>{x=Math.max(0,Math.min(max,v));knob.style.transform=`translateX(${x}px)`;fill.style.width=(x+64)+"px";sl.style.setProperty("--p",max?x/max:0)};
+/* v9.1: copyright consent gate — gallery opens only after "I Agree" */
+const cgM=$("#cgModal"),cgYes=$("#cgYes"),cgNo=$("#cgNo");let cgCb=null,cgFocus=null;
+function cgClose(){cgM.classList.remove("open");cgM.setAttribute("aria-hidden","true");document.body.style.overflow="";if(cgFocus&&cgFocus.focus)cgFocus.focus({preventScroll:true})}
+function requestConsent(cb){if(vault.classList.contains("open")){cb&&cb();return}cgCb=cb||null;cgFocus=document.activeElement;
+  cgM.classList.add("open");cgM.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>cgYes.focus({preventScroll:true}),60)}
+cgYes.onclick=()=>{const cb=cgCb;cgCb=null;cgClose();openVault();cb&&setTimeout(cb,80)};
+const cgDeny=()=>{cgCb=null;cgClose();vault.classList.remove("open");vault.classList.add("locked");vault.style.removeProperty("max-height");vault.style.removeProperty("overflow");setX(0)};
+cgNo.onclick=cgDeny;cgM.querySelector(".cg-backdrop").onclick=()=>{cgM.querySelector(".cg-panel").classList.remove("cg-shake");void cgM.offsetWidth;cgM.querySelector(".cg-panel").classList.add("cg-shake")};
+document.addEventListener("keydown",e=>{if(!cgM.classList.contains("open"))return;if(e.key==="Escape"){e.preventDefault();cgDeny()}
+  if(e.key==="Tab"){e.preventDefault();(document.activeElement===cgYes?cgNo:cgYes).focus()}});
+window.requestGalleryConsent=requestConsent;
 function unlock(){
+  if(vault.classList.contains("open"))return;
+  max=Math.max(0,sl.clientWidth-64);setX(max);requestConsent();
+}
+function openVault(){
   if(vault.classList.contains("open"))return;
   max=Math.max(0,sl.clientWidth-64);setX(max);
   /* Expand once; avoid animating max-height across a large masonry image grid. */
@@ -389,6 +406,25 @@ $("#soc").innerHTML=CONFIG.socials.map((s,i)=>{
   return `<div class="rv fx-z" style="transition-delay:${i*90}ms"><a class="s-card glass gl tilt" data-social="${s.icon}" style="--social-brand:${SOCIAL_BRAND[s.icon]||"#9aa1aa"}" href="${s.url}" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}"><span class="ic">${ICONS[s.icon]}</span></a></div>`;
 }).join("");
 
+/* v9.1: Send button stays locked & dodges the mouse until the form is properly filled */
+(()=>{const f=$("#form"),b=$("#sendBtn"),h=$("#sendHint"),wrap=f;if(!f||!b)return;let dx=0,dy=0,lockedNow=null;
+ const filled=()=>!!($("#fn").value.trim()&&$("#fm").value.trim()&&$("#fe").value.trim()&&$("#fe").checkValidity());
+ const place=(x,y)=>{dx=x;dy=y;b.style.setProperty("--dx",x.toFixed(1)+"px");b.style.setProperty("--dy",y.toFixed(1)+"px")};
+ const upd=()=>{const ok=filled();if(ok===lockedNow)return;lockedNow=ok;
+  b.classList.toggle("send-locked",!ok);b.setAttribute("aria-disabled",String(!ok));if(ok)place(0,0);
+  if(h){h.setAttribute("data-i",ok?"send_ok":"send_hint");h.textContent=tx(ok?"send_ok":"send_hint");h.classList.toggle("ok",ok)}};
+ const tx=k=>(T[lang]||T.en)[k]||T.en[k];
+ const dodge=(px,py)=>{const fr=wrap.getBoundingClientRect(),br=b.getBoundingClientRect(),bw=br.width,bh=br.height;
+  const rx=Math.max(0,(fr.width-bw)/2),ry=Math.min(18,bh*.35);const cx0=br.left+bw/2-dx,cy0=br.top+bh/2-dy;let best=null,bd=-1;
+  for(let n=0;n<16;n++){const x=(Math.random()*2-1)*rx,y=(Math.random()*2-1)*ry,d=Math.hypot(cx0+x-px,cy0+y-py)+Math.min(60,Math.abs(x-dx))*.5;if(d>bd){bd=d;best=[x,y]}}
+  place(best[0],best[1]);b.classList.remove("send-nudge");void b.offsetWidth;b.classList.add("send-nudge")};
+ f.addEventListener("input",upd);f.addEventListener("change",upd);f.addEventListener("reset",()=>setTimeout(()=>{lockedNow=null;upd()},0));
+ f.addEventListener("pointermove",e=>{if(!b.classList.contains("send-locked")||e.pointerType!=="mouse")return;const r=b.getBoundingClientRect(),pad=26;
+  if(e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad)dodge(e.clientX,e.clientY)},{passive:true});
+ b.addEventListener("pointerdown",e=>{if(!b.classList.contains("send-locked"))return;e.preventDefault();dodge(e.clientX,e.clientY)});
+ b.addEventListener("click",e=>{if(!b.classList.contains("send-locked"))return;e.preventDefault();e.stopImmediatePropagation();if(h){h.classList.remove("flash");void h.offsetWidth;h.classList.add("flash")}},true);
+ f.addEventListener("submit",e=>{if(filled())return;e.preventDefault();e.stopImmediatePropagation();dodge(-9999,-9999)},true);
+ upd();setTimeout(()=>{lockedNow=null;upd()},1200);})();
 /* contact: sends directly via FormSubmit; falls back to the email app if sending fails */
 $("#form").onsubmit=async e=>{e.preventDefault();
   const form=e.currentTarget,btn=form.querySelector('button[type="submit"]'),note=form.querySelector(".form-note"),bn=lang==="bn";
@@ -1199,7 +1235,7 @@ if(m){const want=decodeURIComponent(m[1]).replace(/\.[a-z0-9]+$/i,"");let tries=
     /* audit fix: photos past the first 6 (or in another filter) must be made visible first, else the viewer opened photo 1 */
     if(visible.indexOf(i)<0){cur="all";expanded=true;try{buildFilters();filter(false)}catch{}}
     document.getElementById("gallery")?.scrollIntoView({block:"start"});
-    try{openLb(i)}catch{}
+    const openIt=()=>{try{openLb(i)}catch{}};if(window.requestGalleryConsent)window.requestGalleryConsent(openIt);else openIt();
     history.replaceState(null,"",location.pathname);
   };go()}
 /* 2) Share site + QR */

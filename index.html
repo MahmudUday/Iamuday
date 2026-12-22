@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" href="fonts/AgencyFB.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(new Date()),k=h>=5&&h<12?"a":h>=12&&h<16?"b":h>=16&&h<21?"c":"d",m=matchMedia("(max-width:760px) and (orientation:portrait)").matches,l=document.createElement("link");l.rel="preload";l.as="image";l.href="images/hero/"+(m?"m/":"")+"hero-"+k+".webp";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}catch(e){}})()</script>
-<link rel="stylesheet" href="css/style.css?v=9000">
+<link rel="stylesheet" href="css/style.css?v=9100">
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -317,7 +317,8 @@
         <input id="fe" type="email" required autocomplete="email" data-ph="ph_email" placeholder="Your email">
         <label class="sr-only" for="fm" data-i="ph_msg">Your message</label>
         <textarea id="fm" required data-ph="ph_msg" placeholder="Your message"></textarea>
-        <button class="btn pri mag contact-submit" type="submit"><span data-i="send">Send Message</span> <span aria-hidden="true">↗</span></button>
+        <button class="btn pri mag contact-submit" id="sendBtn" type="submit"><span data-i="send">Send Message</span> <span aria-hidden="true">↗</span></button>
+        <p class="send-hint" id="sendHint" data-i="send_hint" aria-live="polite">Fill in your name, a valid email and a message to unlock the button.</p>
         <p class="form-note" data-i="mail_note">This opens your email app to send the message.</p>
       </form>
       <div class="contact-actions">
@@ -396,6 +397,24 @@
   </section>
 </div>
 
+<div class="cg-modal" id="cgModal" aria-hidden="true">
+  <div class="cg-backdrop"></div>
+  <section class="cg-panel glass" role="alertdialog" aria-modal="true" aria-labelledby="cgTitle" aria-describedby="cgBody" tabindex="-1">
+    <div class="cg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+    <span class="cg-kicker" data-i="cg_k">PLEASE READ BEFORE VIEWING</span>
+    <h3 id="cgTitle" data-i="cg_t">Copyright Notice</h3>
+    <div class="cg-body" id="cgBody">
+      <p data-i="cg_1">All photographs in the Orion Graphy Collection are original works of Mahmud Uday and are protected by copyright.</p>
+      <p class="cg-strict" data-i="cg_2">Downloading, copying, editing, reposting or using any image for personal or commercial purposes without prior permission is strictly prohibited.</p>
+      <p data-i="cg_3">For permission, please contact me through the Let’s Talk section.</p>
+    </div>
+    <small class="cg-note" data-i="cg_n">By selecting “I Agree”, you confirm that you will respect these terms.</small>
+    <div class="cg-actions">
+      <button type="button" class="btn cg-no" id="cgNo" data-i="cg_no">I Disagree</button>
+      <button type="button" class="btn pri cg-yes" id="cgYes" data-i="cg_yes">I Agree</button>
+    </div>
+  </section>
+</div>
 <div class="skill-modal" id="skill-modal" aria-hidden="true">
   <div class="skill-modal-backdrop" data-skill-close></div>
   <section class="skill-modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title" tabindex="-1">
@@ -408,6 +427,6 @@
   </section>
 </div>
 
-<script src="js/app.js?v=9000"></script>
+<script src="js/app.js?v=9100"></script>
 </body>
 </html>
