@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" href="fonts/AgencyFB.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(new Date()),k=h>=5&&h<12?"a":h>=12&&h<16?"b":h>=16&&h<21?"c":"d",m=matchMedia("(max-width:760px) and (orientation:portrait)").matches,l=document.createElement("link");l.rel="preload";l.as="image";l.href="images/hero/"+(m?"m/":"")+"hero-"+k+".webp";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}catch(e){}})()</script>
-<link rel="stylesheet" href="css/style.css?v=9100">
+<link rel="stylesheet" href="css/style.css?v=9200">
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -316,6 +316,7 @@
         <label class="sr-only" for="fe" data-i="ph_email">Your email</label>
         <input id="fe" type="email" required autocomplete="email" data-ph="ph_email" placeholder="Your email">
         <label class="sr-only" for="fm" data-i="ph_msg">Your message</label>
+        <input id="fh" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
         <textarea id="fm" required data-ph="ph_msg" placeholder="Your message"></textarea>
         <button class="btn pri mag contact-submit" id="sendBtn" type="submit"><span data-i="send">Send Message</span> <span aria-hidden="true">↗</span></button>
         <p class="send-hint" id="sendHint" data-i="send_hint" aria-live="polite">Fill in your name, a valid email and a message to unlock the button.</p>
@@ -358,7 +359,6 @@
     <button type="button" class="lbb" id="lbZoomOut" aria-label="Zoom out" data-aria="zoom_out">−</button>
     <button type="button" class="lbb" id="lbZoomReset" aria-label="Reset zoom" data-aria="zoom_reset">↺</button>
     <button type="button" class="lbb" id="lbZoomIn" aria-label="Zoom in" data-aria="zoom_in">+</button>
-    <button type="button" class="lbb" id="lbDownload" aria-label="Download photo" data-aria="download_photo">↓</button>
     <button type="button" class="lbb" id="lbFavorite" aria-label="Add to favorites" data-aria="add_favorite" title="Add to favorites" data-title="add_favorite">☆</button>
     <button type="button" class="lbb" id="lbExif" aria-label="Show photo details" data-aria="photo_details" title="Photo details" data-title="photo_details">ⓘ</button>
     <button type="button" class="lbb" id="lbShare" aria-label="Share photo" title="Share photo">⤴</button>
@@ -427,6 +427,6 @@
   </section>
 </div>
 
-<script src="js/app.js?v=9100"></script>
+<script src="js/app.js?v=9200"></script>
 </body>
 </html>

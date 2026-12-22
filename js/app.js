@@ -340,7 +340,6 @@ const lbNav=d=>{idx=(idx+d+visible.length)%visible.length;lbDir=d;showLb();lbPre
 $("#lbZoomIn").onclick=()=>{lbScale=Math.min(4,lbScale+.35);applyLbZoom()};
 $("#lbZoomOut").onclick=()=>{lbScale=Math.max(1,lbScale-.35);applyLbZoom()};
 $("#lbZoomReset").onclick=resetLbZoom;
-$("#lbDownload").onclick=()=>{const p=CONFIG.photos[visible[idx]];if(!p)return;const a=document.createElement("a");a.href=p.src;a.download=p.src.split("/").pop()||"mahmud-uday-photo.jpg";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 $("#lbx").onclick=closeLb;$("#lbp").onclick=()=>lbNav(-1);$("#lbn").onclick=()=>lbNav(1);
 $("#lb").onclick=e=>{if(e.target.id==="lb")closeLb()};
 document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("open"))return;
@@ -355,10 +354,11 @@ const setX=v=>{x=Math.max(0,Math.min(max,v));knob.style.transform=`translateX(${
 /* v9.1: copyright consent gate — gallery opens only after "I Agree" */
 const cgM=$("#cgModal"),cgYes=$("#cgYes"),cgNo=$("#cgNo");let cgCb=null,cgFocus=null;
 function cgClose(){cgM.classList.remove("open");cgM.setAttribute("aria-hidden","true");document.body.style.overflow="";if(cgFocus&&cgFocus.focus)cgFocus.focus({preventScroll:true})}
-function requestConsent(cb){if(vault.classList.contains("open")){cb&&cb();return}cgCb=cb||null;cgFocus=document.activeElement;
+function requestConsent(cb){if(vault.classList.contains("open")){cb&&cb();return}
+  try{if(sessionStorage.getItem("ug_cg")==="1"){openVault();cb&&setTimeout(cb,80);return}}catch{}cgCb=cb||null;cgFocus=document.activeElement;
   cgM.classList.add("open");cgM.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>cgYes.focus({preventScroll:true}),60)}
-cgYes.onclick=()=>{const cb=cgCb;cgCb=null;cgClose();openVault();cb&&setTimeout(cb,80)};
-const cgDeny=()=>{cgCb=null;cgClose();vault.classList.remove("open");vault.classList.add("locked");vault.style.removeProperty("max-height");vault.style.removeProperty("overflow");setX(0)};
+cgYes.onclick=()=>{try{sessionStorage.setItem("ug_cg","1")}catch{};const cb=cgCb;cgCb=null;cgClose();openVault();cb&&setTimeout(cb,80)};
+const cgDeny=()=>{try{sessionStorage.removeItem("ug_cg")}catch{};cgCb=null;cgClose();vault.classList.remove("open");vault.classList.add("locked");vault.style.removeProperty("max-height");vault.style.removeProperty("overflow");setX(0)};
 cgNo.onclick=cgDeny;cgM.querySelector(".cg-backdrop").onclick=()=>{cgM.querySelector(".cg-panel").classList.remove("cg-shake");void cgM.offsetWidth;cgM.querySelector(".cg-panel").classList.add("cg-shake")};
 document.addEventListener("keydown",e=>{if(!cgM.classList.contains("open"))return;if(e.key==="Escape"){e.preventDefault();cgDeny()}
   if(e.key==="Tab"){e.preventDefault();(document.activeElement===cgYes?cgNo:cgYes).focus()}});
@@ -429,12 +429,20 @@ $("#soc").innerHTML=CONFIG.socials.map((s,i)=>{
 $("#form").onsubmit=async e=>{e.preventDefault();
   const form=e.currentTarget,btn=form.querySelector('button[type="submit"]'),note=form.querySelector(".form-note"),bn=lang==="bn";
   const name=$("#fn").value.trim(),email=$("#fe").value.trim(),msg=$("#fm").value.trim();
-  if(btn.disabled)return;btn.disabled=true;note.textContent=bn?"পাঠানো হচ্ছে…":"Sending…";
+  if(btn.disabled)return;
+  /* v9.2 anti-spam: honeypot, too-fast submit, 60s rate limit */
+  const hp=$("#fh");if(hp&&hp.value){form.reset();note.textContent=bn?"ধন্যবাদ! আপনার মেসেজ পাঠানো হয়েছে ✓":"Thank you! Your message has been sent ✓";return}
+  if(performance.now()<3000){note.textContent=bn?"একটু অপেক্ষা করে আবার চেষ্টা করুন।":"Please wait a moment and try again.";return}
+  let last=0;try{last=+localStorage.getItem("ug_last_send")||0}catch{}
+  const wait=Math.ceil((60000-(Date.now()-last))/1000);
+  if(wait>0){note.textContent=bn?`আবার পাঠাতে ${wait.toLocaleString("bn-BD")} সেকেন্ড অপেক্ষা করুন।`:`Please wait ${wait}s before sending another message.`;return}
+  btn.disabled=true;note.textContent=bn?"পাঠানো হচ্ছে…":"Sending…";
   try{
     const r=await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({name,email,message:msg,_subject:(bn?"ওয়েবসাইটের বার্তা — ":"Portfolio message from ")+name,_replyto:email,_template:"table",_captcha:"false"})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||String(d.success)!=="true")throw new Error(d.message||"send failed");
+    try{localStorage.setItem("ug_last_send",String(Date.now()))}catch{}
     form.reset();note.textContent=bn?"ধন্যবাদ! আপনার মেসেজ পাঠানো হয়েছে ✓":"Thank you! Your message has been sent ✓";
   }catch(err){
     note.textContent=bn?"সরাসরি পাঠানো যায়নি, ইমেইল অ্যাপ খোলা হচ্ছে…":"Couldn't send directly, opening your email app…";
@@ -1464,4 +1472,19 @@ const loop=()=>{clearTimeout(tm);tick();if(!box.hidden)tm=setTimeout(loop,1000-D
 loop();
 new MutationObserver(()=>{built="";tick()}).observe(D.documentElement,{attributes:true,attributeFilter:["lang"]});
 D.addEventListener("visibilitychange",()=>{if(!D.hidden)loop()});
+})();
+
+/* ===== v9.2: photo protection + copy credit ===== */
+(()=>{const D=document,R=D.documentElement,sel="#grid img,#lbimg img,#gallery img";
+const onImg=e=>e.target&&e.target.closest&&e.target.closest(sel);
+D.addEventListener("contextmenu",e=>{if(onImg(e))e.preventDefault()});
+D.addEventListener("dragstart",e=>{if(onImg(e))e.preventDefault()});
+const lbOpen=()=>{const l=D.getElementById("lb");return l&&l.getAttribute("aria-hidden")==="false"};
+const vOpen=()=>{const v=D.getElementById("vault");return v&&v.classList.contains("open")};
+const shield=on=>{if(on&&!(vOpen()||lbOpen()))return;R.classList.toggle("photo-shield",on)};
+window.addEventListener("blur",()=>shield(true));window.addEventListener("focus",()=>shield(false));
+D.addEventListener("visibilitychange",()=>shield(D.hidden));
+D.addEventListener("copy",e=>{const t=D.activeElement;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
+  const s=String(window.getSelection()||"");if(s.trim().length<20||!e.clipboardData)return;
+  e.clipboardData.setData("text/plain",s+"\n\n— Source: https://itsuday.vercel.app");e.preventDefault()});
 })();

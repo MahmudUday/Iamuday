@@ -237,3 +237,18 @@ body.bn .cg-body p{line-height:1.85}
 @keyframes send-flash{30%{color:#fff;text-shadow:0 0 12px #3d9bff}}
 [data-theme=light] .send-hint{color:#2f6fe0}[data-theme=light] .send-hint.ok{color:#0f9d6b}
 @media (max-width:560px){#contact #form #sendBtn.send-locked:not(#_x):not(#_y):not(#_z){max-width:180px}}
+
+/* ===== v9.2: photo protection ===== */
+#grid img,#lbimg img,#gallery img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#grid .im{position:relative}
+#grid .im::before,#lbimg::before{content:"© Orion Graphy";position:absolute;right:10px;bottom:8px;z-index:3;pointer-events:none;font-family:"AGENCYFB","Agency FB","Arial Narrow",Arial,sans-serif;font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.62);text-shadow:0 1px 3px rgba(0,0,0,.65);opacity:.85}
+#lbimg::before{position:fixed;right:18px;bottom:22px;font-size:.9rem}
+html.photo-shield #grid img,html.photo-shield #lbimg img{filter:blur(22px) brightness(.7)!important}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+@media print{#gallery,#lb{display:none!important}body::after{content:"© Mahmud Uday — Orion Graphy photos are copyright protected and cannot be printed.";display:block;padding:24px;font-size:14pt;color:#000}}
+/* ===== v9.2: readable small text ===== */
+html body .identity-kicker:not(#_f):not(#_g),html body .identity-location:not(#_f):not(#_g),html body .contact-direct-item small:not(#_f):not(#_g),html body .contact-form-heading small:not(#_f):not(#_g),html body .now-list .wx-li .wx-s small:not(#_f):not(#_g),html body #projects .app-meta span:not(#_f):not(#_g),html body #home .hero-time-note #hero-time-kicker:not(#_f):not(#_g),html body .cg-kicker:not(#_f):not(#_g),html body #projects .app-feature-label:not(#_f):not(#_g),html body #projects .app-kicker:not(#_f):not(#_g),html body .contact-kicker:not(#_f):not(#_g){font-size:.76rem!important}
+html body .footer-brand small:not(#_f):not(#_g),html body .timeline-content small:not(#_f):not(#_g),html body #journey .timeline-year:not(#_f):not(#_g),html body .skill-modal-kicker:not(#_f):not(#_g),html body .qotd-k:not(#_f):not(#_g),html body .wx-upd:not(#_f):not(#_g),html body .wx-s small:not(#_f):not(#_g),html body .rmd-note:not(#_f):not(#_g),html body #projects .app-index:not(#_f):not(#_g),html body .ny-cell small:not(#_f):not(#_g),html body #home .tag:not(#_f):not(#_g),html body .contact-form-heading:not(#_f):not(#_g),html body .pref-note:not(#_f):not(#_g){font-size:.8rem!important}
+html body .contact-form-wrap .form-note:not(#_f):not(#_g),html body #about .roles .role:not(#_f):not(#_g),html body #skills .skill-chip:not(#_f):not(#_g),html body #gallery .filters button:not(#_f):not(#_g),html body footer .footer-note:not(#_f):not(#_g),html body .sec-nav span:not(#_f):not(#_g),html body .skill-modal-tags span:not(#_f):not(#_g),html body #lbExifPanel:not(#_f):not(#_g),html body .cg-note:not(#_f):not(#_g){font-size:.86rem!important}
+@media (max-width:380px){html body .identity-ribbon .identity-kicker:not(#_f):not(#_g),html body .identity-ribbon .identity-location:not(#_f):not(#_g){font-size:9.5px!important}}
+@media (min-width:381px){html body .identity-ribbon .identity-kicker:not(#_f):not(#_g),html body .identity-ribbon .identity-location:not(#_f):not(#_g){font-size:10.5px!important}}
