@@ -249,7 +249,7 @@ async function scan(cat){
 async function loadPhotos(){
   /* Fast path: images/photos.json lists the gallery files (no probing). Falls back to auto-detect. */
   let listed=null;
-  try{const r=await fetch("images/photos.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(Array.isArray(j.photos)&&j.photos.length){window.PHOTO_META=j.details||{};listed=j.photos.map(x=>typeof x==="string"?x:(x&&x.file?(window.PHOTO_META[x.file]=Object.assign({},window.PHOTO_META[x.file],x),x.file):"")).filter(Boolean)}}}catch(e){}
+  try{const r=await fetch("images/photos.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(Array.isArray(j.photos)&&j.photos.length){window.PHOTO_META=j.details||{};listed=j.photos.map(x=>typeof x==="string"?x:(x&&x.file?(window.PHOTO_META[x.file]=Object.assign({},window.PHOTO_META[x.file],x),x.file):"")).filter(f=>typeof f==="string"&&/^[\w\-. \/]{1,120}\.(jpe?g|png|webp|avif)$/i.test(f)&&!/\.\.|^\/|:/.test(f))}}}catch(e){}
   /* If a newer photoN.jpg was uploaded but not added to the list, auto-detect everything instead. */
   if(listed){const nums=listed.map(f=>(/^photo-?(\d+)\./i.exec(f)||[])[1]).filter(Boolean).map(Number);const next=(nums.length?Math.max(...nums):0)+1;if(await exists(`images/photo${next}.jpg`))listed=null}
   if(listed){
@@ -279,7 +279,7 @@ const thumbOf=s=>/^images\/[^/]+\.jpg$/.test(s)?s.replace(/^images\//,"images/th
 function buildGrid(){
   $("#grid").innerHTML=CONFIG.photos.map((p,i)=>`
    <div class="item rv fx-z" role="button" tabindex="0" aria-label="${escH(p.title)}" style="transition-delay:${(i%3)*80}ms" data-cat="${escH(p.cat)}" data-index="${i}">
-     <div class="im"><img src="${escH(thumbOf(p.src))}" data-full="${escH(p.src)}" alt="${escH(p.title)}" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf('/thumbs/')>-1){this.src=this.dataset.full}else fb(this,${i})"><div class="cap">${escH(p.title)}</div></div>
+     <div class="im"><img src="${escH(thumbOf(p.src))}" data-full="${escH(p.src)}" alt="${escH(p.title)}" loading="lazy" decoding="async" data-fbi="${i}"><div class="cap">${escH(p.title)}</div></div>
    </div>`).join("");
   $$(".item").forEach(el=>{el.onclick=()=>openLb(+el.dataset.index);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(+el.dataset.index)}};io.observe(el)});
   filter(false);
@@ -1059,12 +1059,14 @@ const paintQ=force=>{if(!qEl)return;const d=dhaka(),k=slot(d.getHours()),S=SL[k]
 const W={0:["☀️","Clear","পরিষ্কার আকাশ"],1:["🌤️","Mostly clear","প্রায় পরিষ্কার"],2:["⛅","Partly cloudy","আংশিক মেঘলা"],3:["☁️","Cloudy","মেঘলা"],45:["🌫️","Foggy","কুয়াশা"],48:["🌫️","Foggy","কুয়াশা"],51:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],53:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],55:["🌦️","Drizzle","গুঁড়ি গুঁড়ি বৃষ্টি"],61:["🌧️","Light rain","হালকা বৃষ্টি"],63:["🌧️","Rain","বৃষ্টি"],65:["🌧️","Heavy rain","ভারী বৃষ্টি"],80:["🌦️","Showers","ঝিরঝিরে বৃষ্টি"],81:["🌧️","Showers","বৃষ্টি"],82:["⛈️","Heavy showers","ভারী বৃষ্টি"],95:["⛈️","Thunderstorm","বজ্রঝড়"],96:["⛈️","Thunderstorm","বজ্রঝড়"],99:["⛈️","Thunderstorm","বজ্রঝড়"]};
 const li=document.getElementById("wx"),K="orion_wx_v2";let data=null;
 const hm=s=>{if(!s)return"—";const m=s.match(/T(\d\d):(\d\d)/);if(!m)return"—";let h=+m[1];const ap=h>=12?"PM":"AM";h=h%12||12;return bnN(h+":"+m[2])+(lang==="bn"?"":" "+ap)};
-const paintW=()=>{if(!li||!data)return;const bn=lang==="bn",night=data.d===0&&(data.c===0||data.c===1),w=W[data.c]||["🌡️","Weather","আবহাওয়া"],ic=night?"🌙":w[0],r=v=>bnN(Math.round(v)),F=(()=>{try{return localStorage.getItem("orion_pref_temp_v1")==="f"}catch(e){return false}})(),tc=v=>r(F?v*9/5+32:v);
+const paintW=()=>{if(!li||!data)return;data=wxClean(data);if(!data)return;const bn=lang==="bn",night=data.d===0&&(data.c===0||data.c===1),w=W[data.c]||["🌡️","Weather","আবহাওয়া"],ic=night?"🌙":w[0],r=v=>bnN(Math.round(v)),F=(()=>{try{return localStorage.getItem("orion_pref_temp_v1")==="f"}catch(e){return false}})(),tc=v=>r(F?v*9/5+32:v);
  document.getElementById("wxIc").textContent=ic;document.getElementById("wxTxt").textContent=tc(data.t)+(F?"°F · ":"°C · ")+(bn?w[2]:w[1]);
  const ago=Math.max(0,Math.round((Date.now()-data.at)/6e4));document.getElementById("wxUpd").textContent=bn?(ago<1?"এইমাত্র আপডেট":bnN(ago)+" মিনিট আগে আপডেট"):(ago<1?"Updated just now":"Updated "+ago+" min ago");
  const st=[["🌡️",bn?"অনুভূত":"Feels like",tc(data.f)+"°"],["💧",bn?"আর্দ্রতা":"Humidity",r(data.h)+"%"],["🍃",bn?"বাতাস":"Wind",r(data.w)+(bn?" কিমি/ঘ":" km/h")],["↕️",bn?"সর্বোচ্চ / সর্বনিম্ন":"High / Low",tc(data.hi)+"° / "+tc(data.lo)+"°"],["☔",bn?"বৃষ্টির সম্ভাবনা":"Rain chance",r(data.p||0)+"%"],[data.d?"🌇":"🌅",data.d?(bn?"সূর্যাস্ত":"Sunset"):(bn?"সূর্যোদয়":"Sunrise"),hm(data.d?data.ss:data.sr)]];
  document.getElementById("wxStats").innerHTML=st.map((s,i)=>'<div class="wx-s" style="--i:'+i+'"><span aria-hidden="true">'+s[0]+'</span><small>'+s[1]+'</small><b>'+s[2]+'</b></div>').join("");
  li.classList.remove("hide")};window.orionPaintW=()=>{try{paintW()}catch(e){}};
+function wxClean(o){if(!o||typeof o!=="object")return null;const n=v=>{v=Number(v);return Number.isFinite(v)&&Math.abs(v)<1e4?v:0},tm=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)?v:"";
+ return{t:n(o.t),f:n(o.f),h:n(o.h),w:n(o.w),c:Math.trunc(n(o.c)),d:n(o.d)?1:0,hi:n(o.hi),lo:n(o.lo),p:n(o.p),sr:tm(o.sr),ss:tm(o.ss),at:n(o.at)||Date.now()}}
 const load=()=>{try{const c=JSON.parse(localStorage.getItem(K)||"null");if(c){data=c;paintW();if(Date.now()-c.at<18e5)return}}catch(e){}
  if(!navigator.onLine)return;
  fetch("https://api.open-meteo.com/v1/forecast?latitude=23.8103&longitude=90.4125&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=1&timezone=Asia%2FDhaka",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.current)return;const c=j.current,dl=j.daily||{},g=a=>a&&a[0];
@@ -1488,3 +1490,10 @@ D.addEventListener("copy",e=>{const t=D.activeElement;if(t&&/^(INPUT|TEXTAREA)$/
   const s=String(window.getSelection()||"");if(s.trim().length<20||!e.clipboardData)return;
   e.clipboardData.setData("text/plain",s+"\n\n— Source: https://itsuday.vercel.app");e.preventDefault()});
 })();
+
+/* ===== v9.3: CSP-safe image fallbacks (replaces inline onerror) ===== */
+(()=>{const D=document,run=img=>{if(!img||img.tagName!=="IMG")return;
+  if(img.dataset.fbi!==undefined){if(img.dataset.full&&img.src.indexOf("/thumbs/")>-1){img.src=img.dataset.full}else if(window.fb){window.fb(img,+img.dataset.fbi)}return}
+  if(img.dataset.fallback!==undefined){if(!img.dataset.f){img.dataset.f="1";img.src=img.dataset.fallback}else img.style.display="none"}};
+D.addEventListener("error",e=>run(e.target),true);
+D.querySelectorAll("img[data-fallback],img[data-fbi]").forEach(i=>{if(i.complete&&i.naturalWidth===0&&i.getAttribute("src"))run(i)});})();
