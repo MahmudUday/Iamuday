@@ -37,7 +37,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" href="fonts/AgencyFB.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Dhaka"}).format(new Date()),k=h>=5&&h<12?"a":h>=12&&h<16?"b":h>=16&&h<21?"c":"d",m=matchMedia("(max-width:760px) and (orientation:portrait)").matches,l=document.createElement("link");l.rel="preload";l.as="image";l.href="images/hero/"+(m?"m/":"")+"hero-"+k+".webp";l.setAttribute("fetchpriority","high");document.head.appendChild(l)}catch(e){}try{var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap";document.head.appendChild(f)}catch(e){}})()</script>
-<link rel="stylesheet" href="css/style.css?v=9300">
+<link rel="stylesheet" href="css/style.css?v=9400">
 </head>
 <body>
 <a class="skip-link" href="#home" data-i="skip_content">Skip to content</a>
@@ -66,6 +66,7 @@
     <button type="button" class="btn-i" id="theme" title="Theme" data-title="theme_title" aria-label="Toggle dark and light mode" data-aria="toggle_theme">☀</button>
     <button class="btn-i" id="sound" type="button" title="Ambient sound" data-title="sound_title" aria-label="Ambient sound" data-aria="sound_title" aria-pressed="false">♪</button>
     <button class="btn-i" id="installApp" type="button" title="Install app" aria-label="Install app" hidden>📲</button>
+    <button type="button" class="btn-i" id="cmdk-open" title="Search (Ctrl+K)" aria-label="Search the site" aria-haspopup="dialog">⌕</button>
     <button type="button" class="btn-i" id="preferences-open" title="Preferences" data-title="preferences_title" aria-label="Website preferences" data-aria="website_preferences">⚙</button>
   </div>
 </nav>
@@ -133,6 +134,8 @@
 </section>
 
 <section id="rmd-wrap" class="rmd-wrap" aria-label="Ramadan sehri and iftar times"><div id="rmd" class="rmd glass" hidden></div></section>
+
+<section id="pt-wrap" class="rmd-wrap pt-wrap" aria-label="Prayer times"><div id="pt" class="rmd pt glass" hidden></div></section>
 
 <section id="now-card-wrap" class="now-wrap">
   <div class="now-card glass rv">
@@ -427,6 +430,8 @@
   </section>
 </div>
 
-<script src="js/app.js?v=9300"></script>
+<div id="cmdk" class="cmdk" hidden><div class="cmdk-bg" data-close></div><div class="cmdk-box glass" role="dialog" aria-modal="true" aria-label="Search the site"><div class="cmdk-in"><span aria-hidden="true">⌕</span><input id="cmdkQ" type="search" autocomplete="off" spellcheck="false" aria-controls="cmdkList" aria-label="Search"><kbd>Esc</kbd></div><ul id="cmdkList" role="listbox"></ul><p class="cmdk-ft" id="cmdkFt"></p></div></div>
+<script src="js/app.js?v=9400"></script>
+
 </body>
 </html>

@@ -1497,3 +1497,76 @@ D.addEventListener("copy",e=>{const t=D.activeElement;if(t&&/^(INPUT|TEXTAREA)$/
   if(img.dataset.fallback!==undefined){if(!img.dataset.f){img.dataset.f="1";img.src=img.dataset.fallback}else img.style.display="none"}};
 D.addEventListener("error",e=>run(e.target),true);
 D.querySelectorAll("img[data-fallback],img[data-fbi]").forEach(i=>{if(i.complete&&i.naturalWidth===0&&i.getAttribute("src"))run(i)});})();
+
+/* v9.4: daily prayer times (Dhaka, Cumilla) — Fajr/Isha 18°, Hanafi Asr, calculated in the browser */
+(function(){const D=document,box=D.getElementById("pt");if(!box)return;
+const CITY=[["Dhaka","ঢাকা",23.7104,90.4074],["Cumilla","কুমিল্লা",23.4607,91.1809]];
+const NM=[["Fajr","ফজর"],["Sunrise","সূর্যোদয়"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","এশা"]];
+const isBn=()=>D.body.classList.contains("bn")||D.documentElement.lang==="bn";
+const bnD=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const R=Math.PI/180;
+function times(now,lat,lon){const t=new Date(now.getTime()+216e5),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate();
+ const n=(Date.UTC(y,m,d)-Date.UTC(2000,0,1))/864e5+.25,g=(357.529+.98560028*n)*R,q=(280.459+.98564736*n)%360,
+ L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*n)*R,
+ ra=((Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15)%24+24)%24,dec=Math.asin(Math.sin(e)*Math.sin(L)),
+ eq=((q/15-ra)+36)%24-12,noon=(18-lon/15-eq)*60,la=lat*R,
+ H=alt=>Math.acos((Math.sin(alt*R)-Math.sin(la)*Math.sin(dec))/(Math.cos(la)*Math.cos(dec)))/R*4,
+ asrAlt=Math.atan(1/(2+Math.tan(Math.abs(la-dec))))/R;
+ return[Math.floor(noon-H(-18)),Math.floor(noon-H(-.833)),Math.ceil(noon+2),Math.ceil(noon+H(asrAlt)),Math.ceil(noon+H(-.833)),Math.ceil(noon+H(-18))]}
+const fmt=min=>{let h=Math.floor(min/60),mm=min%60;const ap=h>=12;h=h%12||12;const s=h+":"+String(mm).padStart(2,"0");return isBn()?bnD(s):s+(ap?" PM":" AM")};
+const dur=m=>{const h=Math.floor(m/60),mm=m%60;return isBn()?bnD((h?h+" ঘণ্টা ":"")+mm+" মিনিট"):(h?h+"h ":"")+mm+"m"};
+let last="";
+function render(){const now=window.__festDate||new Date(),bn=isBn(),t=new Date(now.getTime()+216e5),cur=t.getUTCHours()*60+t.getUTCMinutes();
+ const rows=CITY.map(c=>({n:bn?c[1]:c[0],t:times(now,c[2],c[3])}));
+ const dk=rows[0].t;let ni=[0,2,3,4,5].find(i=>dk[i]>cur),next;
+ if(ni===undefined){ni=0;const tm=times(new Date(now.getTime()+864e5),CITY[0][2],CITY[0][3]);next=tm[0]+1440-cur}else next=dk[ni]-cur;
+ const nm=NM[ni][bn?1:0];
+ const html='<div class="rmd-head"><span class="rmd-moon" aria-hidden="true">🕌</span><span>'+(bn?"নামাজের সময়সূচি":"PRAYER TIMES")+'</span><b>'+(bn?"আজ":"Today")+'</b></div>'+
+  '<p class="pt-next">'+(bn?"ঢাকায় পরের ওয়াক্ত: <b>"+nm+"</b> · বাকি "+dur(next):"Next in Dhaka: <b>"+nm+"</b> · in "+dur(next))+'</p>'+
+  '<div class="rmd-grid">'+rows.map(r=>'<div class="rmd-city"><h3>'+r.n+'</h3>'+r.t.map((v,i)=>'<p class="'+(i===ni?"pt-on":"")+(i===1?" pt-sun":"")+'"><small>'+NM[i][bn?1:0]+'</small><b>'+fmt(v)+'</b></p>').join("")+'</div>').join("")+'</div>'+
+  '<p class="rmd-note">'+(bn?"হিসাব করা সময় (ফজর/এশা ১৮°, হানাফি আসর); স্থানীয় মসজিদের সময়ের সাথে কয়েক মিনিট পার্থক্য হতে পারে।":"Calculated times (Fajr/Isha 18°, Hanafi Asr); may differ from your local mosque by a few minutes.")+'</p>';
+ if(html!==last){box.innerHTML=html;last=html}box.hidden=false}
+window.__ptRender=render;render();setInterval(()=>{if(!D.hidden)render()},30000);
+D.addEventListener("visibilitychange",()=>{if(!D.hidden)render()});
+D.getElementById("lang")&&D.getElementById("lang").addEventListener("click",()=>setTimeout(render,60));
+D.getElementById("pref-language")&&D.getElementById("pref-language").addEventListener("change",()=>setTimeout(render,60));
+})();
+
+/* v9.4: quick search / command palette — Ctrl+K, Cmd+K or "/" */
+(function(){const D=document,wrap=D.getElementById("cmdk"),q=D.getElementById("cmdkQ"),list=D.getElementById("cmdkList"),ft=D.getElementById("cmdkFt"),btn=D.getElementById("cmdk-open");if(!wrap||!q||!list)return;
+const bn=()=>D.body.classList.contains("bn")||D.documentElement.lang==="bn";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const go=id=>()=>{const el=D.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+const click=id=>()=>{const el=D.getElementById(id);if(el)el.click()};
+const SEC=[["home","Home","হোম","⌂","top start"],["about","Who Am I","আমি কে","☺","about me"],["pt-wrap","Prayer times","নামাজের সময়","🕌","namaz salah waqt"],["now-card-wrap","Currently & weather","এখন ও আবহাওয়া","⛅","now weather quote"],["skills","Skills & Interests","দক্ষতা ও আগ্রহ","✦","skills"],["journey","My Journey","আমার যাত্রা","➜","school college varsity job education"],["projects","Selected Apps","অ্যাপসমূহ","▣","apps waqt orion files motopedia"],["gallery","Orion Graphy gallery","গ্যালারি","▦","photos gallery images"],["social","Social links","সোশ্যাল","☍","instagram facebook whatsapp telegram"],["contact","Let's talk","যোগাযোগ","✉","contact email message"]];
+function items(){const b=bn(),out=[];
+ SEC.forEach(s=>{if(D.getElementById(s[0])&&!(s[0]==="pt-wrap"&&D.getElementById("pt")?.hidden))out.push({g:b?"সেকশন":"Sections",t:b?s[2]:s[1],k:s[1]+" "+s[2]+" "+s[4],i:s[3],run:go(s[0])})});
+ [["theme","Toggle dark / light","ডার্ক / লাইট মোড","◐","theme dark light"],["lang",b?"Switch to English":"বাংলায় দেখুন","","文","language bangla english bn en"],["sound","Ambient sound on/off","অ্যাম্বিয়েন্ট সাউন্ড","♪","sound music audio"],["preferences-open","Website preferences","ওয়েবসাইট সেটিংস","⚙","settings preferences"],["shareSite","Share this site","সাইট শেয়ার করুন","⤴","share link"],["qrSite","QR code","কিউআর কোড","▦","qr code"]].forEach(a=>{const el=D.getElementById(a[0]);if(el&&!el.hidden)out.push({g:b?"কাজ":"Actions",t:a[2]&&b?a[2]:a[1],k:a[1]+" "+a[2]+" "+a[4],i:a[3],run:click(a[0])})});
+ try{if(typeof CONFIG!=="undefined"&&CONFIG.photos)CONFIG.photos.forEach((p,i)=>out.push({g:b?"ছবি":"Photos",t:p.title||("Photo "+(i+1)),k:(p.title||"")+" "+(p.cat||"")+" "+(p.place||"")+" photo chobi",i:"◉",run:()=>openPhoto(i)}))}catch(e){}
+ return out}
+function openPhoto(i){try{if(visible.indexOf(i)<0){cur="all";expanded=true;buildFilters();filter(false)}}catch(e){}
+ D.getElementById("gallery")?.scrollIntoView({block:"start"});
+ const o=()=>{try{openLb(i)}catch(e){}};setTimeout(()=>{if(window.requestGalleryConsent)window.requestGalleryConsent(o);else o()},80)}
+let all=[],shown=[],sel=0,lastFocus=null;
+function draw(){const s=q.value.trim().toLowerCase(),b=bn();
+ shown=s?all.filter(x=>(x.t+" "+x.k).toLowerCase().includes(s)):all.filter(x=>x.g!==(b?"ছবি":"Photos"));
+ shown=shown.slice(0,40);if(sel>=shown.length)sel=0;let g="",h="";
+ shown.forEach((x,n)=>{if(x.g!==g){g=x.g;h+='<li class="cmdk-g" role="presentation">'+esc(g)+'</li>'}h+='<li role="option" id="ck'+n+'" class="cmdk-it'+(n===sel?" on":"")+'" aria-selected="'+(n===sel)+'" data-n="'+n+'"><span class="cmdk-ic" aria-hidden="true">'+x.i+'</span><span>'+esc(x.t)+'</span></li>'});
+ list.innerHTML=h||'<li class="cmdk-none">'+(b?"কিছু পাওয়া যায়নি":"No results")+'</li>';
+ q.setAttribute("aria-activedescendant",shown.length?"ck"+sel:"");
+ const on=list.querySelector(".on");if(on)on.scrollIntoView({block:"nearest"})}
+function open(){if(!wrap.hidden)return;lastFocus=D.activeElement;all=items();sel=0;q.value="";
+ const b=bn();q.placeholder=b?"সেকশন, ছবি বা সেটিং খুঁজুন…":"Search sections, photos or settings…";
+ ft.textContent=b?"↑↓ বাছাই · Enter খুলুন · Esc বন্ধ":"↑↓ to move · Enter to open · Esc to close";
+ wrap.hidden=false;requestAnimationFrame(()=>wrap.classList.add("show"));draw();q.focus({preventScroll:true})}
+function close(){if(wrap.hidden)return;wrap.classList.remove("show");setTimeout(()=>{wrap.hidden=true},180);try{lastFocus&&lastFocus.focus({preventScroll:true})}catch(e){}}
+function run(n){const x=shown[n];if(!x)return;close();setTimeout(x.run,200)}
+D.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#cmdk-open")){e.preventDefault();open()}});
+wrap.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close();const it=e.target.closest(".cmdk-it");if(it)run(+it.dataset.n)});
+list.addEventListener("mousemove",e=>{const it=e.target.closest(".cmdk-it");if(it&&+it.dataset.n!==sel){sel=+it.dataset.n;list.querySelectorAll(".cmdk-it").forEach(l=>{const on=+l.dataset.n===sel;l.classList.toggle("on",on);l.setAttribute("aria-selected",on)})}});
+q.addEventListener("input",()=>{sel=0;draw()});
+q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(shown.length){sel=(sel+(e.key==="ArrowDown"?1:-1)+shown.length)%shown.length;draw()}}else if(e.key==="Enter"){e.preventDefault();run(sel)}else if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="Tab")e.preventDefault()});
+D.addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&k==="k"){e.preventDefault();wrap.hidden?open():close();return}
+ if(k==="/"&&wrap.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const t=e.target;if(t&&(t.isContentEditable||/^(input|textarea|select)$/i.test(t.tagName)))return;if(D.body.classList.contains("welcome-open")||D.querySelector("#lb.open"))return;e.preventDefault();open()}});
+})();

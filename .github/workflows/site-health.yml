@@ -1,0 +1,33 @@
+name: Site health check
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday 09:00 Bangladesh time
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JavaScript syntax
+        run: node --check js/app.js && node --check sw.js
+      - name: JSON files are valid
+        run: |
+          for f in manifest.webmanifest images/photos.json vercel.json; do
+            [ -f "$f" ] && node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"
+          done
+      - name: Local files referenced by the site exist
+        run: node .github/scripts/check-local.js
+      - name: Live site responds
+        if: github.event_name != 'push'
+        run: node .github/scripts/check-live.js https://itsuday.vercel.app
