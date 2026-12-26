@@ -278,3 +278,69 @@ html[data-theme=light] .cmdk-bg{background:rgba(220,230,250,.5)}
 .cmdk-ft{margin:0;padding:8px 14px;border-top:1px solid var(--glass-b);font-size:.75rem;color:var(--muted)}
 @media (hover:none){.cmdk-ft{display:none}}
 @media (prefers-reduced-motion:reduce){.cmdk-bg,.cmdk-box{transition:none}}
+/* ===== v9.5 Pro refinement layer: calmer, editorial, consistent ===== */
+:root{--pro-w:1200px;--pro-line:rgba(255,255,255,.09);--pro-card:rgba(255,255,255,.028);--pro-card-h:rgba(255,255,255,.045);--pro-r:14px;--pro-muted:#8e96a3;
+--lg-spec:radial-gradient(120% 90% at 10% -20%,rgba(255,255,255,.07),rgba(255,255,255,0) 50%);
+--lg-fill:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
+--lg-edge:inset 0 1px 0 rgba(255,255,255,.06);--lg-drop:0 1px 2px rgba(0,0,0,.3);--lg-line:rgba(255,255,255,.09)}
+html[data-theme=light]{--pro-line:rgba(15,23,42,.1);--pro-card:rgba(255,255,255,.72);--pro-card-h:#fff;--pro-muted:#5b6472;--lg-line:rgba(15,23,42,.1);--lg-drop:0 1px 2px rgba(15,23,42,.06)}
+/* consistent container */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2,html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>.sub,html:not(#p1):not(#p2):not(#p3):not(#p4) body .about-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .skill-cloud,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-columns,html:not(#p1):not(#p2):not(#p3):not(#p4) body .apps-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .soc,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell,html:not(#p1):not(#p2):not(#p3):not(#p4) body #gallery>.gal-shell,html:not(#p1):not(#p2):not(#p3):not(#p4) body #journey>.form-note,html:not(#p1):not(#p2):not(#p3):not(#p4) body #projects>.form-note{max-width:min(var(--pro-w),100%)!important;margin-left:auto!important;margin-right:auto!important}
+/* section headers: left aligned, solid, no glow */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2{text-align:left!important;width:100%!important;display:block!important;text-shadow:none!important;filter:none!important;letter-spacing:.005em!important;padding-top:18px!important;border-top:1px solid var(--pro-line)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2::after{display:none!important;content:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2 span:not(.sec-no),html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2 em{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text)!important;animation:none!important;text-shadow:none!important;filter:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2 em{color:var(--pro-muted)!important;font-weight:inherit!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2>.sec-no{display:block!important;margin:0 0 14px!important;padding:0!important;font-size:12px!important;letter-spacing:.22em!important;color:var(--pro-muted)!important;text-shadow:none!important;opacity:1!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>.sub{text-align:left!important;color:var(--pro-muted)!important;margin-top:10px!important;margin-bottom:34px!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>.sub::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>.sub::after{display:none!important}
+/* hero greeting: solid, no neon */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body #hero-greeting,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hero-title,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hero-title *{text-shadow:none!important;filter:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body #hero-greeting{background:none!important;-webkit-text-fill-color:currentColor!important;color:#fff!important;animation:none!important}
+html[data-theme=light]:not(#p1):not(#p2):not(#p3):not(#p4) body #hero-greeting{color:var(--text)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .hero-name,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hero-name b,html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-name,html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-name b{text-shadow:none!important}
+/* cards: one calm surface system */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .about-txt,html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-card,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-group,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-tile,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-card,html:not(#p1):not(#p2):not(#p3):not(#p4) body .qotd,html:not(#p1):not(#p2):not(#p3):not(#p4) body .rmd,html:not(#p1):not(#p2):not(#p3):not(#p4) body .ny,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell,html:not(#p1):not(#p2):not(#p3):not(#p4) body .potd,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-item,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-list li,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-card,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hud-bar{background:var(--pro-card)!important;border:1px solid var(--pro-line)!important;box-shadow:none!important;border-radius:var(--pro-r)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .about-txt::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .about-txt::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-card::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-card::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-group::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-tile::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-tile::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-card::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-card::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .qotd::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .rmd::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .rmd::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .ny::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .ny::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell::after,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hud-bar::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hud-bar::after{opacity:0!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-item,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-list li{border-radius:10px!important}
+@media (hover:hover){html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-card:hover,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-tile:hover,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-item:hover,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-list li:hover,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-card:hover{background:var(--pro-card-h)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:none!important}
+html[data-theme=light]:not(#p1):not(#p2):not(#p3):not(#p4) body :is(.extra-card,.app-tile,.timeline-item,.contact-card):hover{border-color:rgba(15,23,42,.22)!important}}
+/* icon tiles: neutral, no gradient blobs */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .mini-icon,html:not(#p1):not(#p2):not(#p3):not(#p4) body .now-ic,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-heading-icon,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-icon{background:transparent!important;border:1px solid var(--pro-line)!important;box-shadow:none!important;color:var(--text)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .pro-ic{width:18px;height:18px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .mini-icon .pro-ic{width:22px;height:22px}
+/* pills & kickers: plain text labels */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .tag,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-kicker,html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-kicker,html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-location,html:not(#p1):not(#p2):not(#p3):not(#p4) body .hero-time-note span:first-child,html:not(#p1):not(#p2):not(#p3):not(#p4) body .app-kicker,html:not(#p1):not(#p2):not(#p3):not(#p4) body .qotd-k{background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .tag{padding:0!important;color:var(--pro-muted)!important;letter-spacing:.2em!important;font-size:12px!important;text-transform:uppercase}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-kicker i{display:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-kicker{padding:0!important;color:var(--pro-muted)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-inner{border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--pro-line)!important;border-bottom:1px solid var(--pro-line)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-inner::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-inner::after{display:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .identity-divider{opacity:.35!important;text-shadow:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .role,html:not(#p1):not(#p2):not(#p3):not(#p4) body .skill-chip{background:transparent!important;border:1px solid var(--pro-line)!important;box-shadow:none!important;border-radius:6px!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .role::before{display:none!important}
+/* buttons: flat, confident */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .btn{box-shadow:none!important;text-shadow:none!important;border-radius:10px!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .btn::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .btn::after{opacity:0!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .btn.pri{background:#f2f4f7!important;color:#0b0d10!important;border:1px solid #f2f4f7!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .btn:not(.pri){background:transparent!important;border:1px solid rgba(255,255,255,.22)!important}
+html[data-theme=light]:not(#p1):not(#p2):not(#p3):not(#p4) body .btn.pri{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}
+html[data-theme=light]:not(#p1):not(#p2):not(#p3):not(#p4) body .btn:not(.pri){border-color:rgba(15,23,42,.25)!important}
+/* calmer form fields */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell input,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell textarea{box-shadow:none!important;border-radius:10px!important;border:1px solid var(--pro-line)!important;background:rgba(255,255,255,.02)!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell input:focus,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell textarea:focus{border-color:rgba(255,255,255,.35)!important;outline:0}
+html[data-theme=light]:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-shell :is(input,textarea){background:#fff!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .form-step-count{display:none!important}
+/* footer name: no neon */
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .footer-brand>span{text-shadow:none!important;filter:none!important}
+@media (max-width:640px){html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>h2{padding-top:14px!important}html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)>.sub{margin-bottom:24px!important}}
+html:not(#p1) body .rmd-moon,html:not(#p1) body .qotd-ic{display:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body #vault{max-width:min(var(--pro-w),100%)!important;margin-left:auto!important;margin-right:auto!important;border-radius:var(--pro-r)!important;box-shadow:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-direct-item{background:var(--pro-card)!important;border:1px solid var(--pro-line)!important;box-shadow:none!important;border-radius:12px!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-direct-item::before,html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-direct-item::after{opacity:0!important}
+@media (hover:hover){html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-direct-item:hover{background:var(--pro-card-h)!important;border-color:rgba(255,255,255,.18)!important}}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .contact-direct-icon{box-shadow:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .about-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .apps-grid,html:not(#p1):not(#p2):not(#p3):not(#p4) body .timeline-columns{width:100%!important}
+@media (min-width:641px){html:not(#p1):not(#p2):not(#p3):not(#p4) body .soc{justify-content:flex-start!important;width:100%!important}html:not(#p1):not(#p2):not(#p3):not(#p4) body #journey>.form-note,html:not(#p1):not(#p2):not(#p3):not(#p4) body #projects>.form-note{text-align:left!important}}
+html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)::before{opacity:0!important}
+@media (min-width:641px){html:not(#p1):not(#p2):not(#p3):not(#p4) body .apps-footnote{text-align:left!important;max-width:min(var(--pro-w),100%)!important;margin-left:auto!important;margin-right:auto!important}}

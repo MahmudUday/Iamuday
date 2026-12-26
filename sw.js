@@ -1,5 +1,5 @@
-const CACHE_VERSION = "orion-v9400";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=9400", "./js/app.js?v=9400", "./images/site-qr.svg", "./images/apps/orion-files-hd.svg?v=1", "./images/apps/waqt.svg?v=1", "./images/apps/motopedia.svg?v=1"];
+const CACHE_VERSION = "orion-v9500";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html", "./icon-192.png", "./icon-512.png", "./fonts/AgencyFB.woff2", "./css/style.css?v=9500", "./js/app.js?v=9500", "./images/site-qr.svg", "./images/apps/orion-files-hd.svg?v=1", "./images/apps/waqt.svg?v=1", "./images/apps/motopedia.svg?v=1"];
 const OFFLINE_URL = "./offline.html";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
