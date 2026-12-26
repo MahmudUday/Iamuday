@@ -344,3 +344,30 @@ html:not(#p1):not(#p2):not(#p3):not(#p4) body .extra-grid,html:not(#p1):not(#p2)
 @media (min-width:641px){html:not(#p1):not(#p2):not(#p3):not(#p4) body .soc{justify-content:flex-start!important;width:100%!important}html:not(#p1):not(#p2):not(#p3):not(#p4) body #journey>.form-note,html:not(#p1):not(#p2):not(#p3):not(#p4) body #projects>.form-note{text-align:left!important}}
 html:not(#p1):not(#p2):not(#p3):not(#p4) body main>section:not(#home)::before{opacity:0!important}
 @media (min-width:641px){html:not(#p1):not(#p2):not(#p3):not(#p4) body .apps-footnote{text-align:left!important;max-width:min(var(--pro-w),100%)!important;margin-left:auto!important;margin-right:auto!important}}
+/* v9.6 legibility: clearer small text (size, contrast, rendering) */
+body{-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;text-rendering:optimizeLegibility!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not([data-theme=light]) body{--muted:#c3c9d3!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5)[data-theme=light] body{--muted:#3d4555!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not([data-theme=light]) body :is(.sec-no,.tag,.sub,.app-kicker,.app-feature-label,.app-index,.apps-footnote,.skill-chip,.form-note,.send-hint,.rmd-note,.ft-c,.contact-location,.footer-links a,.footer-social a){color:#c3c9d3!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5)[data-theme=light] body :is(.sec-no,.tag,.sub,.app-kicker,.app-feature-label,.app-index,.apps-footnote,.skill-chip,.form-note,.send-hint,.rmd-note,.ft-c,.contact-location,.footer-links a,.footer-social a){color:#3d4555!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .identity-kicker,html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .identity-location{font-size:.8rem!important;letter-spacing:.17em!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .sec-no{font-size:.86rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .tag{font-size:.92rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .cell small{opacity:.92!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body :is(.app-kicker,.app-feature-label){font-size:.84rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body :is(.qotd-k,.wx-upd,.rmd-note,.send-hint,.app-index){font-size:.88rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .wx-upd{opacity:.8!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .skill-chip{font-size:.94rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .apps-footnote{font-size:.92rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .contact-direct-item small{font-size:.74rem!important;color:#b5c6de!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .contact-kicker{font-size:.74rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body :is(.footer-links a,.footer-social a){font-size:.9rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .footer-brand small{font-size:.82rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .visits{font-size:.88rem!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .ft-dot{opacity:.85!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .identity-divider{opacity:.6!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body figcaption{font-size:.92rem!important}
+@media (max-width:560px){html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .identity-kicker{font-size:.72rem!important}html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .identity-location{font-size:.7rem!important}html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5) body .cell{font-size:.8rem!important}}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not([data-theme=light]) body{--pro-muted:#c3c9d3!important}html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5)[data-theme=light] body{--pro-muted:#3d4555!important}
+html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8) body main section h2 .sec-no{font-size:13.5px!important}
+@media (max-width:560px){html:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8) body .cell small{font-size:.76rem!important}}
