@@ -39,3 +39,8 @@ Bump the version in **both** places, otherwise visitors may keep the old file:
 - Updated the service-worker cache and asset versions so visitors receive the new app content and icon.
 - Fixed the desktop app grid breakpoint so all four app tiles stay on one row on desktop; tablets and phones retain responsive layouts.
 - Bumped CSS/JS asset versions and the service-worker cache to ensure the AIO CALENDAR detail popup and corrected layout are not hidden by stale cached files.
+
+### 2026-12-26 (APK download links)
+- Added verified permanent GitHub Release APK download links to the WAQT, ORION FILES and MOTOPEDIA BD bilingual detail popups.
+- Preserved the existing four-app layout and AIO CALENDAR details.
+- Bumped CSS/JS asset query versions and the service-worker cache to v9702.

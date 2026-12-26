@@ -540,13 +540,15 @@ const appDetails={
    "Prayer-time experience: view the daily schedule for Fajr, Dhuhr, Asr, Maghrib and Isha, with a clear emphasis on the current and upcoming prayer. Location-based setup can use device location or a selected district, with calculation preferences such as the Karachi method and Hanafi Asr where configured.",
    "Reminders and alarms: the project includes prayer alerts and configurable reminders before a prayer period ends, including 40-, 20- and 5-minute options. Notification controls let users manage reminder behaviour and sound.",
    "Everyday usability: a focused Home, Settings and About structure, theme controls and reduced-motion considerations keep the experience straightforward. Ramadan Sehri and Iftar timing support is also part of the app's intended daily companion experience.",
-   "The goal is simple: make prayer timings easier to follow, encourage consistency and provide useful reminders without turning the app into a cluttered dashboard."
+   "The goal is simple: make prayer timings easier to follow, encourage consistency and provide useful reminders without turning the app into a cluttered dashboard.",
+   '<a href="https://github.com/MahmudUday/WAQT/releases/download/v2.0.0/WAQT-v2.0.0-release.apk" target="_blank" rel="noopener noreferrer">Download WAQT v2.0.0 APK ↗</a>'
   ],bn:[
    "ওয়াক্ত একটি অ্যান্ড্রয়েড ইসলামিক ডেইলি কম্প্যানিয়ন, যার উদ্দেশ্য মুসলিমদের পাঁচ ওয়াক্ত নামাজের সময়সূচি গুছিয়ে রাখতে এবং প্রতিটি ওয়াক্ত সম্পর্কে সচেতন থাকতে সহায়তা করা।",
    "নামাজের সময়সূচি: ফজর, যোহর, আসর, মাগরিব ও এশার দৈনিক সময় দেখা যায়; বর্তমান ও পরবর্তী ওয়াক্তকে গুরুত্ব দিয়ে দেখানোর পরিকল্পনা রয়েছে। লোকেশন হিসেবে ডিভাইসের অবস্থান বা নির্বাচিত জেলা ব্যবহার করা যায়। কনফিগারেশন অনুযায়ী Karachi calculation method ও Hanafi Asr সমর্থন রয়েছে।",
    "রিমাইন্ডার ও অ্যালার্ম: নামাজের নোটিফিকেশন এবং ওয়াক্ত শেষ হওয়ার আগে ৪০, ২০ ও ৫ মিনিটের কনফিগারযোগ্য রিমাইন্ডার অন্তর্ভুক্ত রয়েছে। নোটিফিকেশন ও সাউন্ডের নিয়ন্ত্রণও রাখা হয়েছে।",
    "দৈনন্দিন ব্যবহার: সহজ Home, Settings ও About বিভাগ, থিম নিয়ন্ত্রণ এবং Reduce Motion বিবেচনায় রেখে ইন্টারফেস সাজানো হয়েছে। রমজানের সেহরি ও ইফতারের সময়ও এই দৈনন্দিন সহায়ক অভিজ্ঞতার অংশ।",
-   "মূল লক্ষ্য হলো—নামাজের সময় সহজে অনুসরণ করা, নিয়মিততা বাড়ানো এবং অপ্রয়োজনীয় জটিলতা ছাড়াই দরকারি রিমাইন্ডার দেওয়া।"
+   "মূল লক্ষ্য হলো—নামাজের সময় সহজে অনুসরণ করা, নিয়মিততা বাড়ানো এবং অপ্রয়োজনীয় জটিলতা ছাড়াই দরকারি রিমাইন্ডার দেওয়া।",
+   '<a href="https://github.com/MahmudUday/WAQT/releases/download/v2.0.0/WAQT-v2.0.0-release.apk" target="_blank" rel="noopener noreferrer">WAQT v2.0.0 APK ডাউনলোড ↗</a>'
   ]},
   tags:{en:["Five Daily Prayers","Prayer Alerts","Location Based","Hanafi Asr","Sehri & Iftar"],bn:["পাঁচ ওয়াক্ত নামাজ","নামাজের অ্যালার্ট","লোকেশনভিত্তিক","হানাফি আসর","সেহরি ও ইফতার"]}
  },
@@ -557,13 +559,15 @@ const appDetails={
    "File management vision: browse folders and storage locations, search files, switch between grid and list views, sort items, select multiple files, and organise content with create-folder, copy, move, rename and delete actions.",
    "Useful tools in the project scope include storage analysis, duplicate-file discovery, ZIP handling, PDF and media utilities, and QR-related tools. Availability of individual tools depends on the current app build.",
    "Privacy-first direction: the planned Secure Vault is intended to protect selected files behind a PIN or biometric check, with encrypted local storage. Android storage access is requested only when a feature needs it.",
-   "ORION FILES is being developed as a personal on-device utility: Bangla and English support, no account requirement and an offline-first approach. Some advanced file operations and Secure Vault elements are still under development, so this popup describes the project scope rather than promising every tool is already available."
+   "ORION FILES is being developed as a personal on-device utility: Bangla and English support, no account requirement and an offline-first approach. Some advanced file operations and Secure Vault elements are still under development, so this popup describes the project scope rather than promising every tool is already available.",
+   '<a href="https://github.com/MahmudUday/File-manager/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener noreferrer">Download ORION FILES v1.0.0 APK ↗</a>'
   ],bn:[
    "ORION FILES একটি বাংলা ও English সমর্থিত অ্যান্ড্রয়েড ফাইল ম্যানেজমেন্ট প্রজেক্ট। এর মূল লক্ষ্য হলো গোপনীয়তা, অফলাইন ব্যবহার এবং ফোনে থাকা ফাইলের ওপর ব্যবহারকারীর বাস্তব নিয়ন্ত্রণ নিশ্চিত করা। এটি কোনো অ্যাকাউন্ট বা স্থায়ী ইন্টারনেট সংযোগ ছাড়াই কাজ করার উদ্দেশ্যে তৈরি।",
    "ফাইল ব্যবস্থাপনা: ফোল্ডার ও স্টোরেজ ব্রাউজ, ফাইল সার্চ, Grid ও List ভিউ, Sort, একাধিক ফাইল নির্বাচন এবং নতুন ফোল্ডার তৈরি, Copy, Move, Rename ও Delete করার সুবিধা এই প্রজেক্টের পরিকল্পনায় রয়েছে।",
    "অতিরিক্ত টুলের পরিকল্পনায় রয়েছে Storage Analysis, Duplicate File Finder, ZIP ব্যবস্থাপনা, PDF ও Media utility এবং QR-সম্পর্কিত টুল। কোন টুল ব্যবহার করা যাবে তা বর্তমান অ্যাপ বিল্ডের ওপর নির্ভর করবে।",
    "গোপনীয়তা: Secure Vault-এ নির্বাচিত ফাইল PIN বা Biometric যাচাইয়ের মাধ্যমে সুরক্ষিত রাখার পরিকল্পনা রয়েছে; লোকাল এনক্রিপশনও এর নকশার অংশ। কোনো ফিচারের প্রয়োজন হলেই Android storage permission চাওয়া হবে।",
-   "ORION FILES-কে ব্যক্তিগত অন-ডিভাইস ইউটিলিটি হিসেবে তৈরি করা হচ্ছে—বাংলা ও English, অ্যাকাউন্টবিহীন ব্যবহার এবং Offline-first পদ্ধতিসহ। কিছু উন্নত ফাইল অপারেশন ও Secure Vault এখনো development পর্যায়ে; তাই এখানে প্রজেক্টের পরিধি তুলে ধরা হয়েছে, সব ফিচার বর্তমান বিল্ডে আছে এমন দাবি করা হচ্ছে না।"
+   "ORION FILES-কে ব্যক্তিগত অন-ডিভাইস ইউটিলিটি হিসেবে তৈরি করা হচ্ছে—বাংলা ও English, অ্যাকাউন্টবিহীন ব্যবহার এবং Offline-first পদ্ধতিসহ। কিছু উন্নত ফাইল অপারেশন ও Secure Vault এখনো development পর্যায়ে; তাই এখানে প্রজেক্টের পরিধি তুলে ধরা হয়েছে, সব ফিচার বর্তমান বিল্ডে আছে এমন দাবি করা হচ্ছে না।",
+   '<a href="https://github.com/MahmudUday/File-manager/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener noreferrer">ORION FILES v1.0.0 APK ডাউনলোড ↗</a>'
   ]},
   tags:{en:["Android File Manager","Offline First","Bangla + English","Secure Vault Roadmap","No Account"],bn:["অ্যান্ড্রয়েড ফাইল ম্যানেজার","অফলাইন ফার্স্ট","বাংলা + English","সিকিউর ভল্ট পরিকল্পনা","অ্যাকাউন্ট লাগবে না"]}
  },
@@ -593,13 +597,15 @@ const appDetails={
    "Bangladesh-first catalogue: the project is intended to cover older, currently available and upcoming motorcycles relevant to Bangladesh, with room for official-market models and individually imported or grey-market entries where reliable information is available.",
    "Research and discovery: the app's data structure is built around brands, models and variants, with supporting images, specification details, Bangladesh price information and price-history records. Search, filters and model pages help users narrow down the bikes they want to explore.",
    "Beyond specifications, the wider product plan includes model comparison, favourites, a budget finder, maintenance and ownership guides, a motorcycle encyclopedia, showroom information, news and notifications. Price information is intended to show its verification date and source context rather than presenting an unqualified number.",
-   "MOTOPEDIA BD is designed for Bangla and English, works as an online-first service and does not require a user account for browsing. Catalogue coverage and individual tools will continue to depend on verified data and the features available in each release."
+   "MOTOPEDIA BD is designed for Bangla and English, works as an online-first service and does not require a user account for browsing. Catalogue coverage and individual tools will continue to depend on verified data and the features available in each release.",
+   '<a href="https://github.com/MahmudUday/MotopediaBD/releases/download/v1.0.35/MOTOPEDIA-BD-v1.0.35-release.apk" target="_blank" rel="noopener noreferrer">Download MOTOPEDIA BD v1.0.35 APK ↗</a>'
   ],bn:[
    "MOTOPEDIA BD বাংলাদেশের মোটরসাইকেল বাজারকেন্দ্রিক একটি তথ্যভিত্তিক প্ল্যাটফর্ম। এর উদ্দেশ্য হলো মডেল, স্পেসিফিকেশন ও দেশের বাজার-সম্পর্কিত তথ্যকে একটি গোছানো অ্যান্ড্রয়েড অভিজ্ঞতায় এনে বাইক সম্পর্কে গবেষণা সহজ করা।",
    "বাংলাদেশকেন্দ্রিক ক্যাটালগ: বাংলাদেশে প্রাসঙ্গিক পুরোনো, বর্তমানে বাজারে থাকা এবং আসন্ন মোটরসাইকেল অন্তর্ভুক্ত করার লক্ষ্য রয়েছে। নির্ভরযোগ্য তথ্য পাওয়া গেলে অফিসিয়াল বাজারের মডেলের পাশাপাশি ব্যক্তিগতভাবে আমদানি করা বা গ্রে-মার্কেটের বাইকও তালিকাভুক্ত করা যাবে।",
    "তথ্য খোঁজা ও তুলনা: ডেটা কাঠামোতে Brand, Model ও Variant-এর পাশাপাশি ছবি, স্পেসিফিকেশন, বাংলাদেশের বাজারদর এবং মূল্য-ইতিহাসের তথ্য রাখা হয়েছে। Search, Filter ও Model Page ব্যবহার করে পছন্দের বাইক খুঁজে দেখা সহজ হবে।",
    "স্পেসিফিকেশনের বাইরেও পরিকল্পনায় রয়েছে Model Comparison, Favourite, Budget Finder, Maintenance ও Ownership Guide, Motorcycle Encyclopedia, Showroom তথ্য, News এবং Notification। দামের সঙ্গে যাচাইয়ের তারিখ ও তথ্যের উৎস দেখানোর লক্ষ্য রয়েছে—যাতে যাচাইহীন একটি সংখ্যাকে চূড়ান্ত দাম হিসেবে মনে না হয়।",
-   "MOTOPEDIA BD বাংলা ও English সমর্থিত, Online-first এবং সাধারণ তথ্য ব্রাউজ করতে অ্যাকাউন্টের প্রয়োজন হয় না। ক্যাটালগের পরিধি ও আলাদা ফিচারের প্রাপ্যতা যাচাইকৃত ডেটা এবং প্রতিটি রিলিজে থাকা সুবিধার ওপর নির্ভর করবে।"
+   "MOTOPEDIA BD বাংলা ও English সমর্থিত, Online-first এবং সাধারণ তথ্য ব্রাউজ করতে অ্যাকাউন্টের প্রয়োজন হয় না। ক্যাটালগের পরিধি ও আলাদা ফিচারের প্রাপ্যতা যাচাইকৃত ডেটা এবং প্রতিটি রিলিজে থাকা সুবিধার ওপর নির্ভর করবে।",
+   '<a href="https://github.com/MahmudUday/MotopediaBD/releases/download/v1.0.35/MOTOPEDIA-BD-v1.0.35-release.apk" target="_blank" rel="noopener noreferrer">MOTOPEDIA BD v1.0.35 APK ডাউনলোড ↗</a>'
   ]},
   tags:{en:["Bangladesh Bike Database","Models & Variants","Local Price Context","Compare & Discover","Bangla + English"],bn:["বাংলাদেশি বাইক ডেটাবেস","মডেল ও ভ্যারিয়েন্ট","স্থানীয় বাজারদর","তুলনা ও অনুসন্ধান","বাংলা + English"]}
  }
