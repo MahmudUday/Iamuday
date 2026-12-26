@@ -28,3 +28,12 @@ Bump the version in **both** places, otherwise visitors may keep the old file:
 ## Notes
 - Do not change the Agency FB font; Bengali text falls back to Hind Siliguri.
 - Branch `backup-2026-12-06-before-ui` keeps an older backup.
+
+
+## Changelog
+
+### 2026-12-26
+- Added AIO CALENDAR as the fourth app tile, matching the existing bilingual app cards and detail popups.
+- Updated the Apps layout to show four equal cards in one row on wide screens and a balanced 2 × 2 layout on tablet widths; narrow screens remain responsive.
+- Added AIO CALENDAR repository, v1.9.0 release and APK links to its detail popup.
+- Updated the service-worker cache and asset versions so visitors receive the new app content and icon.
