@@ -21,8 +21,8 @@ html body.bn *:not(.sec-no,h1,h2,h3,#hero-greeting):not(#_):not(#_){letter-spaci
 html[data-theme=light] .rmd-city{background:rgba(0,0,0,.025);border-color:rgba(0,0,0,.08)}html[data-theme=light] .rmd-city h3,html[data-theme=light] .rmd-next{color:#2563eb}
 @media (max-width:480px){.rmd{padding:16px 12px}.rmd-grid{gap:8px}.rmd-city{padding:10px}.rmd-city p{flex-direction:column;align-items:center;gap:0}}
 
-/* v7.4: three-app portfolio showcase — neutral Orion visual language */
-#projects .apps-grid{width:min(100%,1240px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,22px);align-items:stretch}
+/* v7.6: four-app portfolio showcase — neutral Orion visual language */
+#projects .apps-grid{width:min(100%,1240px);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,18px);align-items:stretch}
 #projects .app-tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:100%;padding:clamp(20px,2.2vw,30px);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:var(--orion-radius-card,14px);background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 58%,rgba(255,255,255,.028));box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:transform .42s cubic-bezier(.22,1,.36,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
 #projects .app-tile::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.36),transparent);opacity:.55;pointer-events:none}
 #projects .app-tile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
@@ -46,7 +46,7 @@ html[data-theme=light] #projects .app-tile::before{background:linear-gradient(18
 html[data-theme=light] #projects .app-icon{border-color:rgba(20,24,32,.14);background:rgba(20,24,32,.035)}
 html[data-theme=light] #projects .app-feature-block{border-top-color:rgba(20,24,32,.12)}
 html[data-theme=light] #projects .app-meta span{border-color:rgba(20,24,32,.12);background:rgba(20,24,32,.025)}
-@media (max-width:980px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#projects .app-tile:last-child{grid-column:1/-1;min-height:0}#projects .app-tile:last-child .app-description{min-height:0}}
+@media (max-width:980px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){#projects .apps-grid{grid-template-columns:minmax(0,1fr);gap:13px}#projects .app-tile,#projects .app-tile:last-child{grid-column:auto;padding:21px 19px}#projects .app-tile-top{margin-bottom:20px}#projects .app-description{min-height:0}#projects .app-feature-block{margin-top:19px;padding-top:15px}#projects .app-meta{padding-top:19px}}
 @media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}#projects .app-tile:hover{transform:none!important}}
 
