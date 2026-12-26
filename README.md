@@ -44,3 +44,10 @@ Bump the version in **both** places, otherwise visitors may keep the old file:
 - Added verified permanent GitHub Release APK download links to the WAQT, ORION FILES and MOTOPEDIA BD bilingual detail popups.
 - Preserved the existing four-app layout and AIO CALENDAR details.
 - Bumped CSS/JS asset query versions and the service-worker cache to v9702.
+
+
+### 2026-12-26 (Light Mode audit)
+- Fixed low-contrast Light Mode hero greeting and time label, which retained light text on the light background.
+- Corrected the rotating role label gradient for readable Light Mode contrast.
+- Left Dark Mode, layout, content, app tiles and all other features unchanged.
+- Bumped CSS/JS asset query versions and service-worker cache to v9703.
