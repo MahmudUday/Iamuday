@@ -37,3 +37,5 @@ Bump the version in **both** places, otherwise visitors may keep the old file:
 - Updated the Apps layout to show four equal cards in one row on wide screens and a balanced 2 × 2 layout on tablet widths; narrow screens remain responsive.
 - Added AIO CALENDAR repository, v1.9.0 release and APK links to its detail popup.
 - Updated the service-worker cache and asset versions so visitors receive the new app content and icon.
+- Fixed the desktop app grid breakpoint so all four app tiles stay on one row on desktop; tablets and phones retain responsive layouts.
+- Bumped CSS/JS asset versions and the service-worker cache to ensure the AIO CALENDAR detail popup and corrected layout are not hidden by stale cached files.

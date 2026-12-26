@@ -46,7 +46,7 @@ html[data-theme=light] #projects .app-tile::before{background:linear-gradient(18
 html[data-theme=light] #projects .app-icon{border-color:rgba(20,24,32,.14);background:rgba(20,24,32,.035)}
 html[data-theme=light] #projects .app-feature-block{border-top-color:rgba(20,24,32,.12)}
 html[data-theme=light] #projects .app-meta span{border-color:rgba(20,24,32,.12);background:rgba(20,24,32,.025)}
-@media (max-width:980px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){#projects .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){#projects .apps-grid{grid-template-columns:minmax(0,1fr);gap:13px}#projects .app-tile,#projects .app-tile:last-child{grid-column:auto;padding:21px 19px}#projects .app-tile-top{margin-bottom:20px}#projects .app-description{min-height:0}#projects .app-feature-block{margin-top:19px;padding-top:15px}#projects .app-meta{padding-top:19px}}
 @media (prefers-reduced-motion:reduce){#projects .app-tile{transition:none!important}#projects .app-tile:hover{transform:none!important}}
 
